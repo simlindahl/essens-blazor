@@ -267,6 +267,75 @@ test("alla 64 ikoner renderas i två storlekar och båda teman", async () => {
     }
 });
 
+test("referenssidor fungerar direkt och via sidnavigeringen", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, reducedMotion: "reduce" });
+    try {
+        await page.goto(site + "galleri/referenser/lasvy/");
+        await page.getByRole("heading", { name: "Rörelse med mening" }).waitFor({ timeout: 8000 });
+        const nav = page.getByRole("navigation", { name: "Referenssidor" });
+        assert.equal(await nav.getByRole("link", { name: "Läsvy" }).getAttribute("aria-current"), "page");
+        const first = page.locator("summary").filter({ hasText: "När ska något röra sig?" });
+        const second = page.locator("summary").filter({ hasText: "Vad händer vid reducerad rörelse?" });
+        await first.press("Enter");
+        assert.ok(await first.evaluate(el => el.parentElement.open));
+        await second.press("Space");
+        assert.equal(await first.evaluate(el => el.parentElement.open), false);
+        assert.ok(await second.evaluate(el => el.parentElement.open));
+
+        await nav.getByRole("link", { name: "Inställningar" }).press("Enter");
+        await page.getByRole("checkbox", { name: "Veckosammanfattning" }).press("Space");
+        const save = page.getByRole("button", { name: "Spara inställningar" });
+        await save.press("Enter");
+        await page.getByRole("status").filter({ hasText: "Inställningarna sparades." }).waitFor();
+        await page.getByRole("button", { name: "Stäng meddelande" }).press("Enter");
+        assert.equal(await save.evaluate(el => el === document.activeElement), true);
+        await page.reload();
+        await page.getByRole("heading", { name: "Inställningar" }).waitFor();
+        await page.locator("input[type=checkbox]:checked").first().waitFor();
+        assert.equal(await page.getByRole("checkbox", { name: "Veckosammanfattning" }).isChecked(), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
+test("resurslistan sorterar, filtrerar och återhämtar sig från fel", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/referenser/resurser/");
+        const table = page.getByRole("table", { name: "Resurser" });
+        const title = table.getByRole("columnheader", { name: "Namn" });
+        const sort = title.getByRole("button");
+        await sort.waitFor({ timeout: 8000 });
+        await sort.press("Enter");
+        assert.equal(await title.getAttribute("aria-sort"), "ascending");
+        assert.match(await table.getByRole("row").nth(1).innerText(), /Färgguide/);
+        await sort.press("Enter");
+        assert.equal(await title.getAttribute("aria-sort"), "descending");
+        assert.match(await table.getByRole("row").nth(1).innerText(), /Rörelseprofil/);
+
+        await page.getByRole("combobox", { name: "Kategori" }).selectOption({ label: "Design" });
+        await page.getByRole("status").filter({ hasText: "3 resurser" }).waitFor();
+        const search = page.getByRole("searchbox", { name: "Sök i resurser" });
+        await search.fill("okänd resurs");
+        await search.press("Enter");
+        await page.getByText("Inga resurser matchar").waitFor();
+        await page.getByRole("button", { name: "Rensa filter" }).tap();
+        await table.waitFor();
+
+        await page.locator("summary").filter({ hasText: "Prova ett hämtningsfel" }).tap();
+        await page.getByText("Simulera fel vid nästa hämtning", { exact: true }).tap();
+        await page.getByRole("button", { name: "Hämta på nytt" }).tap();
+        await page.getByRole("status").filter({ hasText: "Hämtar resurser" }).waitFor();
+        await page.getByRole("alert").filter({ hasText: "Resurserna kunde inte hämtas." }).waitFor();
+        await page.getByRole("button", { name: "Försök igen" }).tap();
+        await table.waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
