@@ -1,0 +1,55 @@
+@using System.Diagnostics.CodeAnalysis
+@inherits InputBase<bool>
+
+<div class="binary-control @(IsSwitch ? "binary-switch" : null)">
+    <label class="binary-label">
+        <input @attributes="AdditionalAttributes" id="@_id" name="@NameAttributeValue"
+               class="binary-input @CssClass" type="checkbox" role="@(IsSwitch ? "switch" : null)"
+               disabled="@Disabled" aria-describedby="@DescriptionIds"
+               aria-invalid="@(HasError ? "true" : null)" @bind="CurrentValue" />
+        <span class="binary-visual" aria-hidden="true"></span>
+        <span>@Label</span>
+    </label>
+    @if (!string.IsNullOrWhiteSpace(Hint))
+    {
+        <div id="@HintId" class="binary-hint">@Hint</div>
+    }
+    <div id="@ErrorId" class="binary-error" aria-live="polite">
+        @if (HasError)
+        {
+            foreach (var error in EditContext!.GetValidationMessages(FieldIdentifier))
+            {
+                <div>@error</div>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    private readonly string _id = $"essens-binary-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+
+    protected virtual bool IsSwitch => false;
+
+    private string HintId => $"{_id}-hint";
+    private string ErrorId => $"{_id}-error";
+    private bool HasError => EditContext?.GetValidationMessages(FieldIdentifier).Any() == true;
+    private string DescriptionIds => string.IsNullOrWhiteSpace(Hint) ? ErrorId : $"{HintId} {ErrorId}";
+
+    protected override bool TryParseValueFromString(string? value, out bool result, [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        if (bool.TryParse(value, out result))
+        {
+            validationErrorMessage = null;
+
+            return true;
+        }
+
+        validationErrorMessage = $"Ogiltigt värde för {DisplayName ?? Label}.";
+
+        return false;
+    }
+}

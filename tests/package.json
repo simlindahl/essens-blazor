@@ -1,0 +1,10 @@
+{
+  "name": "essens-blazor-browser-tests",
+  "private": true,
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

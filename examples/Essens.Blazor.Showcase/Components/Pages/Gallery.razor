@@ -26,6 +26,12 @@
     private EssensConfirmDialog? _dialog;
     private IReadOnlyList<EssensTab> _tabs = [];
     private readonly FormExample _form = new();
+    private readonly NotificationSettings _settings = new();
+    private static readonly IReadOnlyList<EssensRadioOption<string>> DeviceOptions =
+    [
+        new("current", "Den här enheten"),
+        new("all", "Alla enheter")
+    ];
 
     protected override void OnInitialized()
     {
@@ -33,6 +39,7 @@
         [
             new EssensTab("Kontroller", Controls),
             new EssensTab("Formulär", Form),
+            new EssensTab("Inställningar", Settings),
             new EssensTab("Ikoner", Icons)
         ];
     }
@@ -56,6 +63,25 @@
                              @bind-Value="_form.Name" />
             <div class="actions">
                 <EssensButton Primary Type="submit">Kontrollera</EssensButton>
+            </div>
+        </EditForm>
+    </div>;
+
+    private RenderFragment Settings => @<div>
+        <h2>Meddelanden</h2>
+        <EditForm Model="_settings" FormName="gallery-settings" OnValidSubmit="SaveSettings">
+            <div class="settings-fields">
+                <EssensCheckbox Label="Veckosammanfattning" Hint="Se vad som hänt under veckan."
+                                @bind-Value="_settings.WeeklySummary" />
+                <EssensRadioGroup TValue="string" Label="Ta emot meddelanden på"
+                                  Options="DeviceOptions" @bind-Value="_settings.DeviceScope" />
+                <EssensSwitch Label="Påminnelser" Hint="Visa en påminnelse när något behöver din uppmärksamhet."
+                              @bind-Value="_settings.Reminders" />
+                <EssensCheckbox Label="Säkerhetsmeddelanden" Hint="Ingår alltid."
+                                Disabled @bind-Value="_settings.SecurityNotices" />
+            </div>
+            <div class="actions">
+                <EssensButton Primary Type="submit">Spara inställningar</EssensButton>
             </div>
         </EditForm>
     </div>;
@@ -84,6 +110,22 @@
     private void Confirm()
     {
         _status = "Dialogen bekräftades.";
+    }
+
+    private void SaveSettings()
+    {
+        var summary = _settings.WeeklySummary ? "på" : "av";
+        var devices = _settings.DeviceScope == "all" ? "Alla enheter" : "Den här enheten";
+        var reminders = _settings.Reminders ? "på" : "av";
+        _status = $"Veckosammanfattning {summary}. {devices}. Påminnelser {reminders}.";
+    }
+
+    private sealed class NotificationSettings
+    {
+        public bool WeeklySummary { get; set; }
+        public string DeviceScope { get; set; } = "current";
+        public bool Reminders { get; set; }
+        public bool SecurityNotices { get; set; } = true;
     }
 
     private sealed class FormExample

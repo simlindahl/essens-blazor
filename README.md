@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.2 visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.3 visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -27,6 +27,19 @@ Piloten refererar till `Essens.Blazor` som NuGet-paket. Båda exemplen kör fris
 
 GitHub Actions bygger de statiska filerna när en ändring landar på `main`. Bygg samma publiceringsyta lokalt med `bash scripts/build-pages.sh /` och servera `artifacts/pages` med en statisk filserver. Standardbasvägen för GitHub Pages är `/essens-blazor/`.
 
+## Kör webbläsartesterna
+
+Bygg publiceringsytan med standardbasvägen, installera testverktygen och kör testerna:
+
+```sh
+bash scripts/build-pages.sh
+npm ci --prefix tests
+npm exec --prefix tests -- playwright install chromium
+bash scripts/test-pages.sh
+```
+
+GitHub Actions kör samma tester mot den byggda sajten.
+
 ## Använd komponenterna
 
 Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.css` i dokumentets huvud. Lägg klassen `essens` på en rot kring bibliotekets innehåll. Välj mörkt tema med `data-theme="dark"`.
@@ -45,6 +58,9 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensButton` | Native-knapp med standardtypen `button`. `Primary`, `Disabled` och `OnClick` för synliga tillstånd och handlingar. |
 | `EssensIcon` | Typad, lokal SVG. Använd `Label` för betydelsebärande fristående ikoner. Sätt ikonknappens namn på knappen. |
 | `EssensTextField` | Bind `Value` i ett `EditForm`. Fältet kopplar samman etikett, hjälptext och valideringsmeddelanden. |
+| `EssensCheckbox` | Bind ett booleskt `Value`. `Label` är klickbar och `Hint` kopplas till kontrollen. |
+| `EssensSwitch` | Samma booleska bindning, med växlingens semantik och en indikator som följer rörelseprofilen. |
+| `EssensRadioGroup<TValue>` | Bind ett gemensamt `Value` och ange typade `EssensRadioOption<TValue>` som alternativ. Hela gruppen eller enskilda alternativ kan inaktiveras. |
 | `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
 | `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
 
