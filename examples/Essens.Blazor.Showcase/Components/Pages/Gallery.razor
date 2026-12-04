@@ -33,6 +33,12 @@
         new("all", "Alla enheter")
     ];
 
+    private static readonly IReadOnlyList<EssensSelectOption<ContactChannel?>> ContactOptions =
+    [
+        new(ContactChannel.Email, "E-post"),
+        new(ContactChannel.Phone, "Telefon")
+    ];
+
     protected override void OnInitialized()
     {
         _tabs =
@@ -56,11 +62,16 @@
 
     private RenderFragment Form => @<div>
         <h2>Formulärfält</h2>
-        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="@(() => _status = "Formuläret är giltigt.")"
+        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="CheckForm"
                   OnInvalidSubmit="@(() => _status = null)">
             <DataAnnotationsValidator />
-            <EssensTextField Label="Namn" Hint="Prova att kontrollera fältet utan att fylla i det."
-                             @bind-Value="_form.Name" />
+            <div class="form-fields">
+                <EssensTextField Label="Namn" @bind-Value="_form.Name" />
+                <EssensSelect Label="Kontaktväg" Hint="Välj hur vi ska återkomma."
+                              Options="ContactOptions" Placeholder="Välj kontaktväg" @bind-Value="_form.Channel" />
+                <EssensTextArea Label="Meddelande" Hint="Valfritt. Du kan skriva flera rader."
+                                @bind-Value="_form.Message" />
+            </div>
             <div class="actions">
                 <EssensButton Primary Type="submit">Kontrollera</EssensButton>
             </div>
@@ -112,6 +123,15 @@
         _status = "Dialogen bekräftades.";
     }
 
+    private void CheckForm()
+    {
+        var channel = ContactOptions.Single(option => option.Value == _form.Channel).Label;
+        var rows = string.IsNullOrWhiteSpace(_form.Message) ? 0 : _form.Message.Count(character => character == '\n') + 1;
+        var message = rows == 1 ? "1 rad" : $"{rows} rader";
+
+        _status = $"Formuläret är giltigt. {channel} · {message}.";
+    }
+
     private void SaveSettings()
     {
         var summary = _settings.WeeklySummary ? "på" : "av";
@@ -128,9 +148,20 @@
         public bool SecurityNotices { get; set; } = true;
     }
 
+    private enum ContactChannel
+    {
+        Email,
+        Phone
+    }
+
     private sealed class FormExample
     {
         [Required(ErrorMessage = "Fyll i ett namn.")]
         public string? Name { get; set; }
+
+        [Required(ErrorMessage = "Välj en kontaktväg.")]
+        public ContactChannel? Channel { get; set; }
+
+        public string? Message { get; set; }
     }
 }

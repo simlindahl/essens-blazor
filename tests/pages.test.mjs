@@ -80,6 +80,54 @@ test("touch, tangentbord och reducerad rörelse samverkar i inställningsformul�
     }
 });
 
+test("kontaktväg och flerradigt meddelande fungerar i mobilgalleriet", async () => {
+    // Arrange
+    const page = await browser.newPage({
+        viewport: { width: 360, height: 800 }, hasTouch: true, reducedMotion: "reduce"
+    });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Formulär" }).tap({ timeout: 8000 });
+        const name = page.getByRole("textbox", { name: "Namn", exact: true });
+        const channel = page.getByRole("combobox", { name: "Kontaktväg" });
+        const message = page.getByRole("textbox", { name: "Meddelande" });
+        const submit = page.getByRole("button", { name: "Kontrollera" });
+
+        // Act
+        await name.fill("Alex");
+        await submit.tap();
+        await page.getByText("Välj en kontaktväg.", { exact: true }).waitFor({ timeout: 5000 });
+
+        // Assert
+        assert.equal(await channel.getAttribute("aria-invalid"), "true");
+        assert.match(await channel.evaluate(el => el.getAttribute("aria-describedby")
+            .split(/\s+/).map(id => document.getElementById(id)?.textContent).join(" ")), /Välj en kontaktväg/);
+        assert.equal(await channel.evaluate(el => el.options[el.selectedIndex].disabled), true);
+        assert.equal(await channel.evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+
+        await name.press("Tab");
+        assert.equal(await channel.evaluate(el => el.matches(":focus-visible")), true);
+        assert.equal(await channel.evaluate(el => getComputedStyle(el).outlineStyle), "solid");
+        await channel.selectOption({ label: "E-post" });
+        await page.getByText("Välj en kontaktväg.", { exact: true }).waitFor({ state: "hidden" });
+        assert.notEqual(await channel.getAttribute("aria-invalid"), "true");
+        await channel.press("Tab");
+        assert.equal(await message.evaluate(el => el === document.activeElement), true);
+        await message.fill("Rad ett\nRad två");
+        await submit.tap();
+
+        await page.getByRole("status").filter({ hasText: /^Formuläret är giltigt\. E-post · 2 rader\.$/ })
+            .waitFor({ timeout: 5000 });
+        assert.equal(await message.inputValue(), "Rad ett\nRad två");
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        assert.equal(await channel.evaluate(el => getComputedStyle(el).transitionDuration), "0.12s");
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

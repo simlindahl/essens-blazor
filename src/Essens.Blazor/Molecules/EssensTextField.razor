@@ -1,37 +1,18 @@
 @using System.Diagnostics.CodeAnalysis
 @inherits InputBase<string?>
 
-<div class="field">
-    <label for="@_id">@Label</label>
-    <input @attributes="AdditionalAttributes" id="@_id" name="@NameAttributeValue" type="@Type"
-           class="@CssClass" aria-describedby="@DescriptionIds" aria-invalid="@(HasError ? "true" : null)"
+<EssensField Label="@Label" Hint="@Hint" ValueExpression="ValueExpression" Context="field">
+    <input @attributes="AdditionalAttributes" id="@field.Id" name="@NameAttributeValue" type="@Type"
+           class="@CssClass" aria-describedby="@field.DescribedBy" aria-invalid="@(HasError ? "true" : null)"
            @bind="CurrentValueAsString" @bind:event="oninput" />
-    @if (!string.IsNullOrWhiteSpace(Hint))
-    {
-        <div id="@HintId" class="hint">@Hint</div>
-    }
-    <div id="@ErrorId" class="error" aria-live="polite">
-        @if (HasError)
-        {
-            foreach (var error in EditContext!.GetValidationMessages(FieldIdentifier))
-            {
-                <div>@error</div>
-            }
-        }
-    </div>
-</div>
+</EssensField>
 
 @code {
-    private readonly string _id = $"essens-field-{Guid.NewGuid():N}";
-
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public string? Hint { get; set; }
     [Parameter] public string Type { get; set; } = "text";
 
-    private string HintId => $"{_id}-hint";
-    private string ErrorId => $"{_id}-error";
     private bool HasError => EditContext?.GetValidationMessages(FieldIdentifier).Any() == true;
-    private string DescriptionIds => string.IsNullOrWhiteSpace(Hint) ? ErrorId : $"{HintId} {ErrorId}";
 
     protected override bool TryParseValueFromString(string? value, out string? result, [NotNullWhen(false)] out string? validationErrorMessage)
     {

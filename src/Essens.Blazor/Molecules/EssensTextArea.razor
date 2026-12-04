@@ -1,0 +1,25 @@
+@using System.Diagnostics.CodeAnalysis
+@inherits InputBase<string?>
+
+<EssensField Label="@Label" Hint="@Hint" ValueExpression="ValueExpression" Context="field">
+    <textarea @attributes="AdditionalAttributes" id="@field.Id" name="@NameAttributeValue" rows="@Rows"
+           disabled="@Disabled" class="@CssClass" aria-describedby="@field.DescribedBy" aria-invalid="@(HasError ? "true" : null)"
+           @bind="CurrentValueAsString" @bind:event="oninput"></textarea>
+</EssensField>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public int Rows { get; set; } = 4;
+    [Parameter] public bool Disabled { get; set; }
+
+    private bool HasError => EditContext?.GetValidationMessages(FieldIdentifier).Any() == true;
+
+    protected override bool TryParseValueFromString(string? value, out string? result, [NotNullWhen(false)] out string? validationErrorMessage)
+    {
+        result = value;
+        validationErrorMessage = null;
+
+        return true;
+    }
+}

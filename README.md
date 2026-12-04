@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.4 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade textfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.5 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -58,6 +58,8 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensButton` | Native-knapp med standardtypen `button`. `Primary`, `Disabled` och `OnClick` för synliga tillstånd och handlingar. |
 | `EssensIcon` | Typad, lokal SVG. Använd `Label` för betydelsebärande fristående ikoner. Sätt ikonknappens namn på knappen. |
 | `EssensTextField` | Bind `Value` i ett `EditForm`. Fältet kopplar samman etikett, hjälptext och valideringsmeddelanden. |
+| `EssensSelect<TValue>` | Bind `Value` till ett typat värde och ange `EssensSelectOption<TValue>` som alternativ. För en platshållare, använd ett tomt startvärde. |
+| `EssensTextArea` | Bind text med flera rader. Ange `Rows` för starthöjden. Texten uppdateras medan användaren skriver. |
 | `EssensCheckbox` | Bind ett booleskt `Value`. `Label` är klickbar och `Hint` kopplas till kontrollen. |
 | `EssensSwitch` | Samma booleska bindning, med växlingens semantik och en indikator som följer rörelseprofilen. |
 | `EssensRadioGroup<TValue>` | Bind ett gemensamt `Value` och ange typade `EssensRadioOption<TValue>` som alternativ. Hela gruppen eller enskilda alternativ kan inaktiveras. |
