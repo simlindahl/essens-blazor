@@ -128,6 +128,50 @@ test("kontaktväg och flerradigt meddelande fungerar i mobilgalleriet", async ()
     }
 });
 
+test("reglage och framsteg uppdateras direkt i mobilgalleriet", async () => {
+    // Arrange
+    const page = await browser.newPage({
+        viewport: { width: 360, height: 800 }, hasTouch: true, reducedMotion: "reduce"
+    });
+    try {
+        await page.goto(site + "galleri/");
+        const panel = page.getByRole("tabpanel", { name: "Kontroller" });
+        const slider = panel.getByRole("slider", { name: "Textstorlek" });
+        const preview = panel.getByText("En rubrik som får ta plats.");
+        const progress = panel.getByRole("progressbar", { name: "Klara publiceringssteg" });
+        const loading = panel.getByRole("progressbar", { name: "Kontrollerar länkar" });
+        const firstStep = panel.getByRole("checkbox", { name: "Korrekturläs texten" });
+        const secondStep = panel.getByRole("checkbox", { name: "Granska bilden" });
+
+        await slider.waitFor({ timeout: 5000 });
+        assert.equal(await slider.inputValue(), "1.5");
+        assert.equal(await progress.getAttribute("value"), "0");
+        assert.equal(await loading.evaluate(el => el.position), -1);
+
+        // Act
+        await slider.press("End");
+        await firstStep.press("Space");
+        await secondStep.press("Space");
+
+        // Assert
+        await page.waitForFunction(() => getComputedStyle(document.querySelector(".type-preview")).fontSize === "40px");
+        assert.equal(await slider.inputValue(), "2.5");
+        assert.equal(await slider.evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+        assert.equal(await progress.evaluate(el => el.position), 1);
+
+        await slider.press("ArrowLeft");
+        await page.waitForFunction(() => getComputedStyle(document.querySelector(".type-preview")).fontSize === "36px");
+        assert.equal(await slider.inputValue(), "2.25");
+        assert.equal(await preview.evaluate(el => getComputedStyle(el).fontSize), "36px");
+        assert.equal(await slider.evaluate(el => el.matches(":focus-visible")), true);
+        await secondStep.press("Space");
+        assert.equal(await progress.evaluate(el => el.position), .5);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

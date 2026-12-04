@@ -22,6 +22,10 @@
 
 @code {
     private bool _dark;
+    private double _previewSize = 1.5;
+    private bool _copyReviewed;
+    private bool _imageReviewed;
+    private int ReviewedCount => (_copyReviewed ? 1 : 0) + (_imageReviewed ? 1 : 0);
     private string? _status;
     private EssensConfirmDialog? _dialog;
     private IReadOnlyList<EssensTab> _tabs = [];
@@ -57,6 +61,29 @@
             <EssensButton Primary OnClick="OpenDialogAsync">Öppna dialog</EssensButton>
             <EssensButton OnClick="@(() => _status = "Sekundär handling utförd.")">Sekundär</EssensButton>
             <EssensButton Disabled>Inaktiv</EssensButton>
+        </div>
+
+        <div class="control-examples">
+            <section>
+                <h3>Förhandsvisa typografi</h3>
+                <EssensRange Label="Textstorlek" Min="1" Max="2.5" Step="0.25" @bind-Value="_previewSize" />
+                <p class="type-preview" style="@FormattableString.Invariant($"font-size: {_previewSize}rem")">
+                    En rubrik som får ta plats.
+                </p>
+            </section>
+
+            <section>
+                <h3>Checklista inför publicering</h3>
+                <EssensProgress Label="Klara publiceringssteg" Value="ReviewedCount" Max="2" />
+                <p>@ReviewedCount av 2 steg klara</p>
+                <EssensCheckbox Label="Korrekturläs texten" @bind-Value="_copyReviewed" />
+                <EssensCheckbox Label="Granska bilden" @bind-Value="_imageReviewed" />
+            </section>
+
+            <section>
+                <h3>Okänd omfattning</h3>
+                <EssensProgress Label="Kontrollerar länkar" />
+            </section>
         </div>
     </div>;
 

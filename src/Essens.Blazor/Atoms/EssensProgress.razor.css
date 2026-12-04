@@ -1,0 +1,48 @@
+.progress {
+    display: grid;
+    gap: .5rem;
+}
+
+progress {
+    appearance: none;
+    inline-size: 100%;
+    block-size: .75rem;
+    overflow: hidden;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-surface-soft);
+    color: var(--essens-action);
+}
+
+progress::-webkit-progress-bar {
+    background: transparent;
+}
+
+progress::-webkit-progress-value {
+    background: currentColor;
+}
+
+progress::-moz-progress-bar {
+    background: currentColor;
+}
+
+progress:indeterminate {
+    background-image: repeating-linear-gradient(135deg, transparent 0 5px, currentColor 5px 7px);
+}
+
+progress:indeterminate::-webkit-progress-value {
+    background: transparent;
+}
+
+progress:indeterminate::-moz-progress-bar {
+    background: transparent;
+}
+
+@media (forced-colors: active) {
+    progress {
+        forced-color-adjust: none;
+        border-color: CanvasText;
+        background-color: Canvas;
+        color: Highlight;
+    }
+}

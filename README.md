@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.5 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.6 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -63,6 +63,8 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensCheckbox` | Bind ett booleskt `Value`. `Label` är klickbar och `Hint` kopplas till kontrollen. |
 | `EssensSwitch` | Samma booleska bindning, med växlingens semantik och en indikator som följer rörelseprofilen. |
 | `EssensRadioGroup<TValue>` | Bind ett gemensamt `Value` och ange typade `EssensRadioOption<TValue>` som alternativ. Hela gruppen eller enskilda alternativ kan inaktiveras. |
+| `EssensRange` | Bind ett `double` inom `Min` och `Max` och ange ett positivt `Step`. Värdet uppdateras medan användaren drar reglaget eller använder tangentbordet. |
+| `EssensProgress` | Ge indikatorn en synlig `Label` och ange `Value` mellan 0 och ett positivt `Max`. Utelämna `Value` för ett förlopp med okänd omfattning. |
 | `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
 | `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
 
