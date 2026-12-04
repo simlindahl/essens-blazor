@@ -5,7 +5,7 @@
     <label for="@_id">@Label</label>
     <input @attributes="AdditionalAttributes" id="@_id" name="@NameAttributeValue" type="@Type"
            class="@CssClass" aria-describedby="@DescriptionIds" aria-invalid="@(HasError ? "true" : null)"
-           @bind="CurrentValueAsString" />
+           @bind="CurrentValueAsString" @bind:event="oninput" />
     @if (!string.IsNullOrWhiteSpace(Hint))
     {
         <div id="@HintId" class="hint">@Hint</div>
