@@ -26,7 +26,7 @@ GitHub Pages serverar två fristående Blazor WebAssembly-appar. Paketpiloten ö
 | Piloten återställs från en lokal NuGet-källa | Den bygger utan projektreferens till biblioteket. Space Grotesk är den enda definierade fontfamiljen och kan hämtas lokalt tillsammans med komponentstilarna. |
 | Användaren flyttar sig med högerpil från första bokfliken | Nästa flik får fokus och markeras. Endast dess panel är synlig. Home, End och upprepade riktningsbyten följer samma kontrakt. |
 | Användaren lämnar ett obligatoriskt fält tomt och sparar | Fältet får ogiltigt tillstånd och ett felmeddelande som är kopplat till fältet. |
-| Användaren rättar fältet och sparar | En native-dialog öppnas och får fokus. Escape stänger den och fokus återgår till knappen. Bekräftelse visar status i sidan. |
+| Användaren rättar fältet och trycker på spara en gång | Feltexten kan försvinna utan att knappen flyttas. En native-dialog öppnas på första trycket och får fokus. Escape stänger den och fokus återgår till knappen. Bekräftelse visar status i sidan. |
 | Användaren växlar tema i galleriet | Bakgrund, text, primärfärg och accent använder rätt värden för den valda varianten. |
 | Användaren föredrar reducerad rörelse | Kontrollernas färger byts omedelbart. Funktionella tillstånd visas på samma sätt. |
 | Två ikoner visas sida vid sida utan och med en egen etikett | Den första döljs för hjälpmedel och den andra får ett tillgängligt namn. |

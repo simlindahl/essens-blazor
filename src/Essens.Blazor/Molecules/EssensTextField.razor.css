@@ -17,5 +17,4 @@ input {
 
 input[aria-invalid="true"] { border-color: var(--essens-error); }
 .hint { color: var(--essens-muted); font-size: 1rem; }
-.error { color: var(--essens-error); font-size: 1rem; }
-.error:empty { margin-block-start: -.5rem; }
+.error { min-block-size: 1.65em; color: var(--essens-error); font-size: 1rem; }
