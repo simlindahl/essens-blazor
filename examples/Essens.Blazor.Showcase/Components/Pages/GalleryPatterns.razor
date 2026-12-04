@@ -1,0 +1,83 @@
+<div class="patterns">
+    <EssensBreadcrumbs Label="Brödsmulor" Items="Breadcrumbs" />
+    <h2>Resurser</h2>
+    <p class="essens-lead">Hitta en guide i ESSENS komponentbibliotek.</p>
+
+    <EssensSearchField Label="Sök resurser" SubmitLabel="Sök" @bind-Query="_query" OnSearch="Search" />
+    <div class="result-actions">
+        <EssensIconButton Icon="EssensIconName.X" Label="Rensa sökning" Disabled="@(_query.Length == 0)"
+                          OnClick="ClearSearch" />
+        <EssensStatusMessage Message="@ResultCount" />
+    </div>
+
+    @if (_results.Length > 0)
+    {
+        <ul class="resource-list">
+            @foreach (var resource in _results.Skip((_page - 1) * PageSize).Take(PageSize))
+            {
+                <li @key="resource">@resource <EssensBadge>Guide</EssensBadge></li>
+            }
+        </ul>
+        <EssensPagination Label="Sidnavigering för resurser" PreviousLabel="Föregående sida" NextLabel="Nästa sida"
+                          PageLabel="@(static (page, count) => $"Sida {page} av {count}")"
+                          PageCount="@PageCount" @bind-Page="_page" />
+    }
+    else
+    {
+        <EssensEmptyState Title="Inga resurser hittades">
+            Prova ett annat sökord.
+        </EssensEmptyState>
+    }
+
+    <EssensDivider />
+
+    <h3>Visningsalternativ</h3>
+    <EssensDisclosure Label="Avancerade inställningar">
+        <EssensFieldGroup Legend="Visning">
+            <EssensCheckbox Label="Visa beskrivningar" @bind-Value="_showDescriptions" />
+            @if (_showDescriptions)
+            {
+                <p class="essens-caption">Varje resurs är en guide till en del av biblioteket.</p>
+            }
+        </EssensFieldGroup>
+    </EssensDisclosure>
+
+    <EssensDivider />
+
+    <h3>Laddningsläge</h3>
+    <p class="essens-caption">Hämtar resurser…</p>
+    <EssensSkeleton />
+    <EssensSkeleton />
+</div>
+
+@code {
+    private const int PageSize = 2;
+
+    private static readonly IReadOnlyList<EssensBreadcrumbItem> Breadcrumbs =
+    [
+        new("Komponentgalleri", "./"),
+        new("Resurser")
+    ];
+
+    private static readonly string[] ResourceNames = ["Färg och tema", "Formulär", "Ikoner", "Rörelse"];
+
+    private string _query = "";
+    private string[] _results = ResourceNames;
+    private int _page = 1;
+    private bool _showDescriptions;
+    private int PageCount => (_results.Length + PageSize - 1) / PageSize;
+    private string ResultCount => _results.Length == 1 ? "1 resurs" : $"{_results.Length} resurser";
+
+    private void Search(string query)
+    {
+        var term = query.Trim();
+        _results = ResourceNames.Where(resource => resource.Contains(term, StringComparison.CurrentCultureIgnoreCase)).ToArray();
+        _page = 1;
+    }
+
+    private void ClearSearch()
+    {
+        _query = "";
+        Search(_query);
+    }
+}

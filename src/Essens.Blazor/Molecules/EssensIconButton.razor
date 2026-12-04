@@ -1,0 +1,12 @@
+<span class="icon-button">
+    <EssensButton aria-label="@Label" Disabled="@Disabled" OnClick="OnClick">
+        <EssensIcon Name="Icon" />
+    </EssensButton>
+</span>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public EssensIconName Icon { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+}

@@ -172,6 +172,101 @@ test("reglage och framsteg uppdateras direkt i mobilgalleriet", async () => {
     }
 });
 
+test("sökning, tomt läge och paginering samverkar i mobilgalleriet", async () => {
+    // Arrange
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Mönster" }).tap({ timeout: 5000 });
+        const panel = page.getByRole("tabpanel", { name: "Mönster" });
+        const breadcrumbs = panel.getByRole("navigation", { name: "Brödsmulor" });
+        const search = panel.getByRole("searchbox", { name: "Sök resurser" });
+        const previous = panel.getByRole("button", { name: "Föregående sida" });
+        const next = panel.getByRole("button", { name: "Nästa sida" });
+        const clear = panel.getByRole("button", { name: "Rensa sökning" });
+
+        await breadcrumbs.getByRole("link", { name: "Komponentgalleri" }).waitFor();
+        assert.equal(await breadcrumbs.getByText("Resurser").getAttribute("aria-current"), "page");
+        assert.equal(await previous.isEnabled(), false);
+
+        // Act
+        await next.tap();
+        await panel.getByText("Sida 2 av 2").waitFor();
+        assert.equal(await next.isEnabled(), false);
+        await search.fill("finns inte");
+        await search.press("Enter");
+
+        // Assert
+        await panel.getByText("Inga resurser hittades").waitFor();
+        assert.equal(await panel.getByRole("status").filter({ hasText: "0 resurser" }).count(), 1);
+        await clear.tap();
+        await panel.getByText("Sida 1 av 2").waitFor();
+        assert.equal(await search.inputValue(), "");
+        await search.fill("Ikoner");
+        await panel.getByRole("button", { name: "Sök", exact: true }).tap();
+        await panel.getByRole("status").filter({ hasText: "1 resurs" }).waitFor();
+        assert.equal(await next.count(), 0);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
+test("en expanderbar sektion svarar direkt och behåller fokus", async () => {
+    // Arrange
+    const page = await browser.newPage({
+        viewport: { width: 360, height: 800 }, hasTouch: true, reducedMotion: "reduce"
+    });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Mönster" }).tap({ timeout: 5000 });
+        const panel = page.getByRole("tabpanel", { name: "Mönster" });
+        const summary = panel.locator("summary").filter({ hasText: "Avancerade inställningar" });
+        const group = panel.getByRole("group", { name: "Visning" });
+
+        // Act
+        await summary.press("Enter");
+        await group.waitFor();
+        await summary.press("Space");
+        await group.waitFor({ state: "hidden" });
+        await summary.press("Enter");
+        await summary.press("Enter");
+        await summary.press("Enter");
+
+        // Assert
+        await group.waitFor();
+        assert.equal(await summary.evaluate(el => el.parentElement.open), true);
+        assert.equal(await summary.evaluate(el => el === document.activeElement && el.matches(":focus-visible")), true);
+        assert.equal(await summary.locator(".disclosure-icon").evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+        await summary.tap();
+        await group.waitFor({ state: "hidden" });
+    } finally {
+        await page.close();
+    }
+});
+
+test("alla 64 ikoner renderas i två storlekar och båda teman", async () => {
+    // Arrange
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Ikoner" }).tap({ timeout: 5000 });
+        const panel = page.getByRole("tabpanel", { name: "Ikoner" });
+        const icons = panel.getByRole("list").locator("svg");
+
+        // Act and assert
+        assert.equal(await icons.count(), 64);
+        assert.equal(await panel.locator("li svg[width='24'][aria-hidden='true']:has(*)").count(), 64);
+        await panel.getByRole("button", { name: "Visa små ikoner" }).tap();
+        await page.getByRole("button", { name: "Byt till mörkt tema" }).tap();
+        await page.waitForFunction(() => document.querySelector("main").dataset.theme === "dark");
+        assert.equal(await panel.locator("li svg[width='16'][aria-hidden='true']:has(*)").count(), 64);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

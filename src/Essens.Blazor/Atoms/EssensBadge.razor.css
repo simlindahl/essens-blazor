@@ -1,0 +1,9 @@
+.badge {
+    display: inline-block;
+    padding: .125rem .5rem;
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-surface-soft);
+    color: var(--essens-ink);
+    font-size: .875rem;
+    font-weight: 600;
+}

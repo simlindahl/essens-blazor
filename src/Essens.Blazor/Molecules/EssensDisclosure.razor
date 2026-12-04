@@ -1,0 +1,14 @@
+<details class="disclosure">
+    <summary>
+        @Label
+        <span class="disclosure-icon" aria-hidden="true">
+            <EssensIcon Name="EssensIconName.ChevronDown" Size="20" />
+        </span>
+    </summary>
+    <div class="disclosure-content">@ChildContent</div>
+</details>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

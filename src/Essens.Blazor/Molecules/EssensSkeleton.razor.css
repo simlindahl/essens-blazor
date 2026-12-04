@@ -1,0 +1,6 @@
+.skeleton {
+    block-size: 1em;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-surface-soft);
+}
