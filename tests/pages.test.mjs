@@ -346,11 +346,14 @@ test("rörelseförslagen bekräftar direkt och flikbytet följer senaste valet",
         const marker = demo.getByRole("radio", { name: "Markör" });
         const panel = demo.getByRole("radio", { name: "Panel" });
 
+        const initialButton = await save.boundingBox();
         await save.press("Enter");
         const response = demo.getByRole("status");
         await response.filter({ hasText: "Inställningarna sparades." }).waitFor();
         const mark = response.locator("svg path");
-        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationName), "essens-draw-mark");
+        assert.match(await mark.evaluate(el => getComputedStyle(el).animationName), /^essens-draw-mark(?:-|$)/);
+        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationDuration), "0.16s");
+        assert.deepEqual(await save.boundingBox(), initialButton);
         assert.equal(await save.evaluate(el => el.matches(":focus-visible")), true);
         await marker.press("ArrowRight");
         assert.equal(await panel.isChecked(), true);
