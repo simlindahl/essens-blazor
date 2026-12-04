@@ -1,0 +1,40 @@
+@page "/referenser/resurser"
+@layout ReferenceLayout
+
+<PageTitle>Resurser · ESSENS Blazor</PageTitle>
+
+<EssensToolLayout Title="Resurser">
+    <Filters>
+        <EssensSearchField Label="Sök i resurser" SubmitLabel="Sök" @bind-Query="_draftSearch" OnSearch="ApplySearch" />
+        <EssensSelect Label="Kategori" Options="Categories" @bind-Value="_category" />
+        <div class="resource-actions">
+            <EssensButton OnClick="ClearFilters">Rensa filter</EssensButton>
+            <EssensButton OnClick="ReloadAsync" Disabled="@_loading">Hämta på nytt</EssensButton>
+        </div>
+    </Filters>
+    <ChildContent>
+        <EssensStatusMessage Message="@(_loading ? "Hämtar resurser…" : _failed ? null : ResultCount)" />
+        <EssensStatusMessage Urgent Message="@(_failed ? "Resurserna kunde inte hämtas." : null)" />
+
+        @if (_loading)
+        {
+            <EssensSkeleton />
+        }
+        else if (_failed)
+        {
+            <div><EssensButton OnClick="ReloadAsync">Försök igen</EssensButton></div>
+        }
+        else if (Rows.Count == 0)
+        {
+            <EssensEmptyState Title="Inga resurser matchar">Ändra sökordet eller kategorin.</EssensEmptyState>
+        }
+        else
+        {
+            <EssensDataTable Caption="Resurser" Columns="Columns" Rows="Rows" @bind-Sort="_sort" />
+        }
+
+        <EssensDisclosure Label="Prova ett hämtningsfel">
+            <EssensCheckbox Label="Simulera fel vid nästa hämtning" @bind-Value="_failNext" />
+        </EssensDisclosure>
+    </ChildContent>
+</EssensToolLayout>

@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.8 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.9 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -24,6 +24,7 @@ Piloten refererar till `Essens.Blazor` som NuGet-paket. Båda exemplen kör fris
 
 - [Inställningspiloten](https://simlindahl.github.io/essens-blazor/)
 - [Komponentgalleriet](https://simlindahl.github.io/essens-blazor/galleri/)
+- [Referenssidorna](https://simlindahl.github.io/essens-blazor/galleri/referenser/lasvy/) med läsvy, inställningar och en sökbar resurslista
 
 GitHub Actions bygger de statiska filerna när en ändring landar på `main`. Bygg samma publiceringsyta lokalt med `bash scripts/build-pages.sh /` och servera `artifacts/pages` med en statisk filserver. Standardbasvägen för GitHub Pages är `/essens-blazor/`.
 
@@ -76,5 +77,11 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensDisclosure` | Ange sammanfattningen i `Label` och ge panelen innehåll. Fungerar med webbläsarens växling, även vid statisk rendering. |
 | `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
 | `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
+| `EssensSiteHeader`, `EssensSideNav`, `EssensSiteFooter` | Ange varumärke och hemlänk, sidlänkar och aktuell adress samt innehåll för sidfoten. Kan renderas statiskt. |
+| `EssensAccordion` | Ange en lista `EssensAccordionItem` med etiketter och innehåll. Webbläsaren öppnar en sektion åt gången utan interaktiv Blazor. |
+| `EssensToastRegion` | Uppdatera `Message` i en befintlig instans och hantera `OnDismiss` för att avfärda och vid behov återställa fokus. |
+| `EssensCardGrid<TItem>` | Ange `Items` och ett `Card`-fragment för kortinnehållet. |
+| `EssensDataTable<TRow>` | Ge tabellen en `Caption`, `Columns` och `Rows`. Hantera `SortChanged` eller bind `Sort` för att visa aktuell sortering. Värden förser tabellen med sorterade och filtrerade rader. Sorteringsknapparna kräver interaktiv Blazor. |
+| `EssensReadingLayout`, `EssensOverviewLayout`, `EssensToolLayout` | Ange rubrik och innehåll. Verktygsvyn har även en plats för filter. |
 
 ESSENS `120ms` färgrespons gäller vardagsinteraktioner. Fokus, validering och det funktionella tillståndet uppdateras direkt. Reducerad rörelse ger omedelbara övergångar. De allmänna ikonformerna kommer från Lucide 0.468.0. Space Grotesk används i hela biblioteket. Licenser för Lucide och typsnittet följer med.

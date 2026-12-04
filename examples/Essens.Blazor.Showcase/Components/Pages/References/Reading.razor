@@ -1,0 +1,20 @@
+@page "/referenser/lasvy"
+@layout ReferenceLayout
+
+<PageTitle>Rörelse med mening · ESSENS Blazor</PageTitle>
+
+<EssensReadingLayout Title="Rörelse med mening">
+    <p class="essens-lead">En rörelse hjälper när den visar vad som just hände eller vad som går att göra härnäst.</p>
+    <h2>Ge respons där handlingen sker</h2>
+    <p>När en panel öppnas kan en pil visa det nya läget. Innehållet går att läsa direkt och samma rubrik går att använda för att stänga panelen igen.</p>
+    <h2>Frågor om rörelse</h2>
+    <EssensAccordion Items="Questions" />
+</EssensReadingLayout>
+
+@code {
+    private static readonly IReadOnlyList<EssensAccordionItem> Questions =
+    [
+        new("När ska något röra sig?", @<p>När rörelsen förtydligar en handling, riktning eller förändring.</p>),
+        new("Vad händer vid reducerad rörelse?", @<p>Kontroller och innehåll visar det nya läget direkt.</p>)
+    ];
+}

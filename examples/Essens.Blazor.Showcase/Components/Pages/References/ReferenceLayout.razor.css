@@ -1,0 +1,21 @@
+.reference {
+    min-block-size: 100vh;
+    padding-inline: max(1.25rem, calc((100% - 65rem) / 2));
+}
+
+.reference-layout {
+    display: grid;
+    gap: clamp(1.25rem, 3vw, 2rem);
+    padding-block: 1.5rem 2rem;
+}
+
+main {
+    min-inline-size: 0;
+}
+
+@media (min-width: 46rem) {
+    .reference-layout {
+        grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+        align-items: start;
+    }
+}

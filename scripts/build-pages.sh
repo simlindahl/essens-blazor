@@ -50,6 +50,13 @@ for directory, current, app_base in [(site, "pilot", base), (site / "galleri", "
     raw = raw.replace('<!-- pages-navigation -->', navigation)
     index.write_text(raw, encoding="utf-8", newline="\n")
 
+# GitHub Pages serves a static index for direct visits to each Blazor reference route.
+gallery = site / "galleri"
+for route in ("lasvy", "installningar", "resurser"):
+    destination = gallery / "referenser" / route
+    destination.mkdir(parents=True)
+    (destination / "index.html").write_bytes((gallery / "index.html").read_bytes())
+
 (site / ".nojekyll").touch()
 PY
 
