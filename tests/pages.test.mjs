@@ -561,6 +561,14 @@ test("alla ikoner har giltiga delgester och kontrollens tillstånd når ikonen",
         await page.waitForFunction(() => [...document.querySelectorAll("svg[data-essens-icon]")].every(el => el.getAnimations({ subtree: true }).length === 0));
         await humor.press("Enter");
         assert.equal(await icon.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        await page.goto(site);
+        const pilotSave = page.getByRole("button", { name: "Spara profil" });
+        await pilotSave.press("Enter");
+        await pilotSave.locator('svg[data-essens-icon-phase="activate"]').waitFor({ timeout: 5000 });
+        await page.getByText("Fyll i ett visningsnamn.").waitFor();
+        assert.equal(await pilotSave.evaluate(el => el === document.activeElement), true);
     } finally {
         await page.close();
     }
