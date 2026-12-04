@@ -41,4 +41,4 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
 | `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
 
-ESSENS `120ms` färgrespons gäller vardagsinteraktioner. Fokus, validering och det funktionella tillståndet uppdateras direkt. Reducerad rörelse ger omedelbara övergångar. De allmänna ikonformerna kommer från Lucide 0.468.0. Licenser för Lucide och typsnitten följer med.
+ESSENS `120ms` färgrespons gäller vardagsinteraktioner. Fokus, validering och det funktionella tillståndet uppdateras direkt. Reducerad rörelse ger omedelbara övergångar. De allmänna ikonformerna kommer från Lucide 0.468.0. Space Grotesk används i hela biblioteket. Licenser för Lucide och typsnittet följer med.

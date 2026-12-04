@@ -5,13 +5,6 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: Inter;
-    src: url("fonts/inter.woff2") format("woff2");
-    font-weight: 400 700;
-    font-display: swap;
-}
-
 .essens,
 .essens[data-theme="light"] {
     color-scheme: light;
@@ -57,7 +50,7 @@
 .essens {
     background: var(--essens-canvas);
     color: var(--essens-ink);
-    font: 1.125rem/1.65 Inter, system-ui, sans-serif;
+    font: 1.125rem/1.65 "Space Grotesk", sans-serif;
     overflow-wrap: anywhere;
 }
 
@@ -66,7 +59,6 @@
 }
 
 .essens :where(h1, h2, h3) {
-    font-family: "Space Grotesk", system-ui, sans-serif;
     font-weight: 600;
     letter-spacing: -.02em;
     line-height: 1.15;
