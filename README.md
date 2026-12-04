@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.6 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.7 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -65,6 +65,15 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensRadioGroup<TValue>` | Bind ett gemensamt `Value` och ange typade `EssensRadioOption<TValue>` som alternativ. Hela gruppen eller enskilda alternativ kan inaktiveras. |
 | `EssensRange` | Bind ett `double` inom `Min` och `Max` och ange ett positivt `Step`. Värdet uppdateras medan användaren drar reglaget eller använder tangentbordet. |
 | `EssensProgress` | Ge indikatorn en synlig `Label` och ange `Value` mellan 0 och ett positivt `Max`. Utelämna `Value` för ett förlopp med okänd omfattning. |
+| `EssensLink`, `EssensDivider`, `EssensBadge` | Länk med `Href`, tematisk avdelare och kompakt textmärke. Använd semantiska rubriker och klasserna `essens-lead` och `essens-caption` för ingress och mindre stödtext. |
+| `EssensIconButton` | Ange `Icon`, ett tillgängligt `Label` och `OnClick`. |
+| `EssensFieldGroup` | Gruppera relaterade kontroller med `Legend`. `Disabled` inaktiverar hela gruppen. |
+| `EssensSearchField` | Ange `Label` och `SubmitLabel`, bind `Query` och ta emot frågan i `OnSearch`. Placera komponenten utanför andra formulär. |
+| `EssensBreadcrumbs` | Ange en etikett och en ordnad lista `EssensBreadcrumbItem`. Det sista objektet är den aktuella sidan. |
+| `EssensPagination` | Bind `Page`, ange `PageCount` och ge nav, knappar och sidindikator egna etiketter. |
+| `EssensStatusMessage` | Uppdatera `Message` i en befintlig instans för artig status. Sätt `Urgent` när meddelandet kräver omedelbar uppmärksamhet. |
+| `EssensEmptyState`, `EssensSkeleton` | Ge tomt läge en titel och valfri stödtext. Använd den dekorativa platshållaren tillsammans med en synlig laddningsstatus där innehåll hämtas. |
+| `EssensDisclosure` | Ange sammanfattningen i `Label` och ge panelen innehåll. Fungerar med webbläsarens växling, även vid statisk rendering. |
 | `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
 | `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
 

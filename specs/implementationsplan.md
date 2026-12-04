@@ -69,6 +69,8 @@ Använd `viewBox="0 0 24 24"`, `currentColor`, ESSENS linjemått och jämför op
 | **3 · Organismer, mallar och sidor** | Bygg resterande navigering, återkoppling, paneler, listflöde och mallar. Visa realistiska tomma, laddande och felande lägen där de hör hemma. | De tre referenssidorna sätter ihop komponenterna utan appspecifikt beroende i biblioteket. |
 | **4 · Pilot och 1.0** | Integrera i den valda pilotappen, granska API och dokumentation och packa releasekandidaten. | En oberoende konsument bygger mot paketet. Verifiera statiska assets, tema, fokus och verkliga användarflöden. Publicera till överenskommen kanal efter godkännande. |
 
+Etapp 2 samlar grundkontroller, samtliga 64 ikoner och de återstående molekylerna i version 0.1.7. Galleriet visar [sökning, navigering, återkoppling och expanderbart innehåll](gallerimonster.md) under Mönster.
+
 Följ **SDD → TDD → PR → CI → CD** per avgränsad förändring. Skriv det observerbara acceptansexemplet först. Låt komponenttester täcka semantik och tillstånd och använd webbläsartester för faktiskt fokus, tangentbord och rendering. Lägg resultat och beslut i projektets befintliga ägare för OKF, PR och CI.
 
 ## 6. Acceptans för stabil leverans

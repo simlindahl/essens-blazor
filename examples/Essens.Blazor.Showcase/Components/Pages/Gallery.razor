@@ -22,6 +22,7 @@
 
 @code {
     private bool _dark;
+    private bool _compactIcons;
     private double _previewSize = 1.5;
     private bool _copyReviewed;
     private bool _imageReviewed;
@@ -50,6 +51,7 @@
             new EssensTab("Kontroller", Controls),
             new EssensTab("Formulär", Form),
             new EssensTab("Inställningar", Settings),
+            new EssensTab("Mönster", Patterns),
             new EssensTab("Ikoner", Icons)
         ];
     }
@@ -124,13 +126,18 @@
         </EditForm>
     </div>;
 
-    private static RenderFragment Icons => @<div>
+    private static RenderFragment Patterns => @<GalleryPatterns />;
+
+    private RenderFragment Icons => @<div>
         <h2>Ikoner</h2>
         <p>En fristående ikon kan ha eget namn, som <EssensIcon Name="EssensIconName.CircleCheck" Label="Slutfört" />.</p>
+        <EssensButton OnClick="@(() => _compactIcons = !_compactIcons)">
+            @(_compactIcons ? "Visa ikoner i normal storlek" : "Visa små ikoner")
+        </EssensButton>
         <ul class="icons">
             @foreach (var name in Enum.GetValues<EssensIconName>())
             {
-                <li @key="name"><EssensIcon Name="name" /><span>@name</span></li>
+                <li @key="name"><EssensIcon Name="name" Size="@(_compactIcons ? 16 : 24)" /><span>@name</span></li>
             }
         </ul>
     </div>;
