@@ -353,6 +353,10 @@ test("rörelseförslagen bekräftar direkt och flikbytet följer senaste valet",
             });
         }
 
+        await save.evaluate(async el => {
+            const panel = el.closest(".essens-motion-enter");
+            if (panel) await Promise.allSettled(panel.getAnimations().map(animation => animation.finished));
+        });
         const initialButton = await buttonPosition();
         await save.press("Enter");
         const response = demo.getByRole("status");
