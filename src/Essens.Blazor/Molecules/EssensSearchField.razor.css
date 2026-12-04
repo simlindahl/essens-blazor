@@ -1,0 +1,24 @@
+form {
+    display: grid;
+    gap: .5rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+.search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .5rem;
+}
+
+input {
+    min-inline-size: 0;
+    min-block-size: 48px;
+    padding: .625rem .75rem;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-surface);
+    color: var(--essens-ink);
+}

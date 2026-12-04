@@ -1,0 +1,20 @@
+@if (PageCount > 1)
+{
+    <nav aria-label="@Label">
+        <EssensIconButton Icon="EssensIconName.ChevronLeft" Label="@PreviousLabel"
+                          Disabled="@(Page <= 1)" OnClick="@(() => PageChanged.InvokeAsync(Page - 1))" />
+        <span aria-current="page">@PageLabel(Page, PageCount)</span>
+        <EssensIconButton Icon="EssensIconName.ChevronRight" Label="@NextLabel"
+                          Disabled="@(Page >= PageCount)" OnClick="@(() => PageChanged.InvokeAsync(Page + 1))" />
+    </nav>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string PreviousLabel { get; set; } = "";
+    [Parameter, EditorRequired] public string NextLabel { get; set; } = "";
+    [Parameter, EditorRequired] public Func<int, int, string> PageLabel { get; set; } = (_, _) => "";
+    [Parameter] public int Page { get; set; } = 1;
+    [Parameter] public int PageCount { get; set; }
+    [Parameter] public EventCallback<int> PageChanged { get; set; }
+}

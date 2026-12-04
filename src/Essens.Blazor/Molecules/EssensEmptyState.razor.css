@@ -1,0 +1,9 @@
+.empty-state {
+    padding: .75rem 1rem;
+    border: 1px dashed var(--essens-control);
+    border-radius: var(--essens-radius-surface);
+}
+
+p {
+    margin: 0;
+}

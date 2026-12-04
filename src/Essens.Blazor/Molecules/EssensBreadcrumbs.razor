@@ -1,0 +1,31 @@
+@if (Items.Count > 0)
+{
+    <nav aria-label="@Label">
+        <ol>
+            @for (var index = 0; index < Items.Count; index++)
+            {
+                var item = Items[index];
+                <li>
+                    @if (index > 0)
+                    {
+                        <span class="separator" aria-hidden="true">/</span>
+                    }
+
+                    @if (index == Items.Count - 1)
+                    {
+                        <span aria-current="page">@item.Label</span>
+                    }
+                    else
+                    {
+                        <EssensLink Href="@item.Href">@item.Label</EssensLink>
+                    }
+                </li>
+            }
+        </ol>
+    </nav>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensBreadcrumbItem> Items { get; set; } = [];
+}

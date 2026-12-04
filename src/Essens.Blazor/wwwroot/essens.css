@@ -93,3 +93,13 @@
         outline-color: Highlight;
     }
 }
+
+.essens .essens-lead {
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.essens .essens-caption {
+    color: var(--essens-muted);
+    font-size: 1rem;
+}

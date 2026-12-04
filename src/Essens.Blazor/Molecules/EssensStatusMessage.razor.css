@@ -1,0 +1,9 @@
+.status-message {
+    padding: .5rem .75rem;
+    border-inline-start: 3px solid var(--essens-action);
+    background-color: var(--essens-surface-soft);
+}
+
+.status-message[role="alert"] {
+    border-inline-start-color: var(--essens-error);
+}

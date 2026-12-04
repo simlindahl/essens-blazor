@@ -1,0 +1,8 @@
+<div role="@(Urgent ? "alert" : "status")" class="@(string.IsNullOrEmpty(Message) ? null : "status-message")">
+    @Message
+</div>
+
+@code {
+    [Parameter] public string? Message { get; set; }
+    [Parameter] public bool Urgent { get; set; }
+}
