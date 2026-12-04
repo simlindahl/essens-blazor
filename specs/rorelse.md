@@ -75,3 +75,17 @@ Alla 64 ikoner har en egen rörelse för silhuetten och minst en SVG-del som rö
 | Reducerad rörelse eller inaktiverad kontroll | Ikonen ger ingen onödig rörelse. Kontrollens semantik och funktion är webbplattformens egna. |
 
 Squash och anticipation syns i trycket. Staging gör att kontrollens etikett och fokus bär uppgiften. Pose to pose används för silhuetten medan valda banor ritas längs sin längd. Follow through och överlapp kommer från delarnas korta förskjutning. Ease-out, vridningar och diagonala banor ger slow in/out och arcs. Kläppen, ögat och prickarna får secondary action. Timing skiljer snabb tryckrespons från längre aktivering. Långtryck ger plats för exaggeration. Solid drawing bevarar grundgeometrin och appeal kommer från igenkännbara gester, exempelvis Humors blinkning och Menys tre streck som skuttar åt olika håll.
+
+## Formulärens rytm
+
+| Händelse | Rörelse och funktion |
+|---|---|
+| Fokus når ett fält | Fokus visas direkt. En korallinje vecklar ut sig under etiketten när användaren skriver eller väljer. Sökrutan och reglaget följer samma rytm. |
+| Ett fält blir ogiltigt | Felmarkering och feltext visas direkt. En liten punkt landar bredvid feltexten. Varken texten eller nästa träffyta flyttas av animationen. |
+| Ett ändrat fält blir giltigt | En dekorativ bock ritas i en ring. Valideringssemantiken ligger kvar på den inbyggda kontrollen. |
+| Användaren väljer eller växlar | Rullistans pil följer öppet läge där det stöds. Radiovalet får ett streck och kryssrutan en kort landning. Reglagets tumme följer pekare eller tangent utan fördröjning. |
+| Arbete pågår eller slutförs | Formuläret meddelar pågående arbete. En mätbar process fyller stapeln från tidigare nivå. Okänd omfattning visas med ett stilla mönster. En bekräftelsestämpel tar över när kontrollen lyckas. |
+| Inmatningen fortsätter under en kontroll | Ett svar visas bara för den inmatning som kontrollerades. Snabb inmatning och omval kan fortsätta. |
+| Reducerad rörelse | Samma fokus, fel, val, värde och bekräftelse visas direkt. |
+
+Rörelserna fördelar de tolv principerna där de hjälper. Fokuslinjen förbereder nästa handling och riktar blicken. Kryss och bock använder kompression, tydliga poser, mjuk inbromsning och kort eftersläpning. Pilen använder en båge. Felpunkten och bockens ritade bana är sekundära handlingar. Stapeln använder timing utan att påstå att något går snabbare än det gör. Reglaget behåller geometri och träffyta. Frimodighet och humor får mest utrymme efter lyckad handling, där stämpeln kan fira utan att störa läsning eller inmatning.

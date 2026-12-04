@@ -48,3 +48,8 @@ h2 { margin-block-start: 0; }
     line-height: 1.15;
     font-weight: 600;
 }
+
+.form-feedback {
+    min-block-size: 3rem;
+    margin-block-start: .75rem;
+}

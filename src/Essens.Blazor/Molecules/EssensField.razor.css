@@ -10,6 +10,7 @@ label { font-weight: 600; }
     min-inline-size: 0;
     min-block-size: 48px;
     padding: .625rem .75rem;
+    padding-inline-end: var(--essens-field-padding-end, .75rem);
     border: 1px solid var(--essens-control);
     border-radius: var(--essens-radius-control);
     background: var(--essens-surface);
@@ -26,4 +27,95 @@ label { font-weight: 600; }
 .field ::deep :is(input:not([type="range"]), select, textarea):disabled {
     background: var(--essens-surface-soft);
     color: var(--essens-muted);
+}
+
+label {
+    position: relative;
+    padding-inline-end: 1.65rem;
+}
+
+label::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    inline-size: 1.25rem;
+    block-size: 2px;
+    background: var(--essens-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+label:dir(rtl)::after {
+    transform-origin: right center;
+}
+
+.field:focus-within label::after {
+    transform: scaleX(1);
+}
+
+.field-mark {
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: 0;
+    display: none;
+    color: var(--essens-success);
+}
+
+.field:has(.modified.valid:not([aria-invalid="true"])) .field-mark {
+    display: block;
+}
+
+.error {
+    position: relative;
+}
+
+.error:has(.validation-message) {
+    padding-inline-start: 1.15rem;
+}
+
+.error:has(.validation-message)::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: .45em;
+    inline-size: .45em;
+    block-size: .45em;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    label::after {
+        transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land);
+    }
+
+    .field-mark {
+        animation: field-approval var(--essens-motion-enter-duration) var(--essens-motion-land) both;
+    }
+
+    .field-mark path {
+        stroke-dasharray: 1;
+        animation: field-check var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+    }
+
+    .error:has(.validation-message)::before {
+        animation: field-nudge var(--essens-motion-toggle-duration) var(--essens-motion-land) both;
+    }
+}
+
+@keyframes field-approval {
+    from { transform: rotate(-18deg) scale(.64); }
+    68% { transform: rotate(5deg) scale(1.12); }
+    to { transform: none; }
+}
+
+@keyframes field-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes field-nudge {
+    from { transform: translateX(.35rem) scale(.7); }
+    to { transform: none; }
 }

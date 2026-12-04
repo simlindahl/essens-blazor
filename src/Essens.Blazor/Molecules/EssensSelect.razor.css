@@ -1,0 +1,49 @@
+.select-control {
+    position: relative;
+    min-inline-size: 0;
+}
+
+.select-control ::deep select:not([multiple]) {
+    appearance: none;
+    --essens-field-padding-end: 2.5rem;
+}
+
+.select-chevron {
+    position: absolute;
+    inset-inline-end: .75rem;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--essens-action);
+}
+
+.select-control:has(select[multiple]) .select-chevron {
+    display: none;
+}
+
+.select-control:has(select:disabled) .select-chevron {
+    color: var(--essens-muted);
+}
+
+@supports selector(select:open) {
+    .select-control:has(select:open) .select-chevron {
+        transform: translateY(-50%) rotate(180deg);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .select-chevron {
+        transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land);
+    }
+}
+
+@media (forced-colors: active) {
+    .select-control ::deep select:not([multiple]) {
+        appearance: auto;
+        --essens-field-padding-end: .75rem;
+    }
+
+    .select-chevron {
+        display: none;
+    }
+}
