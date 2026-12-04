@@ -1,0 +1,26 @@
+.essens-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-inline-size: 44px;
+    min-block-size: 48px;
+    padding: .5rem 1.5rem;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background: var(--essens-surface);
+    color: var(--essens-ink);
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    transition: background-color var(--essens-motion-duration) var(--essens-motion-ease);
+}
+
+.essens-button:not(:disabled) { cursor: pointer; }
+.essens-button:not(:disabled):hover,
+.essens-button:not(:disabled):active { background: var(--essens-surface-soft); }
+.essens-button:not(:disabled):active { box-shadow: inset 0 0 0 1px var(--essens-control); }
+.essens-primary { background: var(--essens-action); color: var(--essens-on-action); border-color: var(--essens-action); }
+.essens-primary:not(:disabled):hover { background: var(--essens-hover); }
+.essens-primary:not(:disabled):active { background: var(--essens-pressed); box-shadow: none; }
+.essens-button:disabled { background: var(--essens-surface-soft); color: var(--essens-muted); border-style: dashed; }

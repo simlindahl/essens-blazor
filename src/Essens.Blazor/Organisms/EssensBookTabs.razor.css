@@ -1,0 +1,48 @@
+.book-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding-inline: .5rem;
+}
+
+.book-tab {
+    position: relative;
+    min-inline-size: 44px;
+    min-block-size: 48px;
+    padding: .5rem .85rem;
+    border: 1px solid transparent;
+    border-radius: var(--essens-radius-surface) var(--essens-radius-surface) 0 0;
+    background: transparent;
+    color: var(--essens-ink);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--essens-motion-duration) var(--essens-motion-ease);
+}
+
+.book-tab:hover { background: var(--essens-surface-soft); }
+
+.book-tab[aria-selected="true"] {
+    border-color: var(--essens-line);
+    border-block-end-color: var(--essens-surface);
+    background: var(--essens-surface);
+    color: var(--essens-action);
+    z-index: 1;
+}
+
+.book-tab[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: .85rem;
+    border-block-start: 2px solid currentColor;
+}
+
+.book-tab:focus-visible { z-index: 2; }
+
+.book-panel {
+    margin-block-start: -1px;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--essens-line);
+    border-radius: var(--essens-radius-surface);
+    background: var(--essens-surface);
+}

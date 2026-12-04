@@ -1,0 +1,21 @@
+.field {
+    display: grid;
+    gap: .5rem;
+}
+
+label { font-weight: 600; }
+
+input {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: .625rem .75rem;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background: var(--essens-surface);
+    color: var(--essens-ink);
+}
+
+input[aria-invalid="true"] { border-color: var(--essens-error); }
+.hint { color: var(--essens-muted); font-size: 1rem; }
+.error { color: var(--essens-error); font-size: 1rem; }
+.error:empty { margin-block-start: -.5rem; }
