@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rörelselabb · ESSENS</title>
+<link rel="stylesheet" href="../_content/Essens.Blazor/essens.css">
+<style>
+body.essens { margin:0; color-scheme:dark; background:#1b1e2b; color:#f9f7f5; }
+main { width:min(100% - 2rem, 76rem); margin:auto; padding:2rem 0 3rem; }
+a.back { color:#ef8354; text-underline-offset:.25em; }
+h1 { margin:.85rem 0 .45rem; font-size:clamp(2.6rem, 9vw, 5.2rem); }
+.intro { margin:0 0 2rem; color:#c7c9d4; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1rem; }
+article { min-width:0; border:1px solid #525b72; border-radius:.85rem; overflow:hidden; background:#2d3142; }
+.stage { position:relative; isolation:isolate; display:grid; place-items:center; block-size:232px; overflow:hidden; background:radial-gradient(ellipse at 50% 70%,#404b64,#222635 72%); }
+.stage::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(circle,#9ea6bc55 1px,transparent 1.5px) 0 0 / 18px 18px; mask-image:radial-gradient(ellipse,#000,transparent 75%); }
+.copy { padding:1.05rem 1.15rem 1.2rem; }
+h2 { margin:0 0 .4rem; font-size:1.45rem; }
+p { margin:0 0 .9rem; }
+.copy p { color:#d5d7e0; }
+button { min-height:48px; padding:.45rem 1rem; border:0; border-radius:.25rem; background:#ef8354; color:#222635; font:inherit; font-weight:700; cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+.fold-stage { perspective:650px; }
+.fold { width:68%; height:130px; position:relative; border:1px solid #9faabf; border-radius:.4rem; padding:1rem; background:#2d3142; color:#fff; font-weight:650; }
+.fold [hidden] { display:none; }
+.lines { display:grid; gap:.6rem; margin-top:.7rem; }
+.lines i { display:block; height:5px; background:#bfc0c0; border-radius:20px; }
+.lines i:last-child { width:65%; }
+.lid { position:absolute; inset:0; display:grid; place-items:center; border-radius:.35rem; background:linear-gradient(135deg,#ffad87,#ef8354 68%,#c85730); transform-origin:50% 0; backface-visibility:hidden; box-shadow:0 8px 26px #19152388; color:#252938; }
+.fold[aria-hidden="true"] { visibility:hidden; }
+.fold-stage[data-open] .lid { transform:rotateX(-106deg); }
+.fold-stage:not([data-open]) .fold { visibility:visible; }
+.sent-stage svg { width:min(100%,290px); height:210px; overflow:visible; }
+.route { fill:none; stroke:#8b96ae; stroke-dasharray:3 7; opacity:.72; }
+.plane { fill:#ef8354; stroke:#2d3142; stroke-width:1.8; }
+.receipt { fill:none; stroke:#a9e3bc; stroke-width:3; opacity:0; }
+.sent-stage[data-sent] .plane { opacity:0; }
+.sent-stage[data-sent] .receipt { opacity:1; }
+.tiles { width:72%; display:grid; grid-template-columns:1fr; gap:.55rem; }
+.tiles[data-grid] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tile { display:flex; align-items:center; gap:.7rem; height:36px; border-radius:.3rem; padding:.5rem; border:1px solid #8793ad; background:#343d52; color:white; font-size:.86rem; white-space:nowrap; }
+.tiles[data-grid] .tile { height:66px; flex-direction:column; justify-content:center; gap:.25rem; }
+.tile i { width:11px; height:11px; flex:none; border-radius:30%; background:#ef8354; }
+.tile:nth-child(2n) i { background:#bfc0c0; }
+</style>
+</head>
+<body class="essens" data-theme="dark">
+<main>
+<a class="back" href="../">Till komponentgalleriet</a>
+<h1>Rörelselabb</h1>
+<p class="intro">Prova hur rörelse kan öppna ett innehåll, visa vart något tar vägen och hålla ihop ett layoutbyte.</p>
+<div class="gallery">
+<article>
+  <div class="stage fold-stage" id="fold-stage">
+    <div class="fold">
+      <div id="fold-content" hidden>Förhandsvisning <div class="lines" aria-hidden="true"><i></i><i></i></div></div>
+      <div class="lid" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="7" y="12" width="34" height="24" rx="3"/><path d="m8 14 16 13 16-13"/></svg></div>
+    </div>
+  </div>
+  <div class="copy">
+    <h2>Vik upp</h2>
+    <p>Ett lock viks upp som papper och visar innehållet där du öppnade det.</p>
+    <button id="fold-button" type="button" aria-expanded="false" aria-controls="fold-content">Öppna förhandsvisning</button>
+  </div>
+</article>
+<article>
+  <div class="stage sent-stage">
+    <svg aria-hidden="true" viewBox="0 0 290 210">
+      <path class="route" d="M56 155C113 184 97 24 233 55"/>
+      <circle cx="233" cy="55" r="20" fill="#343d52" stroke="#9ea8bc"/>
+      <path class="receipt" d="m224 55 6 6 12-13" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      <path class="plane" d="m-20 1 36-12-9 24-9-8-6 7 1-9z" style="transform:translate(56px,155px)"/>
+    </svg>
+  </div>
+  <div class="copy">
+    <h2>Skicka</h2>
+    <p>Pappersplanet följer en båge till mottagaren där en bock bekräftar att det kom fram.</p>
+    <button id="send-button" type="button">Skicka meddelandet</button>
+    <span id="sent-status" role="status"></span>
+  </div>
+</article>
+<article>
+  <div class="stage">
+    <div class="tiles" id="tiles">
+      <div class="tile"><i></i>Skisser</div><div class="tile"><i></i>Bilder</div>
+      <div class="tile"><i></i>Ikoner</div><div class="tile"><i></i>Texter</div>
+    </div>
+  </div>
+  <div class="copy">
+    <h2>Byt vy</h2>
+    <p>Samma kort flyttar till sina nya platser när du byter mellan lista och rutnät.</p>
+    <button id="view-button" type="button" aria-pressed="false" aria-controls="tiles">Visa rutnät</button>
+  </div>
+</article>
+</div>
+</main>
+<script>
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const ease = "cubic-bezier(.2,.8,.2,1)";
+const animations = new Map();
+
+function play(element, frames, options) {
+    animations.get(element)?.cancel();
+    if (reduced.matches) return;
+    const animation = element.animate(frames, options);
+    animations.set(element, animation);
+    const remove = () => {
+        if (animations.get(element) === animation) animations.delete(element);
+    };
+    animation.onfinish = remove;
+    animation.oncancel = remove;
+}
+
+reduced.addEventListener("change", () => {
+    if (reduced.matches) {
+        for (const animation of animations.values()) animation.cancel();
+    }
+});
+
+const fold = document.querySelector(".fold-stage");
+const lid = fold.querySelector(".lid");
+const foldContent = document.querySelector("#fold-content");
+const foldButton = document.querySelector("#fold-button");
+foldButton.addEventListener("click", () => {
+    const initialPose = getComputedStyle(lid).transform;
+    const open = fold.toggleAttribute("data-open");
+    foldButton.setAttribute("aria-expanded", open);
+    foldButton.textContent = open ? "Stäng förhandsvisning" : "Öppna förhandsvisning";
+    foldContent.hidden = !open;
+    play(lid, [
+        { transform: initialPose },
+        { transform: open ? "rotateX(-106deg)" : "rotateX(0)" }
+    ], { duration: 720, easing: ease });
+});
+
+const flight = document.querySelector(".sent-stage");
+const plane = flight.querySelector(".plane");
+const receipt = flight.querySelector(".receipt");
+const status = document.querySelector("#sent-status");
+document.querySelector("#send-button").addEventListener("click", () => {
+    flight.dataset.sent = "";
+    status.textContent = "Skickat.";
+    play(plane, [
+        { transform: "translate(56px,155px) rotate(0deg) scale(1)", opacity: 1 },
+        { transform: "translate(37px,169px) rotate(-12deg) scale(.93)", opacity: 1, offset: .14 },
+        { transform: "translate(105px,126px) rotate(-40deg) scale(.95)", opacity: 1, offset: .42 },
+        { transform: "translate(172px,63px) rotate(-18deg) scale(.8)", opacity: 1, offset: .7 },
+        { transform: "translate(233px,55px) rotate(12deg) scale(.3)", opacity: 0 }
+    ], { duration: 950, easing: "linear" });
+    play(receipt, [
+        { opacity: 0, strokeDasharray: "1", strokeDashoffset: 1 },
+        { opacity: 1, strokeDasharray: "1", strokeDashoffset: 0 }
+    ], { delay: 740, duration: 380, easing: ease, fill: "backwards" });
+});
+
+const tiles = document.querySelector("#tiles");
+const cards = [...tiles.children];
+const viewButton = document.querySelector("#view-button");
+viewButton.addEventListener("click", () => {
+    const previous = cards.map(card => card.getBoundingClientRect());
+    for (const card of cards) animations.get(card)?.cancel();
+    const grid = tiles.toggleAttribute("data-grid");
+    viewButton.setAttribute("aria-pressed", grid);
+    viewButton.textContent = grid ? "Visa lista" : "Visa rutnät";
+    const current = cards.map(card => card.getBoundingClientRect());
+    cards.forEach((card, index) => {
+        const old = previous[index];
+        const next = current[index];
+        play(card, [
+            { transformOrigin: "0 0", transform: `translate(${old.x - next.x}px,${old.y - next.y}px) scale(${old.width / next.width},${old.height / next.height})` },
+            { transformOrigin: "0 0", transform: "none" }
+        ], { duration: 630, easing: ease });
+    });
+});
+</script>
+</body>
+</html>

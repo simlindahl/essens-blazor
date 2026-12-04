@@ -417,6 +417,38 @@ test("lässtexters scrollrespons går framåt, backar och respekterar reducerad 
     }
 });
 
+test("rörelselabbet svarar direkt, avbryter och respekterar reducerad rörelse", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/rorelselabb/");
+        const fold = page.getByRole("button", { name: "Öppna förhandsvisning" });
+        await fold.press("Enter");
+        const close = page.getByRole("button", { name: "Stäng förhandsvisning" });
+        assert.equal(await close.getAttribute("aria-expanded"), "true");
+        assert.ok(await page.locator(".lid").evaluate(el => el.getAnimations().length > 0));
+        await close.press("Enter");
+        assert.equal(await fold.getAttribute("aria-expanded"), "false");
+
+        await page.getByRole("button", { name: "Skicka meddelandet" }).tap();
+        await page.getByRole("status").filter({ hasText: "Skickat." }).waitFor();
+        assert.ok(await page.locator(".plane").evaluate(el => el.getAnimations().length > 0));
+
+        await page.getByRole("button", { name: "Visa rutnät" }).press("Enter");
+        await page.getByRole("button", { name: "Visa lista" }).press("Enter");
+        await page.getByRole("button", { name: "Visa rutnät" }).press("Enter");
+        assert.equal(await page.getByRole("button", { name: "Visa lista" }).getAttribute("aria-pressed"), "true");
+        assert.ok(await page.locator(".tile").first().evaluate(el => el.getAnimations().length > 0));
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.waitForFunction(() => document.getAnimations().length === 0);
+        await fold.press("Enter");
+        assert.equal(await close.getAttribute("aria-expanded"), "true");
+        assert.equal(await page.locator(".lid").evaluate(el => el.getAnimations().length), 0);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
