@@ -79,3 +79,70 @@ test("touch, tangentbord och reducerad rörelse samverkar i inställningsformul�
         await page.close();
     }
 });
+
+function luminance(hex) {
+    const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
+    const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+
+    return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
+}
+
+function assertContrast(foreground, background, minimum, description) {
+    assert.match(foreground, /^#[0-9a-f]{6}$/i);
+    assert.match(background, /^#[0-9a-f]{6}$/i);
+    const [dark, light] = [luminance(foreground), luminance(background)].sort((a, b) => a - b);
+    const ratio = (light + .05) / (dark + .05);
+    assert.ok(ratio >= minimum, `${description}: ${ratio.toFixed(2)}:1, väntat minst ${minimum}:1`);
+}
+
+test("den blågrå paletten bevarar kontrasten genom båda teman", async () => {
+    // Arrange
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    try {
+        await page.goto(site + "galleri/");
+        const gallery = page.locator("main");
+        const roles = [
+            "canvas", "surface", "surface-soft", "ink", "muted", "control", "focus",
+            "action", "on-action", "hover", "pressed", "accent", "on-accent", "error", "success"
+        ];
+
+        // Act
+        async function readTheme(theme) {
+            await page.waitForFunction(value => document.querySelector("main")?.dataset.theme === value, theme);
+
+            return gallery.evaluate((element, properties) => {
+                const style = getComputedStyle(element);
+
+                return Object.fromEntries(properties.map(role => [role, style.getPropertyValue(`--essens-${role}`).trim()]));
+            }, roles);
+        }
+
+        const light = await readTheme("light");
+        await page.getByRole("button", { name: "Byt till mörkt tema" }).click();
+        const dark = await readTheme("dark");
+
+        // Assert
+        assert.deepEqual([light.canvas, light.action, light.accent], ["#f4f4ee", "#0a374f", "#ff783f"]);
+        assert.deepEqual([dark.canvas, dark.action, dark.accent], ["#1a1a19", "#91cded", "#ff8d59"]);
+
+        for (const [mode, colors] of Object.entries({ light, dark })) {
+            for (const surface of ["canvas", "surface", "surface-soft"]) {
+                for (const text of ["ink", "muted", "action", "error", "success"]) {
+                    assertContrast(colors[text], colors[surface], 4.5, `${mode} ${text} på ${surface}`);
+                }
+
+                for (const control of ["control", "focus"]) {
+                    assertContrast(colors[control], colors[surface], 3, `${mode} ${control} på ${surface}`);
+                }
+            }
+
+            for (const button of ["action", "hover", "pressed"]) {
+                assertContrast(colors["on-action"], colors[button], 4.5, `${mode} knapp ${button}`);
+            }
+
+            assertContrast(colors["on-accent"], colors.accent, 4.5, `${mode} accenttext`);
+        }
+    } finally {
+        await page.close();
+    }
+});
