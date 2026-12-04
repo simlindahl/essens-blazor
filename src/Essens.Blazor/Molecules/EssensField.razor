@@ -1,0 +1,34 @@
+@using System.Linq.Expressions
+@typeparam TValue
+
+<div class="field">
+    <label for="@_id">@Label</label>
+    @ChildContent((_id, DescriptionIds))
+
+    @if (HasHint)
+    {
+        <div id="@HintId" class="hint">@Hint</div>
+    }
+
+    <div id="@ErrorId" class="error" aria-live="polite">
+        @if (EditContext is not null && ValueExpression is not null)
+        {
+            <ValidationMessage For="ValueExpression" />
+        }
+    </div>
+</div>
+
+@code {
+    private readonly string _id = $"essens-field-{Guid.NewGuid():N}";
+
+    [CascadingParameter] private EditContext? EditContext { get; set; }
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public Expression<Func<TValue>>? ValueExpression { get; set; }
+    [Parameter, EditorRequired] public RenderFragment<(string Id, string DescribedBy)> ChildContent { get; set; } = default!;
+
+    private bool HasHint => !string.IsNullOrWhiteSpace(Hint);
+    private string HintId => $"{_id}-hint";
+    private string ErrorId => $"{_id}-error";
+    private string DescriptionIds => HasHint ? $"{HintId} {ErrorId}" : ErrorId;
+}

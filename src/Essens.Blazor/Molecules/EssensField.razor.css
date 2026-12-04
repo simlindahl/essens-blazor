@@ -5,16 +5,25 @@
 
 label { font-weight: 600; }
 
-input {
+.field ::deep :is(input, select, textarea) {
     inline-size: 100%;
+    min-inline-size: 0;
     min-block-size: 48px;
     padding: .625rem .75rem;
     border: 1px solid var(--essens-control);
     border-radius: var(--essens-radius-control);
     background: var(--essens-surface);
     color: var(--essens-ink);
+    font: inherit;
+    transition: border-color var(--essens-motion-duration) var(--essens-motion-ease);
 }
 
-input[aria-invalid="true"] { border-color: var(--essens-error); }
+.field ::deep :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--essens-error); }
+.field ::deep textarea { resize: vertical; }
 .hint { color: var(--essens-muted); font-size: 1rem; }
 .error { min-block-size: 1.65em; color: var(--essens-error); font-size: 1rem; }
+
+.field ::deep :is(input, select, textarea):disabled {
+    background: var(--essens-surface-soft);
+    color: var(--essens-muted);
+}
