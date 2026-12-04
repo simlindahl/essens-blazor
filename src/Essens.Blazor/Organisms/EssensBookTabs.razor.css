@@ -46,3 +46,19 @@
     border-radius: var(--essens-radius-surface);
     background: var(--essens-surface);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .book-tab[aria-selected="true"]::before {
+        transform-origin: left center;
+        animation: tab-marker var(--essens-motion-enter-duration) var(--essens-motion-land) both;
+    }
+
+    .book-tab[aria-selected="true"]:dir(rtl)::before {
+        transform-origin: right center;
+    }
+}
+
+@keyframes tab-marker {
+    from { transform: scaleX(.24); }
+    to { transform: scaleX(1); }
+}

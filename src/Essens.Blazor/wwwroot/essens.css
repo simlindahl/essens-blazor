@@ -34,8 +34,11 @@
     --essens-radius-control: 3px;
     --essens-radius-surface: 6px;
     --essens-motion-duration: 120ms;
-    --essens-motion-enter-duration: 160ms;
-    --essens-motion-enter-distance: .375rem;
+    --essens-motion-enter-duration: 300ms;
+    --essens-motion-enter-distance: .875rem;
+    --essens-motion-confirm-duration: 420ms;
+    --essens-motion-toggle-duration: 220ms;
+    --essens-motion-land: cubic-bezier(.2, .75, .24, 1);
     --essens-motion-ease: ease-out;
 }
 
@@ -91,6 +94,9 @@
     .essens,
     .essens[data-theme] {
         --essens-motion-duration: 0ms;
+        --essens-motion-enter-duration: 0ms;
+        --essens-motion-confirm-duration: 0ms;
+        --essens-motion-toggle-duration: 0ms;
     }
 }
 
@@ -112,7 +118,16 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .essens .essens-motion-enter {
-        animation: essens-motion-enter var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+        animation: essens-motion-enter var(--essens-motion-enter-duration) var(--essens-motion-land) both;
+    }
+
+    .essens .essens-hero-enter {
+        transform-origin: left center;
+        animation: essens-hero-land var(--essens-motion-confirm-duration) var(--essens-motion-land) both;
+    }
+
+    .essens .essens-hero-follow {
+        animation: essens-motion-enter var(--essens-motion-enter-duration) var(--essens-motion-land) 45ms both;
     }
 
     @supports (animation-timeline: view()) and (animation-range: entry 8% entry 90%) {
@@ -127,4 +142,33 @@
 @keyframes essens-motion-enter {
     from { transform: translateY(var(--essens-motion-enter-distance)); }
     to { transform: translateY(0); }
+}
+
+@keyframes essens-hero-land {
+    from { transform: translateY(1.25rem) rotate(-.9deg); }
+    75% { transform: translateY(-.1rem) rotate(.45deg); }
+    to { transform: translateY(0); }
+}
+
+.essens .essens-hero-enter::after {
+    content: "";
+    display: inline-block;
+    inline-size: .56em;
+    block-size: .56em;
+    margin-inline-start: .2em;
+    vertical-align: .28em;
+    background: var(--essens-accent);
+    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .essens .essens-hero-enter::after {
+        animation: essens-hello-spark 490ms var(--essens-motion-land) 120ms both;
+    }
+}
+
+@keyframes essens-hello-spark {
+    from { transform: translate(-.28em, .12em) rotate(-46deg) scale(0); }
+    68% { transform: translate(.05em, -.09em) rotate(12deg) scale(1.3); }
+    to { transform: none; }
 }

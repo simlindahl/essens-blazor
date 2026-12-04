@@ -10,13 +10,13 @@
         </EssensButton>
     </header>
 
-    <h1>Komponentgalleri</h1>
-    <p class="intro">Grundkontroller, bokflikar och ikoner för Blazor.</p>
+    <h1 class="essens-hero-enter">Komponentgalleri</h1>
+    <p class="intro essens-hero-follow">Grundkontroller, bokflikar och ikoner för Blazor.</p>
 
     <p><EssensLink Href="referenser/lasvy/">Öppna referenssidorna</EssensLink></p>
 
-    <EssensBookTabs Label="Komponentkatalog" Tabs="_tabs" />
-    <p role="status">@_status</p>
+    <EssensBookTabs Label="Komponentkatalog" Tabs="_tabs" AnimateIncoming />
+    <EssensStatusMessage Message="@_status" />
     <EssensConfirmDialog @ref="_dialog" Title="Bekräfta provet"
                          Message="Det här är ett exempel på dialogens beteende."
                          CancelLabel="Avbryt" ConfirmLabel="Bekräfta" OnConfirmed="Confirm" />

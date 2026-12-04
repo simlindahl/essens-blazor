@@ -20,3 +20,10 @@ nav ::deep a[aria-current="page"] {
     font-weight: 600;
     text-decoration: none;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    nav ::deep a {
+        transition: background-color var(--essens-motion-duration) var(--essens-motion-ease),
+                    border-color var(--essens-motion-toggle-duration) var(--essens-motion-land);
+    }
+}

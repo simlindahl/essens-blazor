@@ -24,3 +24,21 @@
 .essens-primary:not(:disabled):hover { background: var(--essens-hover); }
 .essens-primary:not(:disabled):active { background: var(--essens-pressed); box-shadow: none; }
 .essens-button:disabled { background: var(--essens-surface-soft); color: var(--essens-muted); border-style: dashed; }
+
+.button-content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-inline-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .button-content {
+        transition: transform var(--essens-motion-duration) var(--essens-motion-land);
+    }
+
+    .essens-button:not(:disabled):active .button-content {
+        transform: translateY(2px) scale(.96);
+    }
+}

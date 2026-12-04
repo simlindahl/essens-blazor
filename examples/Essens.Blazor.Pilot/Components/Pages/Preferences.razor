@@ -4,11 +4,17 @@
 
 <main class="sheet">
     <p class="brand">ESSENS</p>
-    <h1>Inställningar</h1>
-    <p class="intro">Anpassa hur din profil visas.</p>
+    <h1 class="essens-hero-enter">Inställningar</h1>
+    <p class="intro essens-hero-follow">Anpassa hur din profil visas.</p>
 
-    <EssensBookTabs Label="Inställningar" Tabs="_tabs" />
-    <p role="status">@_status</p>
+    <EssensBookTabs Label="Inställningar" Tabs="_tabs" AnimateIncoming />
+    <div role="status">
+        @if (_status is not null)
+        {
+            <EssensConfirmationMark />
+            <p class="essens-motion-enter">@_status</p>
+        }
+    </div>
 </main>
 
 <EssensConfirmDialog @ref="_dialog" Title="Spara profil?"

@@ -1,6 +1,6 @@
 <button @ref="_button" type="@Type" class="essens-button @(Primary ? "essens-primary" : null)"
         disabled="@Disabled" @onclick="OnClick" @attributes="AdditionalAttributes">
-    @ChildContent
+    <span class="button-content">@ChildContent</span>
 </button>
 
 @code {

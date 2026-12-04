@@ -1,6 +1,8 @@
 @typeparam TRow
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
-<div class="table-scroll" role="region" aria-label="@Caption" tabindex="0">
+<div @ref="_root" class="table-scroll" role="region" aria-label="@Caption" tabindex="0">
     <table>
         <caption>@Caption</caption>
         <thead>
@@ -27,7 +29,7 @@
         <tbody>
             @foreach (var row in Rows)
             {
-                <tr>
+                <tr @key="RowKey?.Invoke(row)">
                     @foreach (var column in Columns)
                     {
                         <td>@column.Value(row)</td>
@@ -39,11 +41,49 @@
 </div>
 
 @code {
+    private ElementReference _root;
+    private IJSObjectReference? _motion;
+
+    [Parameter] public Func<TRow, object>? RowKey { get; set; }
+
     [Parameter, EditorRequired] public string Caption { get; set; } = "";
     [Parameter, EditorRequired] public IReadOnlyList<EssensTableColumn<TRow>> Columns { get; set; } = [];
     [Parameter, EditorRequired] public IEnumerable<TRow> Rows { get; set; } = [];
     [Parameter] public EssensTableSort? Sort { get; set; }
     [Parameter] public EventCallback<EssensTableSort> SortChanged { get; set; }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (RowKey is null)
+        {
+            return;
+        }
+
+        if (_motion is null)
+        {
+            _motion = await JS.InvokeAsync<IJSObjectReference>(
+                "import", "./_content/Essens.Blazor/Organisms/EssensDataTable.razor.js");
+            await _motion.InvokeVoidAsync("initialize", _root);
+        }
+
+        await _motion.InvokeVoidAsync("settle", _root);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_motion is not null)
+        {
+            try
+            {
+                await _motion.InvokeVoidAsync("dispose", _root);
+                await _motion.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+                // The browser is no longer connected.
+            }
+        }
+    }
 
     private Task RequestSortAsync(string key) =>
         SortChanged.InvokeAsync(new EssensTableSort(key, Sort?.Key == key && !Sort.Descending));

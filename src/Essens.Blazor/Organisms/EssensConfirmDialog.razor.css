@@ -19,3 +19,24 @@ h2 { margin-block-start: 0; }
     gap: .75rem;
     margin-block-start: 1.5rem;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    dialog[open] {
+        animation: dialog-land var(--essens-motion-confirm-duration) var(--essens-motion-land) both;
+    }
+
+    dialog[open]::backdrop {
+        animation: backdrop-enter var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+    }
+}
+
+@keyframes dialog-land {
+    from { transform: translateY(1.25rem) scale(.97); }
+    75% { transform: translateY(-.125rem) scale(1); }
+    to { transform: none; }
+}
+
+@keyframes backdrop-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
