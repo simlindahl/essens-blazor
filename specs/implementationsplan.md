@@ -80,12 +80,12 @@ Följ **SDD → TDD → PR → CI → CD** per avgränsad förändring. Skriv de
 
 ## Beslut vid implementationens start
 
-Fastställ **repo och ägare**, **första konsumerande app och render mode** samt **paketets distributionskanal**. Ett eget privat repo med ett galleri och en pilot via paket är förslaget om flera appar ska konsumera samma versionerade bibliotek. Om en etablerad ESSENS-kodbas redan äger design tokens och paket, pröva den som hem först.
+Fastställ **repo och ägare**, **första konsumerande app och render mode** samt **paketets distributionskanal**. Biblioteket ägs i repot `simlindahl/essens-blazor`. GitHub Pages levererar pilot och galleri. En separat gemensam NuGet-kanal beslutas när fler appar behöver paketet.
 
 ## Referenser
 
-- [ESSENS – visuell identitet och upplevelse v2.2](https://chatgpt.com/library?file_id=libfile_fde3_f-59042fe574cc81919649aa63b1475873_62d749a0b0b4819183f1526a997b45be&account_id=personal)
-- [Dev Workflow](https://chatgpt.com/plugins/plugins_6af747dbe37881918bde3e074e2c6c77) med `ui-motion`, `frontend-blazor` och referensen för ESSENS bokflikar
+- ESSENS – visuell identitet och upplevelse v2.2, med projektets [färgprofil i pilotspecifikationen](pilot.md#färgprofil).
+- Dev Workflow med `ui-motion` och `frontend-blazor`.
 - [Brad Frost – Atomic Design Methodology](https://atomicdesign.bradfrost.com/chapter-2/)
 - [Microsoft Learn – Razor Class Libraries](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/class-libraries?view=aspnetcore-10.0) och [Blazor render modes](https://learn.microsoft.com/en-us/aspnet/core/blazor/components/render-modes?view=aspnetcore-10.0)
 - [Microsoft – .NET Support Policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core)

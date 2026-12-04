@@ -1,10 +1,10 @@
 # ESSENS Blazor
 
-Första versionen, 0.1.0, visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.1 visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
-Kräver .NET 10 SDK.
+Kräver .NET 10 SDK enligt `global.json`.
 
 ```sh
 dotnet run --project examples/Essens.Blazor.Showcase
@@ -18,7 +18,14 @@ dotnet restore examples/Essens.Blazor.Pilot --configfile NuGet.pilot.config
 dotnet run --project examples/Essens.Blazor.Pilot --no-restore
 ```
 
-Piloten refererar till `Essens.Blazor` som ett NuGet-paket. Galleri och pilot använder Interactive Server för formulär, flikar och dialog. Varje värd äger sitt render mode.
+Piloten refererar till `Essens.Blazor` som NuGet-paket. Båda exemplen kör fristående Blazor WebAssembly. Formulär, flikar och dialog körs i webbläsaren.
+
+## Publicerad förhandsvisning
+
+- [Inställningspiloten](https://simlindahl.github.io/essens-blazor/)
+- [Komponentgalleriet](https://simlindahl.github.io/essens-blazor/galleri/)
+
+GitHub Actions bygger de statiska filerna när en ändring landar på `main`. Bygg samma publiceringsyta lokalt med `bash scripts/build-pages.sh /` och servera `artifacts/pages` med en statisk filserver. Standardbasvägen för GitHub Pages är `/essens-blazor/`.
 
 ## Använd komponenterna
 
