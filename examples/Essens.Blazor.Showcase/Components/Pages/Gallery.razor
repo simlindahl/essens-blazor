@@ -1,0 +1,95 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Komponentgalleri · ESSENS Blazor</PageTitle>
+
+<main class="essens gallery" data-theme="@(_dark ? "dark" : "light")">
+    <header>
+        <p class="brand">ESSENS</p>
+        <EssensButton OnClick="@(() => _dark = !_dark)">
+            @(_dark ? "Byt till ljust tema" : "Byt till mörkt tema")
+        </EssensButton>
+    </header>
+
+    <h1>Komponentgalleri</h1>
+    <p class="intro">Grundkontroller, bokflikar och ikoner för Blazor.</p>
+
+    <EssensBookTabs Label="Komponentkatalog" Tabs="_tabs" />
+    <p role="status">@_status</p>
+    <EssensConfirmDialog @ref="_dialog" Title="Bekräfta provet"
+                         Message="Det här är ett exempel på dialogens beteende."
+                         CancelLabel="Avbryt" ConfirmLabel="Bekräfta" OnConfirmed="Confirm" />
+</main>
+
+@code {
+    private bool _dark;
+    private string? _status;
+    private EssensConfirmDialog? _dialog;
+    private IReadOnlyList<EssensTab> _tabs = [];
+    private readonly FormExample _form = new();
+
+    protected override void OnInitialized()
+    {
+        _tabs =
+        [
+            new EssensTab("Kontroller", Controls),
+            new EssensTab("Formulär", Form),
+            new EssensTab("Ikoner", Icons)
+        ];
+    }
+
+    private RenderFragment Controls => @<div>
+        <h2>Knappar och dialog</h2>
+        <p>Tryckresponsen byter färg. Knappen behåller sin placering och träffyta.</p>
+        <div class="actions">
+            <EssensButton Primary OnClick="OpenDialogAsync">Öppna dialog</EssensButton>
+            <EssensButton OnClick="@(() => _status = "Sekundär handling utförd.")">Sekundär</EssensButton>
+            <EssensButton Disabled>Inaktiv</EssensButton>
+        </div>
+    </div>;
+
+    private RenderFragment Form => @<div>
+        <h2>Formulärfält</h2>
+        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="@(() => _status = "Formuläret är giltigt.")"
+                  OnInvalidSubmit="@(() => _status = null)">
+            <DataAnnotationsValidator />
+            <EssensTextField Label="Namn" Hint="Prova att kontrollera fältet utan att fylla i det."
+                             @bind-Value="_form.Name" />
+            <div class="actions">
+                <EssensButton Primary Type="submit">Kontrollera</EssensButton>
+            </div>
+        </EditForm>
+    </div>;
+
+    private static RenderFragment Icons => @<div>
+        <h2>Ikoner</h2>
+        <p>En fristående ikon kan ha eget namn, som <EssensIcon Name="EssensIconName.CircleCheck" Label="Slutfört" />.</p>
+        <ul class="icons">
+            @foreach (var name in Enum.GetValues<EssensIconName>())
+            {
+                <li @key="name"><EssensIcon Name="name" /><span>@name</span></li>
+            }
+        </ul>
+    </div>;
+
+    private async Task OpenDialogAsync()
+    {
+        _status = null;
+
+        if (_dialog is not null)
+        {
+            await _dialog.ShowAsync();
+        }
+    }
+
+    private void Confirm()
+    {
+        _status = "Dialogen bekräftades.";
+    }
+
+    private sealed class FormExample
+    {
+        [Required(ErrorMessage = "Fyll i ett namn.")]
+        public string? Name { get; set; }
+    }
+}

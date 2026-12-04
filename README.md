@@ -1,2 +1,44 @@
-# essens-blazor
-ESSENS komponent- och ikonbibliotek för Blazor.
+# ESSENS Blazor
+
+Första versionen, 0.1.0, visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+
+## Kör galleriet
+
+Kräver .NET 10 SDK.
+
+```sh
+dotnet run --project examples/Essens.Blazor.Showcase
+```
+
+## Bygg paket och kör piloten som konsument
+
+```sh
+dotnet pack src/Essens.Blazor -c Release -o artifacts/packages
+dotnet restore examples/Essens.Blazor.Pilot --configfile NuGet.pilot.config
+dotnet run --project examples/Essens.Blazor.Pilot --no-restore
+```
+
+Piloten refererar till `Essens.Blazor` som ett NuGet-paket. Galleri och pilot använder Interactive Server för formulär, flikar och dialog. Varje värd äger sitt render mode.
+
+## Använd komponenterna
+
+Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.css` i dokumentets huvud. Lägg klassen `essens` på en rot kring bibliotekets innehåll. Välj mörkt tema med `data-theme="dark"`.
+
+```razor
+@using Essens.Blazor.Atoms
+
+<EssensButton Primary OnClick="Save">
+    <EssensIcon Name="EssensIconName.Save" />
+    Spara
+</EssensButton>
+```
+
+| Komponent | Kontrakt |
+|---|---|
+| `EssensButton` | Native-knapp med standardtypen `button`. `Primary`, `Disabled` och `OnClick` för synliga tillstånd och handlingar. |
+| `EssensIcon` | Typad, lokal SVG. Använd `Label` för betydelsebärande fristående ikoner. Sätt ikonknappens namn på knappen. |
+| `EssensTextField` | Bind `Value` i ett `EditForm`. Fältet kopplar samman etikett, hjälptext och valideringsmeddelanden. |
+| `EssensBookTabs` | Ge fliklisten en etikett och en stabilt ordnad lista av `EssensTab`. Vänster/höger, Home och End flyttar fokus och väljer flik. |
+| `EssensConfirmDialog` | Öppna med `ShowAsync()` från en interaktiv händelse. Ange rubrik, meddelande och etiketter. `OnConfirmed` körs efter bekräftelse. |
+
+ESSENS `120ms` färgrespons gäller vardagsinteraktioner. Fokus, validering och det funktionella tillståndet uppdateras direkt. Reducerad rörelse ger omedelbara övergångar. De allmänna ikonformerna kommer från Lucide 0.468.0. Space Grotesk används i hela biblioteket. Licenser för Lucide och typsnittet följer med.

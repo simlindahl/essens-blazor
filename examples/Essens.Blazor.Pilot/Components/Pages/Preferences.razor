@@ -1,0 +1,75 @@
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>Inställningar · ESSENS pilot</PageTitle>
+
+<main class="sheet">
+    <p class="brand">ESSENS</p>
+    <h1>Inställningar</h1>
+    <p class="intro">Anpassa hur din profil visas.</p>
+
+    <EssensBookTabs Label="Inställningar" Tabs="_tabs" />
+    <p role="status">@_status</p>
+</main>
+
+<EssensConfirmDialog @ref="_dialog" Title="Spara profil?"
+                     Message="Ditt visningsnamn uppdateras i piloten."
+                     CancelLabel="Avbryt" ConfirmLabel="Spara" OnConfirmed="ConfirmSave" />
+
+@code {
+    private readonly PreferencesModel _preferences = new();
+    private EssensConfirmDialog? _dialog;
+    private IReadOnlyList<EssensTab> _tabs = [];
+    private string? _status;
+
+    protected override void OnInitialized()
+    {
+        _tabs =
+        [
+            new EssensTab("Profil", Profile),
+            new EssensTab("Om piloten", About)
+        ];
+    }
+
+    private RenderFragment Profile => @<div>
+        <h2>Din profil</h2>
+        <EditForm Model="_preferences" FormName="preferences" OnValidSubmit="ReviewSaveAsync"
+                  OnInvalidSubmit="@(() => _status = null)">
+            <DataAnnotationsValidator />
+            <EssensTextField Label="Visningsnamn" Hint="Det här namnet visas i din profil."
+                             @bind-Value="_preferences.DisplayName" autocomplete="nickname" />
+            <div class="actions">
+                <EssensButton Primary Type="submit">
+                    <EssensIcon Name="EssensIconName.Save" />
+                    Spara profil
+                </EssensButton>
+            </div>
+        </EditForm>
+    </div>;
+
+    private static RenderFragment About => @<div>
+        <h2>Om piloten</h2>
+        <p>Den här appen installerar ESSENS Blazor 0.1.0 som NuGet-paket.</p>
+    </div>;
+
+    private async Task ReviewSaveAsync()
+    {
+        _status = null;
+
+        if (_dialog is not null)
+        {
+            await _dialog.ShowAsync();
+        }
+    }
+
+    private void ConfirmSave()
+    {
+        _status = $"Profilen sparades för {_preferences.DisplayName}.";
+    }
+
+    private sealed class PreferencesModel
+    {
+        [Required(ErrorMessage = "Fyll i ett visningsnamn.")]
+        public string? DisplayName { get; set; }
+    }
+}

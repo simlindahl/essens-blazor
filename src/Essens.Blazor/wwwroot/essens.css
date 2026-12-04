@@ -1,0 +1,95 @@
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("fonts/space-grotesk.woff2") format("woff2");
+    font-weight: 300 700;
+    font-display: swap;
+}
+
+.essens,
+.essens[data-theme="light"] {
+    color-scheme: light;
+    --essens-canvas: #edf0fc;
+    --essens-surface: #f8f9ff;
+    --essens-surface-soft: #e2e7fb;
+    --essens-ink: #171b42;
+    --essens-muted: #555d87;
+    --essens-line: #c4cce9;
+    --essens-control: #6673a7;
+    --essens-accent: #ff783f;
+    --essens-on-accent: #171b42;
+    --essens-action: #263bd9;
+    --essens-on-action: #f8f9ff;
+    --essens-hover: #1f30bd;
+    --essens-pressed: #182694;
+    --essens-focus: #2237bd;
+    --essens-error: #9c3035;
+    --essens-success: #1b5f3b;
+    --essens-backdrop: rgb(19 23 52 / .56);
+    --essens-radius-control: 3px;
+    --essens-radius-surface: 6px;
+    --essens-motion-duration: 120ms;
+    --essens-motion-ease: ease-out;
+}
+
+.essens[data-theme="dark"] {
+    color-scheme: dark;
+    --essens-canvas: #131734;
+    --essens-surface: #1d2346;
+    --essens-surface-soft: #2a325b;
+    --essens-ink: #eef1ff;
+    --essens-muted: #bcc4e8;
+    --essens-line: #485477;
+    --essens-control: #a3afdb;
+    --essens-accent: #ff8d59;
+    --essens-on-accent: #171b42;
+    --essens-action: #a9b6ff;
+    --essens-on-action: #131734;
+    --essens-hover: #c3ccff;
+    --essens-pressed: #8fa0ff;
+    --essens-focus: #c3ccff;
+    --essens-error: #ffb4a9;
+    --essens-success: #a6d9b6;
+}
+
+.essens {
+    background: var(--essens-canvas);
+    color: var(--essens-ink);
+    font: 1.125rem/1.65 "Space Grotesk", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.essens :where(*, *::before, *::after) {
+    box-sizing: border-box;
+}
+
+.essens :where(h1, h2, h3) {
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.15;
+}
+
+.essens :where(h1) { font-size: clamp(2.25rem, 6vw, 3rem); }
+.essens :where(h2) { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.essens :where(h3) { font-size: 1.5rem; }
+.essens :where(p) { max-inline-size: 62ch; }
+.essens :where(a) { color: var(--essens-action); text-underline-offset: 3px; }
+.essens :where(button, input) { font: inherit; }
+
+.essens :focus-visible {
+    outline: 3px solid var(--essens-focus);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px var(--essens-canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .essens,
+    .essens[data-theme] {
+        --essens-motion-duration: 0ms;
+    }
+}
+
+@media (forced-colors: active) {
+    .essens :focus-visible {
+        outline-color: Highlight;
+    }
+}
