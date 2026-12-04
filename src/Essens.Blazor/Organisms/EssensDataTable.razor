@@ -1,0 +1,53 @@
+@typeparam TRow
+
+<div class="table-scroll" role="region" aria-label="@Caption" tabindex="0">
+    <table>
+        <caption>@Caption</caption>
+        <thead>
+            <tr>
+                @foreach (var column in Columns)
+                {
+                    var active = Sort?.Key == column.Key;
+                    <th scope="col" aria-sort="@(active ? (Sort!.Descending ? "descending" : "ascending") : null)">
+                        @if (column.Sortable)
+                        {
+                            <EssensButton OnClick="@(() => RequestSortAsync(column.Key))">
+                                @column.Label
+                                <EssensIcon Name="@SortIcon(active)" Size="16" />
+                            </EssensButton>
+                        }
+                        else
+                        {
+                            @column.Label
+                        }
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in Rows)
+            {
+                <tr>
+                    @foreach (var column in Columns)
+                    {
+                        <td>@column.Value(row)</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Caption { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensTableColumn<TRow>> Columns { get; set; } = [];
+    [Parameter, EditorRequired] public IEnumerable<TRow> Rows { get; set; } = [];
+    [Parameter] public EssensTableSort? Sort { get; set; }
+    [Parameter] public EventCallback<EssensTableSort> SortChanged { get; set; }
+
+    private Task RequestSortAsync(string key) =>
+        SortChanged.InvokeAsync(new EssensTableSort(key, Sort?.Key == key && !Sort.Descending));
+
+    private EssensIconName SortIcon(bool active) =>
+        active ? (Sort!.Descending ? EssensIconName.ArrowDown : EssensIconName.ArrowUp) : EssensIconName.ArrowUpDown;
+}

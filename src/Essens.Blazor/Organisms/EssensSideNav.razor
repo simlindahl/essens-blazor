@@ -1,0 +1,16 @@
+<nav aria-label="@Label">
+    <ul>
+        @foreach (var link in Links)
+        {
+            <li @key="link.Href">
+                <EssensLink Href="@link.Href" aria-current="@(link.Href == CurrentHref ? "page" : null)">@link.Label</EssensLink>
+            </li>
+        }
+    </ul>
+</nav>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? CurrentHref { get; set; }
+    [Parameter, EditorRequired] public IReadOnlyList<EssensNavItem> Links { get; set; } = [];
+}

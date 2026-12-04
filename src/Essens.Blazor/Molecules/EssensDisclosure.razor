@@ -1,4 +1,4 @@
-<details class="disclosure">
+<details class="disclosure" name="@GroupName">
     <summary>
         @Label
         <span class="disclosure-icon" aria-hidden="true">
@@ -10,5 +10,6 @@
 
 @code {
     [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? GroupName { get; set; }
     [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
 }

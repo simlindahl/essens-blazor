@@ -1,0 +1,13 @@
+@typeparam TItem
+
+<ul class="card-grid">
+    @foreach (var item in Items)
+    {
+        <li>@Card(item)</li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<TItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment<TItem> Card { get; set; } = default!;
+}

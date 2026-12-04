@@ -1,0 +1,22 @@
+ul {
+    display: grid;
+    gap: .25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav ::deep a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding: .375rem .75rem;
+    border-inline-start: 3px solid transparent;
+}
+
+nav ::deep a[aria-current="page"] {
+    border-inline-start-color: var(--essens-action);
+    background-color: var(--essens-surface-soft);
+    font-weight: 600;
+    text-decoration: none;
+}

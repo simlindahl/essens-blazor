@@ -1,0 +1,5 @@
+footer {
+    padding-block: 1rem;
+    border-block-start: 1px solid var(--essens-line);
+    color: var(--essens-muted);
+}
