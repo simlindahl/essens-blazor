@@ -4,3 +4,4 @@
 - [Inställningskontroller](installningskontroller.md)
 - [Formulärfält](formularfalt.md)
 - [Reglage och framsteg](reglage-och-framsteg.md)
+- [Navigering, återkoppling och expanderbart innehåll](gallerimonster.md)
