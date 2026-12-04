@@ -268,21 +268,21 @@ test("alla 64 ikoner renderas i två storlekar och båda teman", async () => {
 });
 
 function luminance(hex) {
-    const channels = hex.slice(1).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
+    const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
 
     return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2];
 }
 
 function assertContrast(foreground, background, minimum, description) {
-    assert.match(foreground, /^#[0-9a-f]{6}$/i);
-    assert.match(background, /^#[0-9a-f]{6}$/i);
+    assert.match(foreground, /^#[0-9a-f]{6}(?:ff)?$/i);
+    assert.match(background, /^#[0-9a-f]{6}(?:ff)?$/i);
     const [dark, light] = [luminance(foreground), luminance(background)].sort((a, b) => a - b);
     const ratio = (light + .05) / (dark + .05);
     assert.ok(ratio >= minimum, `${description}: ${ratio.toFixed(2)}:1, väntat minst ${minimum}:1`);
 }
 
-test("den blågrå paletten bevarar kontrasten genom båda teman", async () => {
+test("korallpaletten bevarar kontrasten genom båda teman", async () => {
     // Arrange
     const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
     try {
@@ -309,8 +309,11 @@ test("den blågrå paletten bevarar kontrasten genom båda teman", async () => {
         const dark = await readTheme("dark");
 
         // Assert
-        assert.deepEqual([light.canvas, light.action, light.accent], ["#f4f4ee", "#0a374f", "#ff783f"]);
-        assert.deepEqual([dark.canvas, dark.action, dark.accent], ["#1a1a19", "#91cded", "#ff8d59"]);
+        assert.deepEqual([light.canvas, light.action, light.accent], ["#ffffffff", "#2d3142ff", "#ef8354ff"]);
+        assert.deepEqual([dark.canvas, dark.action, dark.accent], ["#2d3142ff", "#ffffffff", "#ef8354ff"]);
+        assert.equal(light["surface-soft"], "#bfc0c0ff");
+        assert.equal(light.control, "#4f5d75ff");
+        assert.equal(dark.focus, "#ef8354ff");
 
         for (const [mode, colors] of Object.entries({ light, dark })) {
             for (const surface of ["canvas", "surface", "surface-soft"]) {
