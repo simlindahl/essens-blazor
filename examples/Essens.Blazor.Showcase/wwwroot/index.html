@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#edf0fc">
     <base href="/">
+    <link rel="preload" id="webassembly">
     <title>Komponentgalleri · ESSENS Blazor</title>
     <link rel="stylesheet" href="_content/Essens.Blazor/essens.css">
     <link rel="stylesheet" href="Essens.Blazor.Showcase.styles.css">
     <link rel="stylesheet" href="shell.css">
+    <script type="importmap"></script>
 </head>
 <body class="essens">
     <!-- pages-navigation -->
@@ -16,6 +18,6 @@
         <p class="app-loading" role="status">Laddar ESSENS…</p>
     </div>
     <noscript><p class="app-loading">Aktivera JavaScript för att prova ESSENS Blazor.</p></noscript>
-    <script src="_framework/blazor.webassembly.js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
 </body>
 </html>

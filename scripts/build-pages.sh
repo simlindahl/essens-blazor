@@ -20,6 +20,8 @@ dotnet publish examples/Essens.Blazor.Showcase -c Release -o "$work/showcase"
 python3 - "$work" "$base_path" <<'PY'
 from pathlib import Path
 from shutil import copytree
+import json
+import re
 import sys
 
 work, base = Path(sys.argv[1]), sys.argv[2]
@@ -31,6 +33,10 @@ for directory, current, app_base in [(site, "pilot", base), (site / "galleri", "
     index = directory / "index.html"
     raw = index.read_text(encoding="utf-8")
     assert raw.count('<base href="/">') == 1 and raw.count('<!-- pages-navigation -->') == 1
+    import_map = re.search(r'<script type="importmap">\s*(.*?)\s*</script>', raw, re.S)
+    assert import_map and json.loads(import_map.group(1)).get("imports"), f"{index} saknar import map"
+    runtime = re.search(r'<script src="(_framework/blazor\.webassembly\.[^"]+\.js)"', raw)
+    assert runtime and (directory / runtime.group(1)).is_file(), f"{index} saknar versionsmärkt runtime"
     links = (
         ('pilot', base, 'Inställningspilot'),
         ('gallery', base + 'galleri/', 'Komponentgalleri'),
