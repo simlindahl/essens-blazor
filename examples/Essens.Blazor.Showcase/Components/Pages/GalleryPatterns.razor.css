@@ -23,3 +23,20 @@ p {
     margin-block: 0;
     padding-inline-start: 1.25rem;
 }
+
+.loading-example,
+.loading-preview {
+    display: grid;
+    gap: .75rem;
+    justify-items: start;
+}
+
+.loading-preview {
+    inline-size: 100%;
+    justify-items: stretch;
+}
+
+.loading-preview ::deep .skeleton:last-child {
+    inline-size: 72%;
+    --essens-skeleton-delay: 140ms;
+}

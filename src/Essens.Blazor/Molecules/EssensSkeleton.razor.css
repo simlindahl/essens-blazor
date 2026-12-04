@@ -4,3 +4,35 @@
     border-radius: var(--essens-radius-control);
     background-color: var(--essens-surface-soft);
 }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .skeleton {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skeleton::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: 45%;
+        background: linear-gradient(110deg, transparent, var(--essens-canvas) 36%,
+                                    var(--essens-accent) 50%, var(--essens-canvas) 64%, transparent);
+        animation: skeleton-sweep 1.2s ease-in-out var(--essens-skeleton-delay, 0ms) 3 both;
+    }
+
+    .skeleton:dir(rtl)::after {
+        animation-name: skeleton-sweep-rtl;
+    }
+}
+
+@keyframes skeleton-sweep {
+    from { transform: translateX(-105%); }
+    to { transform: translateX(230%); }
+}
+
+@keyframes skeleton-sweep-rtl {
+    from { transform: translateX(105%); }
+    to { transform: translateX(-230%); }
+}

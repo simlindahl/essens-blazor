@@ -6,7 +6,7 @@
 | Användaren byter bokflik | Val, semantik och fokus uppdateras direkt. En valfri 160 ms entré flyttar inkommande innehåll 6 px in till en stilla ram. | Dold panel slutar röra sig. Nytt val visar rätt panel direkt, även vid snabb växling. |
 | En text passerar in i läsvyn | En CSS-vytidslinje förflyttar valda stycken 6 px under en begränsad del av inträdet. Textens kontrast bevaras. | Effekten pausas vid stillastående scroll och backar när scrollen går tillbaka. Utan stöd och vid reducerad rörelse visas texten i slutläget. |
 | Användaren trycker, validerar eller ändrar sortering | Fokus, feltext, sorteringsstatus och tabellrader uppdateras direkt. Kontroller använder den etablerade färgresponsen och accordionens pil byter pose. | Ingen rörelse behöver bli klar för att ett nytt val ska fungera. |
-| Resurser laddas eller en hämtning misslyckas | Status, stilla platshållare och återförsök visas där uppgiften sker. | Funktionellt läge tar över direkt från föregående läge. |
+| Resurser laddas eller en hämtning misslyckas | Status, platshållare och återförsök visas där uppgiften sker. | Funktionellt läge tar över direkt från föregående läge. |
 
 ## De tolv principerna
 
@@ -84,8 +84,12 @@ Squash och anticipation syns i trycket. Staging gör att kontrollens etikett och
 | Ett fält blir ogiltigt | Felmarkering och feltext visas direkt. En liten punkt landar bredvid feltexten. Varken texten eller nästa träffyta flyttas av animationen. |
 | Ett ändrat fält blir giltigt | En dekorativ bock ritas i en ring. Valideringssemantiken ligger kvar på den inbyggda kontrollen. |
 | Användaren väljer eller växlar | Rullistans pil följer öppet läge där det stöds. Radiovalet får ett streck och kryssrutan en kort landning. Reglagets tumme följer pekare eller tangent utan fördröjning. |
-| Arbete pågår eller slutförs | Formuläret meddelar pågående arbete. En mätbar process fyller stapeln från tidigare nivå. Okänd omfattning visas med ett stilla mönster. En bekräftelsestämpel tar över när kontrollen lyckas. |
+| Arbete pågår eller slutförs | Formuläret meddelar pågående arbete. En mätbar process fyller stapeln från tidigare nivå. Okänd omfattning visas med ett mönster och en kort, upprepad korallmarkör. Vid reducerad rörelse visas mönstret direkt. En bekräftelsestämpel tar över när kontrollen lyckas. |
 | Inmatningen fortsätter under en kontroll | Ett svar visas bara för den inmatning som kontrollerades. Snabb inmatning och omval kan fortsätta. |
 | Reducerad rörelse | Samma fokus, fel, val, värde och bekräftelse visas direkt. |
 
 Rörelserna fördelar de tolv principerna där de hjälper. Fokuslinjen förbereder nästa handling och riktar blicken. Kryss och bock använder kompression, tydliga poser, mjuk inbromsning och kort eftersläpning. Pilen använder en båge. Felpunkten och bockens ritade bana är sekundära handlingar. Stapeln använder timing utan att påstå att något går snabbare än det gör. Reglaget behåller geometri och träffyta. Frimodighet och humor får mest utrymme efter lyckad handling, där stämpeln kan fira utan att störa läsning eller inmatning.
+
+## Laddning och okänd omfattning
+
+Laddningsplatshållaren har en reflex över den fasta ytan. I galleriets exempel följer den kortare raden efter den första. Indikatorn för okänd omfattning har en korallmarkör som passerar genom ett randigt spår. Markören har ingen koppling till en viss procentandel. Båda använder `transform` i tre pass som upphör inom fyra sekunder. Statusen eller det okända förloppet finns kvar efteråt. Galleriet har en knapp per exempel för att spela upp det igen. Reducerad rörelse ger stilla ytor även vid omspelning.

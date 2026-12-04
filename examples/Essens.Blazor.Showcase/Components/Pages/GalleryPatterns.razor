@@ -44,10 +44,15 @@
 
     <EssensDivider />
 
-    <h3>Laddningsläge</h3>
-    <p class="essens-caption">Hämtar resurser…</p>
-    <EssensSkeleton />
-    <EssensSkeleton />
+    <section class="loading-example">
+        <h3>Laddningsläge</h3>
+        <p class="essens-caption">Hämtar resurser…</p>
+        <div class="loading-preview" @key="_loadingPlayback">
+            <EssensSkeleton />
+            <EssensSkeleton />
+        </div>
+        <EssensButton OnClick="@(() => _loadingPlayback++)">Spela upp laddningen</EssensButton>
+    </section>
 </div>
 
 @code {
@@ -61,6 +66,7 @@
 
     private static readonly string[] ResourceNames = ["Färg och tema", "Formulär", "Ikoner", "Rörelse"];
 
+    private int _loadingPlayback;
     private string _query = "";
     private string[] _results = ResourceNames;
     private int _page = 1;
