@@ -9,7 +9,7 @@ dialog {
     color: var(--essens-ink);
 }
 
-dialog::backdrop { background: rgb(23 25 28 / .56); }
+dialog::backdrop { background: var(--essens-backdrop); }
 h2 { margin-block-start: 0; }
 
 .actions {

@@ -2,6 +2,18 @@
 
 Första leveransen prövar att en separat Blazor-app kan installera ett versionerat ESSENS-paket och använda dess komponenter och statiska assets. Galleriet visar samma bibliotek via en projektreferens så att komponenter kan utvecklas och granskas lokalt.
 
+## Färgprofil
+
+Kobolt bär primära handlingar, länkar och fokus. Mandarin lyfter visuella detaljer. Färg på accentytor använder mörkt bläck. Fel och bekräftelser använder egna statusroller tillsammans med text.
+
+| Roll | Ljust | Mörkt |
+|---|---|---|
+| Bakgrund | `#EDF0FC` | `#131734` |
+| Yta | `#F8F9FF` | `#1D2346` |
+| Text | `#171B42` | `#EEF1FF` |
+| Primär | `#263BD9` | `#A9B6FF` |
+| Accent | `#FF783F` | `#FF8D59` |
+
 ## Acceptansexempel
 
 | När | Då |
@@ -10,6 +22,7 @@ Första leveransen prövar att en separat Blazor-app kan installera ett versione
 | Användaren flyttar sig med högerpil från första bokfliken | Nästa flik får fokus och markeras. Endast dess panel är synlig. Home, End och upprepade riktningsbyten följer samma kontrakt. |
 | Användaren lämnar ett obligatoriskt fält tomt och sparar | Fältet får ogiltigt tillstånd och ett felmeddelande som är kopplat till fältet. |
 | Användaren rättar fältet och sparar | En native-dialog öppnas och får fokus. Escape stänger den och fokus återgår till knappen. Bekräftelse visar status i sidan. |
+| Användaren växlar tema i galleriet | Bakgrund, text, primärfärg och accent använder rätt värden för den valda varianten. |
 | Användaren föredrar reducerad rörelse | Kontrollernas färger byts omedelbart. Funktionella tillstånd visas på samma sätt. |
 | Två ikoner visas sida vid sida utan och med en egen etikett | Den första döljs för hjälpmedel och den andra får ett tillgängligt namn. |
 

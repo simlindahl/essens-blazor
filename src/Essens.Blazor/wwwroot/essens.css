@@ -8,21 +8,23 @@
 .essens,
 .essens[data-theme="light"] {
     color-scheme: light;
-    --essens-canvas: #f1f1ee;
-    --essens-surface: #fafaf7;
-    --essens-surface-soft: #e8ecef;
-    --essens-ink: #17191c;
-    --essens-muted: #565e63;
-    --essens-line: #cdd2d5;
-    --essens-control: #66747d;
-    --essens-accent: #24598f;
-    --essens-action: #24598f;
-    --essens-on-action: #fafaf7;
-    --essens-hover: #1d4875;
-    --essens-pressed: #17395d;
-    --essens-focus: #1d4875;
+    --essens-canvas: #edf0fc;
+    --essens-surface: #f8f9ff;
+    --essens-surface-soft: #e2e7fb;
+    --essens-ink: #171b42;
+    --essens-muted: #555d87;
+    --essens-line: #c4cce9;
+    --essens-control: #6673a7;
+    --essens-accent: #ff783f;
+    --essens-on-accent: #171b42;
+    --essens-action: #263bd9;
+    --essens-on-action: #f8f9ff;
+    --essens-hover: #1f30bd;
+    --essens-pressed: #182694;
+    --essens-focus: #2237bd;
     --essens-error: #9c3035;
     --essens-success: #1b5f3b;
+    --essens-backdrop: rgb(19 23 52 / .56);
     --essens-radius-control: 3px;
     --essens-radius-surface: 6px;
     --essens-motion-duration: 120ms;
@@ -31,18 +33,20 @@
 
 .essens[data-theme="dark"] {
     color-scheme: dark;
-    --essens-canvas: #17191c;
-    --essens-surface: #252a30;
-    --essens-surface-soft: #303841;
-    --essens-ink: #f5f5f2;
-    --essens-muted: #c3ccd3;
-    --essens-line: #59646e;
-    --essens-control: #a9bac8;
-    --essens-action: #a9c8f0;
-    --essens-on-action: #17191c;
-    --essens-hover: #c3daf6;
-    --essens-pressed: #8db2e0;
-    --essens-focus: #c3daf6;
+    --essens-canvas: #131734;
+    --essens-surface: #1d2346;
+    --essens-surface-soft: #2a325b;
+    --essens-ink: #eef1ff;
+    --essens-muted: #bcc4e8;
+    --essens-line: #485477;
+    --essens-control: #a3afdb;
+    --essens-accent: #ff8d59;
+    --essens-on-accent: #171b42;
+    --essens-action: #a9b6ff;
+    --essens-on-action: #131734;
+    --essens-hover: #c3ccff;
+    --essens-pressed: #8fa0ff;
+    --essens-focus: #c3ccff;
     --essens-error: #ffb4a9;
     --essens-success: #a6d9b6;
 }
