@@ -1,0 +1,32 @@
+.icon-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: .5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.icon-sample {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .35rem;
+    inline-size: 100%;
+    min-block-size: 76px;
+    padding: .5rem;
+    border: 1px solid var(--essens-line);
+    border-radius: var(--essens-radius-control);
+    background: var(--essens-surface);
+    color: var(--essens-ink);
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.icon-sample:hover,
+.icon-sample:active {
+    background: var(--essens-surface-soft);
+}
+
+.sample-status {
+    min-block-size: 1.65em;
+}

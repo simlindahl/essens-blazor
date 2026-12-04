@@ -60,3 +60,18 @@ Rörelselabbet är en plats för att jämföra idéer. Galleriet, piloten och re
 | Appeal | Korallgnistan, den studsande stämpeln och kikaren återkommer sparsamt för att ge upplevelsen en egen karaktär. |
 
 Tabellen läser radernas synliga position före ett sorteringsklick. När Blazor har lagt dem i ny ordning återanvänds samma DOM-rader via `RowKey` och förflyttas med `transform`. Snabba omval avbryter föregående förlopp. Synlig status är direkt och tangentbordsfokus stannar på sorteringsknappen. Reducerad rörelse ger en stilla presentation och avbryter pågående radrörelse. Dialogen använder webbläsarens modalitet och fokusåtergång.
+
+## Ikonernas interaktionsrörelse
+
+Alla 64 ikoner har en egen rörelse för silhuetten och minst en SVG-del som rör sig självständigt. I galleriet går varje ikon att prova som en riktig knapp. Ikoner i knappar, länkar och andra namngivna kontroller följer kontrollens interaktion. Fristående ikoner behåller sin vanliga semantik. En värd kan välja en stilla ikon med `Motion="false"`.
+
+| Händelse | Visuell respons och avbrott |
+|---|---|
+| Pekaren går in eller tangentbordsfokus kommer in | Ikonen gör en kort gest som hör till motivet. Fokusmarkeringen visas direkt. |
+| Pekaren går ut eller fokus lämnar | Ikonen återgår från den pågående posen med en kort rekyl. |
+| Tryck med pekare eller tangent | Silhuetten komprimeras lätt. Den inbyggda träffytan står still. |
+| Långtryck efter 480 ms | Ikonens större gest spelas en gång. Att släppa, flytta pekaren eller avbryta avslutar trycket. Långtrycket lägger inte till någon handling i värdapplikationen. |
+| Klick eller inbyggd tangentaktivering | Ikonens delar gör sin mest uttrycksfulla gest, till exempel en blinkning, en kläpp som slår eller blad som säras. Vid upprepad aktivering startar rörelsen från det visuella läget. |
+| Reducerad rörelse eller inaktiverad kontroll | Ikonen ger ingen onödig rörelse. Kontrollens semantik och funktion är webbplattformens egna. |
+
+Squash och anticipation syns i trycket. Staging gör att kontrollens etikett och fokus bär uppgiften. Pose to pose används för silhuetten medan valda banor ritas längs sin längd. Follow through och överlapp kommer från delarnas korta förskjutning. Ease-out, vridningar och diagonala banor ger slow in/out och arcs. Kläppen, ögat och prickarna får secondary action. Timing skiljer snabb tryckrespons från längre aktivering. Långtryck ger plats för exaggeration. Solid drawing bevarar grundgeometrin och appeal kommer från igenkännbara gester, exempelvis Humors blinkning och Menys tre streck som skuttar åt olika håll.

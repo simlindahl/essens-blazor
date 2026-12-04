@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.11 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.12 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -61,7 +61,7 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | Komponent | Kontrakt |
 |---|---|
 | `EssensButton` | Native-knapp med standardtypen `button`. `Primary`, `Disabled` och `OnClick` för synliga tillstånd och handlingar. |
-| `EssensIcon` | Typad, lokal SVG. Använd `Label` för betydelsebärande fristående ikoner. Sätt ikonknappens namn på knappen. |
+| `EssensIcon` | Typad, lokal SVG. Använd `Label` för betydelsebärande fristående ikoner. Sätt ikonknappens namn på knappen. I interaktiva kontroller följer ikonen kontrollens tillstånd. Ange `Motion="false"` där du vill ha en stilla ikon. |
 | `EssensTextField` | Bind `Value` i ett `EditForm`. Fältet kopplar samman etikett, hjälptext och valideringsmeddelanden. |
 | `EssensSelect<TValue>` | Bind `Value` till ett typat värde och ange `EssensSelectOption<TValue>` som alternativ. För en platshållare, använd ett tomt startvärde. |
 | `EssensTextArea` | Bind text med flera rader. Ange `Rows` för starthöjden. Texten uppdateras medan användaren skriver. |

@@ -497,6 +497,75 @@ test("hela ESSENS-flödet använder entré, dialog och sorteringsrörelse", asyn
     }
 });
 
+test("alla ikoner har giltiga delgester och kontrollens tillstånd når ikonen", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Ikoner" }).click({ timeout: 8000 });
+        const gallery = page.getByRole("tabpanel", { name: "Ikoner" });
+        const count = await gallery.locator("ul").evaluate(async el => {
+            const { recipes } = await import(new URL("_content/Essens.Blazor/icon-motion-recipes.js", document.baseURI));
+            const icons = [...el.querySelectorAll("svg[data-essens-icon]")];
+            for (const icon of icons) {
+                const recipe = recipes[icon.dataset.essensIcon];
+                if (!recipe?.[1].length || !recipe[1].every(([index]) => icon.children[index])) return 0;
+            }
+            return Object.keys(recipes).length === icons.length ? icons.length : 0;
+        });
+        assert.equal(count, 64);
+
+        const humor = gallery.getByRole("button", { name: "Humor", exact: true });
+        const icon = humor.locator("svg");
+        const phase = value => icon.and(page.locator(`[data-essens-icon-phase="${value}"]`)).waitFor({ timeout: 2500 });
+        await humor.hover();
+        await phase("hover");
+        await page.mouse.move(2, 2);
+        await phase("leave");
+        await gallery.getByRole("button", { name: "Frimodighet", exact: true }).press("Tab");
+        await phase("focus");
+        assert.ok(await humor.evaluate(el => el.matches(":focus-visible")));
+        await humor.press("Tab");
+        await phase("blur");
+
+        await humor.scrollIntoViewIfNeeded();
+        const point = await humor.boundingBox();
+        await page.mouse.move(point.x + point.width / 2, point.y + point.height / 2);
+        await page.mouse.down();
+        await phase("press");
+        const status = gallery.getByRole("status");
+        await phase("hold");
+        assert.equal(await status.innerText(), "");
+        assert.ok(await icon.locator("circle").first().evaluate(el => el.getAnimations().length > 0));
+        await page.mouse.up();
+        await phase("activate");
+        await status.filter({ hasText: "Visar rörelse för Humor." }).waitFor();
+        await humor.press("Enter");
+        await phase("activate");
+        await humor.evaluate(el => {
+            el.dataset.activations = "0";
+            el.addEventListener("click", () => { el.dataset.activations = String(Number(el.dataset.activations) + 1); });
+        });
+        const cdp = await page.context().newCDPSession(page);
+        const touch = await humor.boundingBox();
+        await cdp.send("Input.dispatchTouchEvent", {
+            type: "touchStart", touchPoints: [{ x: touch.x + touch.width / 2, y: touch.y + touch.height / 2 }]
+        });
+        await phase("hold");
+        const activations = Number(await humor.getAttribute("data-activations"));
+        assert.equal(activations, 0);
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        await phase("activate");
+        assert.equal(await humor.getAttribute("data-activations"), "1");
+
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.waitForFunction(() => [...document.querySelectorAll("svg[data-essens-icon]")].every(el => el.getAnimations({ subtree: true }).length === 0));
+        await humor.press("Enter");
+        assert.equal(await icon.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
