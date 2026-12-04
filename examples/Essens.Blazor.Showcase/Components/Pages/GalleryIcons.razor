@@ -1,0 +1,27 @@
+<h2>Ikoner</h2>
+<p>Tryck, håll kvar eller tabba till en ikon. Med mus kan du också prova att föra pekaren över ikonen och bort igen.</p>
+<EssensButton OnClick="@(() => _compact = !_compact)">
+    @(_compact ? "Visa ikoner i normal storlek" : "Visa små ikoner")
+</EssensButton>
+<p class="sample-status" role="status">@_status</p>
+<ul class="icon-gallery" role="list">
+    @foreach (var name in Enum.GetValues<EssensIconName>())
+    {
+        <li @key="name">
+            <button type="button" class="icon-sample" @onclick="@(() => Preview(name))">
+                <EssensIcon Name="name" Size="@(_compact ? 16 : 24)" />
+                <span>@name</span>
+            </button>
+        </li>
+    }
+</ul>
+
+@code {
+    private bool _compact;
+    private string? _status;
+
+    private void Preview(EssensIconName name)
+    {
+        _status = $"Visar rörelse för {name}.";
+    }
+}
