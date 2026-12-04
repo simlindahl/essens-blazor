@@ -1,20 +1,6 @@
-<!DOCTYPE html>
-<html lang="sv">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <base href="/" />
-    <link rel="stylesheet" href="_content/Essens.Blazor/essens.css" />
-    <link rel="stylesheet" href="Essens.Blazor.Showcase.styles.css" />
-    <HeadOutlet />
-</head>
-<body class="essens" style="margin: 0">
-    <Router AppAssembly="typeof(Program).Assembly">
-        <Found Context="routeData">
-            <RouteView RouteData="@routeData" />
-            <FocusOnNavigate RouteData="@routeData" Selector="h1" />
-        </Found>
-    </Router>
-    <script src="_framework/blazor.web.js"></script>
-</body>
-</html>
+<Router AppAssembly="typeof(Program).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+</Router>

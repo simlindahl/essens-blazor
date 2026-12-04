@@ -3,13 +3,13 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <PackageId>Essens.Blazor</PackageId>
     <Description>Grundkomponenter och ikoner för Blazor i ESSENS visuella identitet.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
-    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" />
     <None Include="../../README.md" Pack="true" PackagePath="/" />
     <None Include="Icon-LICENSE.txt" Pack="true" PackagePath="/" />
   </ItemGroup>
