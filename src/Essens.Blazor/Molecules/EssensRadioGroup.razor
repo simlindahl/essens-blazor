@@ -1,0 +1,49 @@
+@using System.Linq.Expressions
+@typeparam TValue
+
+<fieldset class="radio-group" disabled="@Disabled" aria-describedby="@DescriptionIds">
+    <legend>@Label</legend>
+    @if (!string.IsNullOrWhiteSpace(Hint))
+    {
+        <p id="@HintId" class="radio-hint">@Hint</p>
+    }
+    <InputRadioGroup TValue="TValue" Name="@_id" Value="@Value"
+                     ValueChanged="@ValueChanged" ValueExpression="@ValueExpression">
+        @foreach (var option in Options)
+        {
+            <label class="radio-option" @key="option.Value">
+                <InputRadio TValue="TValue" Value="@option.Value" disabled="@option.Disabled" />
+                <span>@option.Label</span>
+            </label>
+        }
+    </InputRadioGroup>
+    @if (ValueExpression is not null && EditContext is not null)
+    {
+        <div id="@ErrorId" class="radio-error" aria-live="polite">
+            <ValidationMessage For="@ValueExpression" />
+        </div>
+    }
+</fieldset>
+
+@code {
+    private readonly string _id = $"essens-radio-{Guid.NewGuid():N}";
+
+    [CascadingParameter] private EditContext? EditContext { get; set; }
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensRadioOption<TValue>> Options { get; set; } = [];
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public TValue? Value { get; set; }
+    [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<TValue>>? ValueExpression { get; set; }
+
+    private string HintId => $"{_id}-hint";
+    private string ErrorId => $"{_id}-error";
+    private string? DescriptionIds => (string.IsNullOrWhiteSpace(Hint), ValueExpression is not null && EditContext is not null) switch
+    {
+        (false, true) => $"{HintId} {ErrorId}",
+        (false, false) => HintId,
+        (true, true) => ErrorId,
+        _ => null
+    };
+}
