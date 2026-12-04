@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.3 visar ESSENS grundstil med paletten Kobolt & mandarin, 64 ikoner, knappar, validerade textfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.4 visar ESSENS grundstil med paletten Blågrått & mandarin, 64 ikoner, knappar, validerade textfält, checkboxar, radiogrupper, switchar, bokflikar och en native-dialog för bekräftelse. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
