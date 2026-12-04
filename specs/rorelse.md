@@ -35,3 +35,7 @@ Ett stickprov i Chromium med 360 × 800 px och fyrfaldig CPU-strypning använde 
 
 - [MDN – CSS-tidslinjer och intervall](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timeline_range_names)
 - [MDN – SVG pathLength](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength)
+
+## Rörelselabb
+
+Rörelselabbet visar tre uttrycksfullare behandlingar. Ett SVG-märkt lock viks upp i perspektiv. En pappersplansikon förbereder sin färd, följer en båge och lämnar över till en bock. Samma kort förflyttas mellan lista och rutnät. Effekterna drivs av Web Animations API med funktionsläget satt direkt. Vid snabb växling läser locket och korten den aktuella visuella positionen före omstart. Reducerad rörelse ger direkt respons även om preferensen ändras mitt i en effekt.
