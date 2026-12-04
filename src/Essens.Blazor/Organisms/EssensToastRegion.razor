@@ -1,0 +1,13 @@
+<div class="toast">
+    <EssensStatusMessage Message="@Message" />
+    @if (!string.IsNullOrWhiteSpace(Message))
+    {
+        <EssensIconButton Icon="EssensIconName.X" Label="@DismissLabel" OnClick="@(() => OnDismiss.InvokeAsync())" />
+    }
+</div>
+
+@code {
+    [Parameter] public string? Message { get; set; }
+    [Parameter, EditorRequired] public string DismissLabel { get; set; } = "";
+    [Parameter] public EventCallback OnDismiss { get; set; }
+}

@@ -67,9 +67,12 @@ Använd `viewBox="0 0 24 24"`, `currentColor`, ESSENS linjemått och jämför op
 | **1 · Grund och vertikal slice** | Skapa RCL, galleri, tema, typografi och de delar som pilotsidan behöver. Leverera första ikonurvalet samt bokflikar, validerat fält och dialog. | En konsumentapp kan installera det packade biblioteket och köra hela flödet med mus, tangentbord och reducerad rörelse. |
 | **2 · Kontroller och ikonuppsättning** | Bygg ut atomer, molekyler, tillämpliga tillstånd och samtliga 64 ikoner. Lägg till API- och användningsexempel i galleriet. | Samtliga ikoner kan renderas. Kontroller fungerar i relevanta tillstånd och `EditForm` förmedlar värde, fel och hjälptext på rätt sätt. |
 | **3 · Organismer, mallar och sidor** | Bygg resterande navigering, återkoppling, paneler, listflöde och mallar. Visa realistiska tomma, laddande och felande lägen där de hör hemma. | De tre referenssidorna sätter ihop komponenterna utan appspecifikt beroende i biblioteket. |
-| **4 · Pilot och 1.0** | Integrera i den valda pilotappen, granska API och dokumentation och packa releasekandidaten. | En oberoende konsument bygger mot paketet. Verifiera statiska assets, tema, fokus och verkliga användarflöden. Publicera till överenskommen kanal efter godkännande. |
+| **4 · Rörelse** | Granska referensflödena mot de tolv animationsprinciperna. Prova interaktionsrespons, övergångar i layout och text, scroll och separata SVG-delar där de hjälper användaren. Dokumentera händelse, tillstånd, avbrott och teknikval för valda behandlingar. | Jämför rörelseförslag i galleriet. Verifiera reducerad rörelse, tangentbord, snabb upprepad input och prestanda på mobil. |
+| **5 · Pilot och 1.0** | Integrera i den valda pilotappen, granska API och dokumentation och packa releasekandidaten. | En oberoende konsument bygger mot paketet. Verifiera statiska assets, tema, fokus och verkliga användarflöden. Publicera till överenskommen kanal efter godkännande. |
 
 Etapp 2 samlar grundkontroller, samtliga 64 ikoner och de återstående molekylerna i version 0.1.7. Galleriet visar [sökning, navigering, återkoppling och expanderbart innehåll](gallerimonster.md) under Mönster.
+
+Etapp 3 levererar organismer och mallar i version 0.1.9. [Referenssidorna](referenssidor.md) prövar navigering, innehåll, inställningar och tabellflöden.
 
 Följ **SDD → TDD → PR → CI → CD** per avgränsad förändring. Skriv det observerbara acceptansexemplet först. Låt komponenttester täcka semantik och tillstånd och använd webbläsartester för faktiskt fokus, tangentbord och rendering. Lägg resultat och beslut i projektets befintliga ägare för OKF, PR och CI.
 

@@ -1,0 +1,30 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
+
+<div class="essens reference" data-theme="@(_dark ? "dark" : "light")">
+    <EssensSiteHeader Brand="ESSENS" HomeHref="./">
+        <Actions>
+            <EssensButton OnClick="@(() => _dark = !_dark)">
+                @(_dark ? "Byt till ljust tema" : "Byt till mörkt tema")
+            </EssensButton>
+        </Actions>
+    </EssensSiteHeader>
+    <div class="reference-layout">
+        <EssensSideNav Label="Referenssidor" Links="Links" CurrentHref="@CurrentHref" />
+        <main>@Body</main>
+    </div>
+    <EssensSiteFooter><EssensLink Href="./">Till komponentgalleriet</EssensLink></EssensSiteFooter>
+</div>
+
+@code {
+    private static readonly IReadOnlyList<EssensNavItem> Links =
+    [
+        new("Läsvy", "referenser/lasvy/"),
+        new("Inställningar", "referenser/installningar/"),
+        new("Resurslista", "referenser/resurser/")
+    ];
+
+    private bool _dark;
+
+    private string CurrentHref => $"{Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0].TrimEnd('/')}/";
+}

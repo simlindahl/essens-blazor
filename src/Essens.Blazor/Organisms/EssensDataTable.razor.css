@@ -1,0 +1,31 @@
+.table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+}
+
+table {
+    inline-size: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: .5rem;
+    font-weight: 600;
+    text-align: start;
+}
+
+th,
+td {
+    padding: .5rem;
+    border-block-end: 1px solid var(--essens-line);
+    text-align: start;
+}
+
+th {
+    background: var(--essens-surface-soft);
+}
+
+th ::deep button {
+    --essens-button-padding-inline: .5rem;
+    white-space: nowrap;
+}

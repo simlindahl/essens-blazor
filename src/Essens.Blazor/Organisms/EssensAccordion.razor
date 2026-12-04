@@ -1,0 +1,12 @@
+<div class="accordion">
+    @foreach (var item in Items)
+    {
+        <EssensDisclosure Label="@item.Label" GroupName="@_groupName">@item.Content</EssensDisclosure>
+    }
+</div>
+
+@code {
+    private readonly string _groupName = $"essens-accordion-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public IReadOnlyList<EssensAccordionItem> Items { get; set; } = [];
+}

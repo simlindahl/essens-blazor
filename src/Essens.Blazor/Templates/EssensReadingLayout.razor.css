@@ -1,0 +1,7 @@
+article {
+    inline-size: min(100%, 62ch);
+}
+
+h1 {
+    margin-block-start: 0;
+}

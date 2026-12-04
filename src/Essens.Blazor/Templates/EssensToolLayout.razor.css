@@ -1,0 +1,10 @@
+section,
+.tool-filters {
+    display: grid;
+    min-inline-size: 0;
+    gap: .75rem;
+}
+
+h1 {
+    margin: 0;
+}

@@ -1,0 +1,25 @@
+@page "/referenser/installningar"
+@layout ReferenceLayout
+
+<PageTitle>Inställningar · ESSENS Blazor</PageTitle>
+
+<EssensOverviewLayout Title="Inställningar">
+    <EssensCardGrid Items="Cards">
+        <Card Context="card">
+            <h2>@card.Title</h2>
+            <p>@card.Description</p>
+        </Card>
+    </EssensCardGrid>
+    <EditForm Model="_draft" OnValidSubmit="SaveAsync" FormName="reference-settings">
+        <EssensFieldGroup Legend="Dina utskick">
+            <EssensCheckbox Label="Veckosammanfattning" @bind-Value="_draft.WeeklySummary" />
+            <EssensSwitch Label="Påminnelser" @bind-Value="_draft.Reminders" />
+            <div>
+                <EssensButton Primary Type="submit" @ref="_save">Spara inställningar</EssensButton>
+            </div>
+        </EssensFieldGroup>
+    </EditForm>
+    <EssensToastRegion Message="@_message" DismissLabel="Stäng meddelande" OnDismiss="DismissAsync" />
+    <EssensStatusMessage Urgent Message="@(_saveFailed ? "Webbläsaren kunde inte spara inställningarna." : null)" />
+</EssensOverviewLayout>
+
