@@ -574,6 +574,44 @@ test("alla ikoner har giltiga delgester och kontrollens tillstånd når ikonen",
     }
 });
 
+test("formuläret ger rörlig återkoppling och visar aldrig ett gammalt resultat", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Formulär" }).tap({ timeout: 8000 });
+        const form = page.getByRole("tabpanel", { name: "Formulär" }).locator("form");
+        const name = form.getByRole("textbox", { name: "Namn", exact: true });
+        const channel = form.getByRole("combobox", { name: "Kontaktväg" });
+        const submit = form.getByRole("button", { name: "Kontrollera" });
+
+        await submit.tap();
+        await form.getByText("Fyll i ett namn.").waitFor();
+        const error = form.locator(".field").first().locator(".error");
+        assert.match(await error.evaluate(el => getComputedStyle(el, "::before").animationName), /^field-nudge/);
+        await name.fill("Alex");
+        await channel.selectOption({ label: "E-post" });
+        const mark = form.locator(".field").first().locator(".field-mark");
+        await mark.waitFor();
+        assert.match(await mark.evaluate(el => getComputedStyle(el).animationName), /^field-approval/);
+
+        await submit.press("Enter");
+        const progress = page.getByRole("progressbar", { name: "Kontrollerar formuläret" });
+        await progress.waitFor();
+        assert.equal(await form.getAttribute("aria-busy"), "true");
+        await name.fill("Alex och Kim");
+        await progress.waitFor({ state: "hidden" });
+        assert.equal(await page.getByText(/^Formuläret är giltigt/).count(), 0);
+
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationName), "none");
+        await submit.press("Enter");
+        await page.getByRole("status").filter({ hasText: "Formuläret är giltigt." }).waitFor();
+        assert.equal(await submit.evaluate(el => el === document.activeElement), true);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

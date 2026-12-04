@@ -5,3 +5,11 @@ input[type="range"] {
     margin: 0;
     accent-color: var(--essens-action);
 }
+
+input[type="range"]:not(:disabled) {
+    cursor: grab;
+}
+
+input[type="range"]:not(:disabled):active {
+    cursor: grabbing;
+}

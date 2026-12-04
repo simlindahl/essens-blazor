@@ -2,19 +2,26 @@
 @typeparam TValue
 
 <EssensField TValue="TValue" Label="@Label" Hint="@Hint" ValueExpression="ValueExpression" Context="field">
-    <InputSelect TValue="TValue" Value="Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression"
-                 @attributes="AdditionalAttributes" id="@field.Id" aria-describedby="@field.DescribedBy"
-                 disabled="@Disabled">
-        @if (!string.IsNullOrWhiteSpace(Placeholder))
-        {
-            <option value="" disabled selected="@string.IsNullOrEmpty(FormatOption(Value))">@Placeholder</option>
-        }
+    <div class="select-control">
+        <InputSelect TValue="TValue" Value="Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression"
+                     @attributes="AdditionalAttributes" id="@field.Id" aria-describedby="@field.DescribedBy"
+                     disabled="@Disabled">
+            @if (!string.IsNullOrWhiteSpace(Placeholder))
+            {
+                <option value="" disabled selected="@string.IsNullOrEmpty(FormatOption(Value))">@Placeholder</option>
+            }
 
-        @foreach (var option in Options)
-        {
-            <option value="@FormatOption(option.Value)" disabled="@option.Disabled">@option.Label</option>
-        }
-    </InputSelect>
+            @foreach (var option in Options)
+            {
+                <option value="@FormatOption(option.Value)" disabled="@option.Disabled">@option.Label</option>
+            }
+        </InputSelect>
+        <svg class="select-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true" focusable="false">
+            <path d="m6 9 6 6 6-6" />
+        </svg>
+    </div>
 </EssensField>
 
 @code {

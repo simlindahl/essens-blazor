@@ -29,3 +29,33 @@ legend { padding: 0; font-weight: 600; }
 .radio-error { color: var(--essens-error); }
 .radio-group:disabled .radio-option,
 .radio-option:has(input:disabled) { color: var(--essens-muted); cursor: default; }
+
+.radio-option span {
+    position: relative;
+}
+
+.radio-option span::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-end: 0;
+    inline-size: .85rem;
+    block-size: 2px;
+    background: var(--essens-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+.radio-option:dir(rtl) span::after {
+    transform-origin: right center;
+}
+
+.radio-option:has(input:checked) span::after {
+    transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .radio-option span::after {
+        transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land);
+    }
+}

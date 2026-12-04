@@ -19,6 +19,7 @@ public partial class Settings
     private EssensButton? _save;
     private string? _message;
     private bool _saveFailed;
+    private bool _saving;
 
     protected override async Task OnInitializedAsync()
     {
@@ -39,6 +40,14 @@ public partial class Settings
 
     private async Task SaveAsync()
     {
+        if (_saving)
+        {
+            return;
+        }
+
+        _saving = true;
+        _message = null;
+        _saveFailed = false;
         var summary = _draft.WeeklySummary ? "1" : "0";
         var reminders = _draft.Reminders ? "1" : "0";
         try
@@ -50,7 +59,10 @@ public partial class Settings
         catch (JSException)
         {
             _saveFailed = true;
-            _message = null;
+        }
+        finally
+        {
+            _saving = false;
         }
     }
 

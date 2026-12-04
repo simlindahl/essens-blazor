@@ -24,6 +24,8 @@
 
 @code {
     private bool _dark;
+    private bool _checking;
+    private bool _formConfirmed;
     private double _previewSize = 1.5;
     private bool _copyReviewed;
     private bool _imageReviewed;
@@ -93,20 +95,30 @@
 
     private RenderFragment Form => @<div>
         <h2>Formulärfält</h2>
-        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="CheckForm"
-                  OnInvalidSubmit="@(() => _status = null)">
+        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="CheckFormAsync"
+                  OnInvalidSubmit="ClearFormFeedback" aria-busy="@(_checking ? "true" : null)">
             <DataAnnotationsValidator />
             <div class="form-fields">
-                <EssensTextField Label="Namn" @bind-Value="_form.Name" />
+                <EssensTextField Label="Namn" @bind-Value="_form.Name" @bind-Value:after="ClearFormFeedback" />
                 <EssensSelect Label="Kontaktväg" Hint="Välj hur vi ska återkomma."
-                              Options="ContactOptions" Placeholder="Välj kontaktväg" @bind-Value="_form.Channel" />
+                              Options="ContactOptions" Placeholder="Välj kontaktväg" @bind-Value="_form.Channel" @bind-Value:after="ClearFormFeedback" />
                 <EssensTextArea Label="Meddelande" Hint="Valfritt. Du kan skriva flera rader."
-                                @bind-Value="_form.Message" />
+                                @bind-Value="_form.Message" @bind-Value:after="ClearFormFeedback" />
             </div>
             <div class="actions">
-                <EssensButton Primary Type="submit">Kontrollera</EssensButton>
+                <EssensButton Primary Type="submit" aria-disabled="@(_checking ? "true" : null)">Kontrollera</EssensButton>
             </div>
         </EditForm>
+        <div class="form-feedback">
+            @if (_checking)
+            {
+                <EssensProgress Label="Kontrollerar formuläret" />
+            }
+            else if (_formConfirmed)
+            {
+                <EssensConfirmationMark />
+            }
+        </div>
     </div>;
 
     private RenderFragment Settings => @<div>
@@ -149,13 +161,34 @@
         _status = "Dialogen bekräftades.";
     }
 
-    private void CheckForm()
+    private async Task CheckFormAsync()
     {
-        var channel = ContactOptions.Single(option => option.Value == _form.Channel).Label;
-        var rows = string.IsNullOrWhiteSpace(_form.Message) ? 0 : _form.Message.Count(character => character == '\n') + 1;
+        if (_checking)
+        {
+            return;
+        }
+
+        _checking = true;
+        ClearFormFeedback();
+        var submitted = (_form.Name, _form.Channel, _form.Message);
+        var channel = ContactOptions.Single(option => option.Value == submitted.Channel).Label;
+        var rows = string.IsNullOrWhiteSpace(submitted.Message) ? 0 : submitted.Message.Count(character => character == '\n') + 1;
         var message = rows == 1 ? "1 rad" : $"{rows} rader";
 
-        _status = $"Formuläret är giltigt. {channel} · {message}.";
+        // The gallery keeps this sample state visible without a network dependency.
+        await Task.Delay(450);
+        _checking = false;
+        if (submitted == (_form.Name, _form.Channel, _form.Message))
+        {
+            _formConfirmed = true;
+            _status = $"Formuläret är giltigt. {channel} · {message}.";
+        }
+    }
+
+    private void ClearFormFeedback()
+    {
+        _formConfirmed = false;
+        _status = null;
     }
 
     private void SaveSettings()

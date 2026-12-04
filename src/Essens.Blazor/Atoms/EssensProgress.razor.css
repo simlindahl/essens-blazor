@@ -3,9 +3,20 @@
     gap: .5rem;
 }
 
+.progress-track {
+    position: relative;
+}
+
 progress {
-    appearance: none;
+    position: absolute;
+    inset: 0;
     inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+}
+
+.progress-visual {
+    display: block;
     block-size: .75rem;
     overflow: hidden;
     border: 1px solid var(--essens-control);
@@ -14,35 +25,42 @@ progress {
     color: var(--essens-action);
 }
 
-progress::-webkit-progress-bar {
-    background: transparent;
-}
-
-progress::-webkit-progress-value {
-    background: currentColor;
-}
-
-progress::-moz-progress-bar {
-    background: currentColor;
-}
-
-progress:indeterminate {
+.progress-visual[data-indeterminate] {
     background-image: repeating-linear-gradient(135deg, transparent 0 5px, currentColor 5px 7px);
 }
 
-progress:indeterminate::-webkit-progress-value {
-    background: transparent;
+.progress-fill {
+    display: block;
+    block-size: 100%;
+    background-color: currentColor;
+    transform: scaleX(var(--essens-progress-fraction));
+    transform-origin: left center;
 }
 
-progress:indeterminate::-moz-progress-bar {
-    background: transparent;
+.progress-fill:dir(rtl) {
+    transform-origin: right center;
+}
+
+.progress-fill[data-complete] {
+    color: var(--essens-success);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .progress-fill {
+        transition: transform var(--essens-motion-enter-duration) var(--essens-motion-land),
+                    color var(--essens-motion-toggle-duration) var(--essens-motion-ease);
+    }
 }
 
 @media (forced-colors: active) {
-    progress {
+    .progress-visual {
         forced-color-adjust: none;
         border-color: CanvasText;
         background-color: Canvas;
+        color: Highlight;
+    }
+
+    .progress-fill[data-complete] {
         color: Highlight;
     }
 }

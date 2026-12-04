@@ -2,8 +2,14 @@
 
 <div class="progress">
     <label for="@_id">@Label</label>
-    <progress id="@_id" max="@Max.ToString(CultureInfo.InvariantCulture)"
-              value="@Value?.ToString(CultureInfo.InvariantCulture)"></progress>
+    <div class="progress-track">
+        <progress id="@_id" max="@Max.ToString(CultureInfo.InvariantCulture)"
+                  value="@Value?.ToString(CultureInfo.InvariantCulture)"></progress>
+        <div class="progress-visual" aria-hidden="true" data-indeterminate="@(Value is null ? "true" : null)">
+            <span class="progress-fill" style="@FormattableString.Invariant($"--essens-progress-fraction: {Fraction}")"
+                  data-complete="@(Fraction == 1 ? "true" : null)"></span>
+        </div>
+    </div>
 </div>
 
 @code {
@@ -12,4 +18,14 @@
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter] public double? Value { get; set; }
     [Parameter] public double Max { get; set; } = 100;
+
+    private double Fraction
+    {
+        get
+        {
+            var value = Value.GetValueOrDefault();
+            var max = double.IsFinite(Max) && Max > 0 ? Max : 1;
+            return double.IsFinite(value) ? Math.Clamp(value / max, 0, 1) : 0;
+        }
+    }
 }
