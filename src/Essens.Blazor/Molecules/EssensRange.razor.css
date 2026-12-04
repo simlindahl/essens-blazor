@@ -1,0 +1,7 @@
+input[type="range"] {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 48px;
+    margin: 0;
+    accent-color: var(--essens-action);
+}

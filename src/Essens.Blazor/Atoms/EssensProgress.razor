@@ -1,0 +1,15 @@
+@using System.Globalization
+
+<div class="progress">
+    <label for="@_id">@Label</label>
+    <progress id="@_id" max="@Max.ToString(CultureInfo.InvariantCulture)"
+              value="@Value?.ToString(CultureInfo.InvariantCulture)"></progress>
+</div>
+
+@code {
+    private readonly string _id = $"essens-progress-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public double? Value { get; set; }
+    [Parameter] public double Max { get; set; } = 100;
+}
