@@ -8,23 +8,29 @@
 .essens,
 .essens[data-theme="light"] {
     color-scheme: light;
-    --essens-canvas: #f4f4ee;
-    --essens-surface: #fafaf6;
-    --essens-surface-soft: #bac5c6;
-    --essens-ink: #0a374f;
-    --essens-muted: #365263;
-    --essens-line: #7f969f;
-    --essens-control: #456677;
-    --essens-accent: #ff783f;
-    --essens-on-accent: #0a374f;
-    --essens-action: #0a374f;
-    --essens-on-action: #f4f4ee;
-    --essens-hover: #124761;
-    --essens-pressed: #062b3e;
-    --essens-focus: #0a374f;
+    --jet-black: #2d3142ff;
+    --silver: #bfc0c0ff;
+    --white: #ffffffff;
+    --coral-glow: #ef8354ff;
+    --blue-slate: #4f5d75ff;
+
+    --essens-canvas: var(--white);
+    --essens-surface: #f5f6f8;
+    --essens-surface-soft: var(--silver);
+    --essens-ink: var(--jet-black);
+    --essens-muted: #3d475a;
+    --essens-line: var(--blue-slate);
+    --essens-control: var(--blue-slate);
+    --essens-accent: var(--coral-glow);
+    --essens-on-accent: var(--jet-black);
+    --essens-action: var(--jet-black);
+    --essens-on-action: var(--white);
+    --essens-hover: var(--blue-slate);
+    --essens-pressed: #3d475a;
+    --essens-focus: var(--jet-black);
     --essens-error: #84252a;
     --essens-success: #164c32;
-    --essens-backdrop: rgb(26 26 25 / .56);
+    --essens-backdrop: rgb(45 49 66 / .56);
     --essens-radius-control: 3px;
     --essens-radius-surface: 6px;
     --essens-motion-duration: 120ms;
@@ -33,20 +39,18 @@
 
 .essens[data-theme="dark"] {
     color-scheme: dark;
-    --essens-canvas: #1a1a19;
-    --essens-surface: #262e31;
-    --essens-surface-soft: #38474e;
-    --essens-ink: #f4f4ee;
-    --essens-muted: #a7c7d7;
-    --essens-line: #567483;
-    --essens-control: #73a0b8;
-    --essens-accent: #ff8d59;
-    --essens-on-accent: #1a1a19;
-    --essens-action: #91cded;
-    --essens-on-action: #1a1a19;
-    --essens-hover: #b2dff5;
-    --essens-pressed: #73a0b8;
-    --essens-focus: #91cded;
+    --essens-canvas: var(--jet-black);
+    --essens-surface: #363c50;
+    --essens-surface-soft: #40485e;
+    --essens-ink: var(--white);
+    --essens-muted: var(--silver);
+    --essens-line: #8d99af;
+    --essens-control: #a4aec1;
+    --essens-action: var(--white);
+    --essens-on-action: var(--jet-black);
+    --essens-hover: var(--silver);
+    --essens-pressed: #a4aec1;
+    --essens-focus: var(--coral-glow);
     --essens-error: #ffb4a9;
     --essens-success: #a6d9b6;
 }

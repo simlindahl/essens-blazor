@@ -4,16 +4,17 @@ Första leveransen prövar att en separat Blazor-app kan installera ett versione
 
 ## Färgprofil
 
-Blågrått & mandarin kombinerar en ton-i-ton-bas med mandarin som accent. Deep Space Blue och Baby Blue bär primära handlingar, länkar och fokus i respektive tema. Ytorna närmast bakgrunden använder en ljusare porslinston och en härledd kolton. Fel och bekräftelser använder egna statusroller tillsammans med text.
+Paletten utgår från Jet Black, Silver, White, Coral Glow och Blue Slate. Coral Glow ger samma accent i båda teman och markerar även tangentbordsfokus i mörkt tema. Statusfärger för fel och bekräftelse kompletteras med text.
 
 | Roll | Ljust | Mörkt |
 |---|---|---|
-| Bakgrund | `#F4F4EE` | `#1A1A19` |
-| Yta | `#FAFAF6` | `#262E31` |
-| Sekundär yta | `#BAC5C6` | `#38474E` |
-| Text | `#0A374F` | `#F4F4EE` |
-| Primär | `#0A374F` | `#91CDED` |
-| Accent | `#FF783F` | `#FF8D59` |
+| Bakgrund | White `#FFFFFF` | Jet Black `#2D3142` |
+| Yta | `#F5F6F8` | `#363C50` |
+| Sekundär yta | Silver `#BFC0C0` | `#40485E` |
+| Text och primär handling | Jet Black `#2D3142` | White `#FFFFFF` |
+| Kant på kontroller | Blue Slate `#4F5D75` | `#A4AEC1` |
+| Accent | Coral Glow `#EF8354` | Coral Glow `#EF8354` |
+| Tangentbordsfokus | Jet Black `#2D3142` | Coral Glow `#EF8354` |
 
 ## Publik förhandsvisning
 
