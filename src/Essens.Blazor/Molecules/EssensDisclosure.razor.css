@@ -28,11 +28,18 @@ summary:hover {
     display: grid;
     flex: none;
     place-items: center;
-    transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-ease);
 }
 
-.disclosure[open] .disclosure-icon {
-    transform: rotate(180deg);
+.disclosure-stroke {
+    transform-box: view-box;
+    transform-origin: center;
+    transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land),
+                opacity var(--essens-motion-toggle-duration) var(--essens-motion-ease);
+}
+
+.disclosure[open] .disclosure-stroke {
+    transform: scaleY(0);
+    opacity: 0;
 }
 
 .disclosure-content {

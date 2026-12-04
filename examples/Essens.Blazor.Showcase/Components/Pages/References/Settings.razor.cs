@@ -21,6 +21,10 @@ public partial class Settings
     private bool _saveFailed;
     private bool _saving;
 
+    private EssensMorphIconState SaveIcon => _saving ? EssensMorphIconState.Saving
+        : _message is not null ? EssensMorphIconState.Saved
+        : EssensMorphIconState.Save;
+
     protected override async Task OnInitializedAsync()
     {
         try
@@ -64,6 +68,11 @@ public partial class Settings
         {
             _saving = false;
         }
+    }
+
+    private void ResetSaveConfirmation()
+    {
+        _message = null;
     }
 
     private async Task DismissAsync()

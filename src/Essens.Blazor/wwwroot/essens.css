@@ -182,3 +182,20 @@
     transform-box: fill-box;
     transform-origin: center;
 }
+
+.essens-morph-icon {
+    flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .essens-morph-icon[data-essens-morph-state="Saved"] {
+        animation: essens-morph-stamp 440ms var(--essens-motion-land) both;
+    }
+}
+
+@keyframes essens-morph-stamp {
+    0%, 45% { transform: none; }
+    76% { transform: rotate(-8deg) scale(1.13); }
+    91% { transform: rotate(3deg) scale(.97); }
+    to { transform: none; }
+}

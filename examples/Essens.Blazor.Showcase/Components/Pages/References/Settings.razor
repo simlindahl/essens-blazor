@@ -12,10 +12,13 @@
     </EssensCardGrid>
     <EditForm Model="_draft" OnValidSubmit="SaveAsync" FormName="reference-settings" aria-busy="@(_saving ? "true" : null)">
         <EssensFieldGroup Legend="Dina utskick">
-            <EssensCheckbox Label="Veckosammanfattning" @bind-Value="_draft.WeeklySummary" />
-            <EssensSwitch Label="Påminnelser" @bind-Value="_draft.Reminders" />
+            <EssensCheckbox Label="Veckosammanfattning" @bind-Value="_draft.WeeklySummary" @bind-Value:after="ResetSaveConfirmation" />
+            <EssensSwitch Label="Påminnelser" @bind-Value="_draft.Reminders" @bind-Value:after="ResetSaveConfirmation" />
             <div>
-                <EssensButton Primary Type="submit" @ref="_save" aria-disabled="@(_saving ? "true" : null)">Spara inställningar</EssensButton>
+                <EssensButton Primary Type="submit" @ref="_save" aria-disabled="@(_saving ? "true" : null)">
+                    <EssensMorphIcon State="SaveIcon" />
+                    Spara inställningar
+                </EssensButton>
             </div>
         </EssensFieldGroup>
     </EditForm>
@@ -23,7 +26,7 @@
     {
         <EssensProgress Label="Sparar inställningar" />
     }
-    <EssensToastRegion ShowConfirmationMark Message="@_message" DismissLabel="Stäng meddelande" OnDismiss="DismissAsync" />
+    <EssensToastRegion Message="@_message" DismissLabel="Stäng meddelande" OnDismiss="DismissAsync" />
     <EssensStatusMessage Urgent Message="@(_saveFailed ? "Webbläsaren kunde inte spara inställningarna." : null)" />
 </EssensOverviewLayout>
 
