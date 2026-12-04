@@ -19,7 +19,7 @@
             </div>
         </EssensFieldGroup>
     </EditForm>
-    <EssensToastRegion Message="@_message" DismissLabel="Stäng meddelande" OnDismiss="DismissAsync" />
+    <EssensToastRegion ShowConfirmationMark Message="@_message" DismissLabel="Stäng meddelande" OnDismiss="DismissAsync" />
     <EssensStatusMessage Urgent Message="@(_saveFailed ? "Webbläsaren kunde inte spara inställningarna." : null)" />
 </EssensOverviewLayout>
 

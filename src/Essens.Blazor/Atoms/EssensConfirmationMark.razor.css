@@ -1,0 +1,16 @@
+.confirmation-mark {
+    flex: none;
+    color: var(--essens-success);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    path {
+        stroke-dasharray: 1;
+        animation: essens-draw-mark var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+    }
+}
+
+@keyframes essens-draw-mark {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}

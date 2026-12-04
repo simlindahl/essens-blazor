@@ -34,6 +34,8 @@
     --essens-radius-control: 3px;
     --essens-radius-surface: 6px;
     --essens-motion-duration: 120ms;
+    --essens-motion-enter-duration: 160ms;
+    --essens-motion-enter-distance: .375rem;
     --essens-motion-ease: ease-out;
 }
 
@@ -106,4 +108,23 @@
 .essens .essens-caption {
     color: var(--essens-muted);
     font-size: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .essens .essens-motion-enter {
+        animation: essens-motion-enter var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+    }
+
+    @supports (animation-timeline: view()) and (animation-range: entry 8% entry 90%) {
+        .essens .essens-scroll-enter:not(:focus-within) {
+            animation: essens-motion-enter auto linear both;
+            animation-timeline: view();
+            animation-range: entry 8% entry 90%;
+        }
+    }
+}
+
+@keyframes essens-motion-enter {
+    from { transform: translateY(var(--essens-motion-enter-distance)); }
+    to { transform: translateY(0); }
 }

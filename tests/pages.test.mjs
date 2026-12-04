@@ -336,6 +336,87 @@ test("resurslistan sorterar, filtrerar och återhämtar sig från fel", async ()
     }
 });
 
+test("rörelseförslagen bekräftar direkt och flikbytet följer senaste valet", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    try {
+        await page.goto(site + "galleri/");
+        await page.getByRole("tab", { name: "Rörelse" }).click({ timeout: 8000 });
+        const demo = page.getByRole("tabpanel", { name: "Rörelse" });
+        const save = demo.getByRole("button", { name: "Prova att spara" });
+        const marker = demo.getByRole("radio", { name: "Markör" });
+        const panel = demo.getByRole("radio", { name: "Panel" });
+
+        async function buttonPosition() {
+            return save.evaluate(el => {
+                const { x, y, width, height } = el.getBoundingClientRect();
+                return { x: x + scrollX, y: y + scrollY, width, height };
+            });
+        }
+
+        const initialButton = await buttonPosition();
+        await save.press("Enter");
+        const response = demo.getByRole("status");
+        await response.filter({ hasText: "Inställningarna sparades." }).waitFor();
+        const mark = response.locator("svg path");
+        assert.match(await mark.evaluate(el => getComputedStyle(el).animationName), /^essens-draw-mark(?:-|$)/);
+        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationDuration), "0.16s");
+        assert.deepEqual(await buttonPosition(), initialButton);
+        assert.equal(await save.evaluate(el => el.matches(":focus-visible")), true);
+        await marker.press("ArrowRight");
+        assert.equal(await panel.isChecked(), true);
+        await save.press("Enter");
+        assert.equal(await response.getByText("Inställningarna sparades.").evaluate(el => getComputedStyle(el).animationName), "essens-motion-enter");
+
+        const tabs = demo.getByRole("tablist", { name: "Förhandsvisning av flikbyte" });
+        const overview = tabs.getByRole("tab", { name: "Översikt" });
+        const details = tabs.getByRole("tab", { name: "Detaljer" });
+        await overview.press("ArrowRight");
+        await details.press("ArrowLeft");
+        await overview.press("ArrowRight");
+        assert.equal(await details.getAttribute("aria-selected"), "true");
+        const active = demo.getByRole("tabpanel", { name: "Detaljer" });
+        await active.waitFor();
+        const content = active.locator(".essens-motion-enter");
+        assert.equal(await content.evaluate(el => getComputedStyle(el).animationName), "essens-motion-enter");
+
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        assert.equal(await content.evaluate(el => getComputedStyle(el).animationName), "none");
+        await panel.press("ArrowLeft");
+        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationName), "none");
+        assert.equal(await response.innerText(), "Inställningarna sparades.");
+    } finally {
+        await page.close();
+    }
+});
+
+test("lässtexters scrollrespons går framåt, backar och respekterar reducerad rörelse", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 600 } });
+    try {
+        await page.goto(site + "galleri/referenser/lasvy/");
+        const paragraph = page.locator("p.essens-scroll-enter").first();
+        await paragraph.waitFor({ timeout: 8000 });
+        const trace = await paragraph.evaluate(async el => {
+            const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const y = el.getBoundingClientRect().top + scrollY;
+            const sample = async (delta) => {
+                scrollTo(0, y - innerHeight + delta);
+                await frame();
+                const transform = getComputedStyle(el).transform;
+                return transform === "none" ? 0 : new DOMMatrix(transform).m42;
+            };
+
+            return [await sample(5), await sample(45), await sample(5)];
+        });
+        assert.ok(trace[0] > trace[1], JSON.stringify(trace));
+        assert.ok(Math.abs(trace[0] - trace[2]) < 0.3, JSON.stringify(trace));
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        assert.equal(await paragraph.evaluate(el => getComputedStyle(el).animationName), "none");
+        assert.equal(await paragraph.evaluate(el => getComputedStyle(el).opacity), "1");
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

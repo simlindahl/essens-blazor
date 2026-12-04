@@ -20,7 +20,16 @@
     {
         <div class="book-panel" role="tabpanel" id="@PanelId(index)" aria-labelledby="@TabId(index)"
              tabindex="0" hidden="@(index != SelectedIndex)">
-            @Tabs[index].Content
+            @if (AnimateIncoming)
+            {
+                <div class="@(index == SelectedIndex ? "essens-motion-enter" : null)">
+                    @Tabs[index].Content
+                </div>
+            }
+            else
+            {
+                @Tabs[index].Content
+            }
         </div>
     }
 </div>
@@ -33,6 +42,8 @@
 
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public IReadOnlyList<EssensTab> Tabs { get; set; } = [];
+
+    [Parameter] public bool AnimateIncoming { get; set; }
 
     private int SelectedIndex => _selected < Tabs.Count ? _selected : 0;
     private string TabId(int index) => $"{_id}-tab-{index}";

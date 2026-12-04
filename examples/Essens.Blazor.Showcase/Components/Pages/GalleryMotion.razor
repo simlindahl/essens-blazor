@@ -1,0 +1,41 @@
+<h2>Rörelse i ESSENS</h2>
+<p>Jämför två sätt att bekräfta att en inställning sparats.</p>
+
+<EssensRadioGroup Label="Bekräftelsens rörelse" Options="Treatments" @bind-Value="_treatment" />
+<EssensButton Primary OnClick="@(() => _plays++)">Prova att spara</EssensButton>
+
+<div class="confirmation-slot" role="status">
+    @if (_plays > 0)
+    {
+        <div class="confirmation @(_treatment == "panel" ? "essens-motion-enter" : null)" @key="(_treatment, _plays)">
+            @if (_treatment == "mark")
+            {
+                <EssensConfirmationMark />
+            }
+            Inställningarna sparades.
+        </div>
+    }
+</div>
+
+<h3>Flikbyte</h3>
+<EssensBookTabs Label="Förhandsvisning av flikbyte" Tabs="PreviewTabs" AnimateIncoming />
+
+<h3>Scrollstyrd text</h3>
+<p><EssensLink Href="referenser/lasvy/">Öppna läsvyn</EssensLink> och scrolla genom texten.</p>
+
+@code {
+    private static readonly IReadOnlyList<EssensRadioOption<string>> Treatments =
+    [
+        new("mark", "Markör"),
+        new("panel", "Panel")
+    ];
+
+    private static readonly IReadOnlyList<EssensTab> PreviewTabs =
+    [
+        new("Översikt", @<p>Välj en flik för att visa dess innehåll.</p>),
+        new("Detaljer", @<p>Flikens innehåll flyttas en kort bit till sin plats.</p>)
+    ];
+
+    private string _treatment = "mark";
+    private int _plays;
+}

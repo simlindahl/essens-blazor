@@ -54,7 +54,8 @@
             new EssensTab("Formulär", Form),
             new EssensTab("Inställningar", Settings),
             new EssensTab("Mönster", Patterns),
-            new EssensTab("Ikoner", Icons)
+            new EssensTab("Ikoner", Icons),
+            new EssensTab("Rörelse", Motion)
         ];
     }
 
@@ -127,6 +128,8 @@
             </div>
         </EditForm>
     </div>;
+
+    private static RenderFragment Motion => @<GalleryMotion />;
 
     private static RenderFragment Patterns => @<GalleryPatterns />;
 
