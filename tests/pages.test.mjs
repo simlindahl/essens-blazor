@@ -359,7 +359,7 @@ test("rörelseförslagen bekräftar direkt och flikbytet följer senaste valet",
         await response.filter({ hasText: "Inställningarna sparades." }).waitFor();
         const mark = response.locator("svg path");
         assert.match(await mark.evaluate(el => getComputedStyle(el).animationName), /^essens-draw-mark(?:-|$)/);
-        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationDuration), "0.16s");
+        assert.equal(await mark.evaluate(el => getComputedStyle(el).animationDuration), "0.42s");
         assert.deepEqual(await buttonPosition(), initialButton);
         assert.equal(await save.evaluate(el => el.matches(":focus-visible")), true);
         await marker.press("ArrowRight");
@@ -444,6 +444,50 @@ test("rörelselabbet svarar direkt, avbryter och respekterar reducerad rörelse"
         assert.equal(await close.getAttribute("aria-expanded"), "true");
         assert.equal(await page.locator(".lid").evaluate(el => el.getAnimations().length), 0);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    } finally {
+        await page.close();
+    }
+});
+
+test("hela ESSENS-flödet använder entré, dialog och sorteringsrörelse", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    try {
+        await page.goto(site);
+        const pilotHeading = page.getByRole("heading", { name: "Inställningar", exact: true });
+        await pilotHeading.waitFor();
+        assert.equal(await pilotHeading.evaluate(el => getComputedStyle(el).animationName), "essens-hero-land");
+        assert.equal(await pilotHeading.evaluate(el => getComputedStyle(el, "::after").animationName), "essens-hello-spark");
+        await page.getByRole("textbox", { name: "Visningsnamn" }).fill("Alex");
+        await page.getByRole("button", { name: "Spara profil" }).press("Enter");
+        const dialog = page.getByRole("dialog", { name: "Spara profil?" });
+        await dialog.waitFor();
+        assert.match(await dialog.evaluate(el => getComputedStyle(el).animationName), /^dialog-land(?:-|$)/);
+        await dialog.press("Escape");
+        await dialog.waitFor({ state: "hidden" });
+        assert.equal(await page.getByRole("button", { name: "Spara profil" }).evaluate(el => el === document.activeElement), true);
+
+        await page.goto(site + "galleri/");
+        const gallery = page.getByRole("heading", { name: "Komponentgalleri" });
+        await gallery.waitFor();
+        assert.equal(await gallery.evaluate(el => getComputedStyle(el).animationName), "essens-hero-land");
+        await page.getByRole("tab", { name: "Formulär" }).press("Enter");
+        const form = page.getByRole("tabpanel", { name: "Formulär" });
+        await form.waitFor();
+        assert.equal(await form.locator(".essens-motion-enter").evaluate(el => getComputedStyle(el).animationName), "essens-motion-enter");
+
+        await page.goto(site + "galleri/referenser/resurser/");
+        const resources = page.getByRole("heading", { name: "Resurser", exact: true });
+        await resources.waitFor();
+        assert.equal(await resources.evaluate(el => getComputedStyle(el, "::after").animationName), "essens-hello-spark");
+        const sort = page.getByRole("button", { name: "Namn", exact: true });
+        await sort.press("Enter");
+        await page.waitForFunction(() => Array.from(document.querySelectorAll("tbody > tr")).some(el => el.getAnimations().length));
+        await sort.press("Enter");
+        await page.waitForFunction(() => document.querySelector("th[aria-sort=descending]") !== null);
+        assert.equal(await sort.evaluate(el => el === document.activeElement), true);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.waitForFunction(() => Array.from(document.querySelectorAll("tbody > tr")).every(el => el.getAnimations().length === 0));
+        assert.equal(await resources.evaluate(el => getComputedStyle(el, "::after").animationName), "none");
     } finally {
         await page.close();
     }

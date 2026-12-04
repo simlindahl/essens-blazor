@@ -7,3 +7,30 @@
 p {
     margin: 0;
 }
+
+.search-mascot {
+    color: var(--essens-action);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .search-mascot {
+        transform-origin: center bottom;
+        animation: search-peek var(--essens-motion-confirm-duration) var(--essens-motion-land) both;
+    }
+
+    .search-eyes {
+        animation: search-look 650ms var(--essens-motion-land) both;
+    }
+}
+
+@keyframes search-peek {
+    from { transform: translateY(.65rem) rotate(-12deg) scale(.8); }
+    68% { transform: translateY(-.1rem) rotate(5deg) scale(1.05); }
+    to { transform: none; }
+}
+
+@keyframes search-look {
+    0%, 15% { transform: translateX(-4px); }
+    55% { transform: translateX(4px); }
+    to { transform: none; }
+}

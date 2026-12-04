@@ -6,11 +6,43 @@
 @media (prefers-reduced-motion: no-preference) {
     path {
         stroke-dasharray: 1;
-        animation: essens-draw-mark var(--essens-motion-enter-duration) var(--essens-motion-ease) both;
+        animation: essens-draw-mark var(--essens-motion-confirm-duration) var(--essens-motion-ease) both;
     }
 }
 
 @keyframes essens-draw-mark {
     from { stroke-dashoffset: 1; }
     to { stroke-dashoffset: 0; }
+}
+
+.confirmation-mark {
+    overflow: visible;
+}
+
+.mark-rays {
+    opacity: 0;
+    stroke: var(--essens-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .confirmation-mark {
+        transform-origin: center;
+        animation: mark-stamp var(--essens-motion-confirm-duration) var(--essens-motion-land) both;
+    }
+
+    .mark-rays {
+        animation: mark-cheer 300ms var(--essens-motion-ease) 170ms both;
+    }
+}
+
+@keyframes mark-stamp {
+    from { transform: rotate(-24deg) scale(.62); }
+    60% { transform: rotate(9deg) scale(1.18); }
+    to { transform: none; }
+}
+
+@keyframes mark-cheer {
+    from { opacity: 0; transform: translate(-2px, 2px); }
+    40% { opacity: 1; }
+    to { opacity: 0; transform: translate(3px, -3px); }
 }

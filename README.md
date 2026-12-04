@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.10 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.11 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -43,7 +43,7 @@ GitHub Actions kör samma tester mot den byggda sajten.
 
 ## Prova rörelse
 
-Öppna **Rörelse** i galleriet för att jämföra Markör och Panel på samma bekräftelse. Inställningssidan använder Markör. Bokflikarnas entré är valbar med `AnimateIncoming`. Läsvyn visar en valbar CSS-effekt för text med klassen `essens-scroll-enter`. Båda använder systemets inställning för reducerad rörelse. [Rörelseprofilen](specs/rorelse.md) beskriver val, tillstånd och verifiering.
+Rörelse i ESSENS återkommer i sidans entré, navigation, kontroller, dialoger, tabeller och återkoppling. Lägg `essens-hero-enter` på en sidrubrik och `essens-hero-follow` på en ingress. Använd `AnimateIncoming` för flikar och ge sorterbara tabeller en stabil `RowKey` så att raderna kan följa med vid sortering. **Rörelse** i galleriet länkar till jämförelser och prototyper. [Rörelseprofilen](specs/rorelse.md) beskriver hur effekterna används på sajten och hur reducerad rörelse fungerar.
 
 ## Använd komponenterna
 

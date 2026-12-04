@@ -74,7 +74,7 @@ Etapp 2 samlar grundkontroller, samtliga 64 ikoner och de återstående molekyle
 
 Etapp 3 levererar organismer och mallar i version 0.1.9. [Referenssidorna](referenssidor.md) prövar navigering, innehåll, inställningar och tabellflöden.
 
-Etapp 4 levererar [rörelseprofil, jämförelse och scrollrespons](rorelse.md) i version 0.1.10.
+Etapp 4 levererar [rörelseprofil, jämförelse och scrollrespons](rorelse.md). Version 0.1.11 tillämpar profilen i galleriet, piloten och referenssidorna.
 
 Följ **SDD → TDD → PR → CI → CD** per avgränsad förändring. Skriv det observerbara acceptansexemplet först. Låt komponenttester täcka semantik och tillstånd och använd webbläsartester för faktiskt fokus, tangentbord och rendering. Lägg resultat och beslut i projektets befintliga ägare för OKF, PR och CI.
 

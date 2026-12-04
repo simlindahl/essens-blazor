@@ -39,3 +39,24 @@ Ett stickprov i Chromium med 360 × 800 px och fyrfaldig CPU-strypning använde 
 ## Rörelselabb
 
 Rörelselabbet visar tre uttrycksfullare behandlingar. Ett SVG-märkt lock viks upp i perspektiv. En pappersplansikon förbereder sin färd, följer en båge och lämnar över till en bock. Samma kort förflyttas mellan lista och rutnät. Effekterna drivs av Web Animations API med funktionsläget satt direkt. Vid snabb växling läser locket och korten den aktuella visuella positionen före omstart. Reducerad rörelse ger direkt respons även om preferensen ändras mitt i en effekt.
+
+## Frimodighet och humor på hela sajten
+
+Rörelselabbet är en plats för att jämföra idéer. Galleriet, piloten och referenssidorna använder nu en gemensam profil i sina riktiga flöden. Sidrubriken landar med en liten bugning och en korallgnista svarar i nästa takt. Ingressen följer. Vid täta interaktioner får rörelsen mindre plats. Bekräftelsen får en stämpel och ett kort jubel, medan den nyfikna kikaren hör hemma i tomma sökresultat. Fel och tangentbordsfokus visas direkt.
+
+| Princip | Tillämpning på sajten |
+|---|---|
+| Squash and stretch | Knappinnehållet ger efter och kryssrutans visuella form pressas samman. Träffytan står still. |
+| Anticipation | Pressresponsen börjar vid tryck. Stämpeln börjar liten inför nedslaget. |
+| Staging | Rubrik, gnista och ingress har varsin roll. Resultat, fokus och fel förblir läsbara genom alla övergångar. |
+| Straight ahead och pose to pose | Bockens bana ritas successivt. Dialog och rubrik har tydliga poser i början, vid landning och i vila. |
+| Follow through och overlapping action | Gnistan svarar efter rubriken, stämpelns streck dröjer kvar en kort stund och tabellraderna landar med en begränsad förskjutning. |
+| Slow in och slow out | Sidans entré, dialogen och tabellraderna bromsar in på slutet. Reglaget följer användarens tempo. |
+| Arcs | Accordionpilen roterar runt sitt centrum. Stämpeln landar med en liten vridning. |
+| Secondary action | Gnistan och stämpelns jubelstreck förstärker rubriken och bekräftelsen. |
+| Timing | Knapprespons 120 ms, växlingskontroller 220 ms, flikentré 300 ms och dialog, stämpel och radsortering 420 ms. |
+| Exaggeration | Entrén, stämpeln och tomlägets blick är de mest uttrycksfulla gesterna. |
+| Solid drawing | Bock, ring, kikare och gnista har tydliga former. Tabellrader behåller innehåll och storlek när de byter plats. |
+| Appeal | Korallgnistan, den studsande stämpeln och kikaren återkommer sparsamt för att ge upplevelsen en egen karaktär. |
+
+Tabellen läser radernas synliga position före ett sorteringsklick. När Blazor har lagt dem i ny ordning återanvänds samma DOM-rader via `RowKey` och förflyttas med `transform`. Snabba omval avbryter föregående förlopp. Synlig status är direkt och tangentbordsfokus stannar på sorteringsknappen. Reducerad rörelse ger en stilla presentation och avbryter pågående radrörelse. Dialogen använder webbläsarens modalitet och fokusåtergång.

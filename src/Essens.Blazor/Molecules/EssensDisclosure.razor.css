@@ -28,7 +28,7 @@ summary:hover {
     display: grid;
     flex: none;
     place-items: center;
-    transition: transform var(--essens-motion-duration) var(--essens-motion-ease);
+    transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-ease);
 }
 
 .disclosure[open] .disclosure-icon {
@@ -38,4 +38,15 @@ summary:hover {
 .disclosure-content {
     padding: .75rem;
     border-block-start: 1px solid var(--essens-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .disclosure[open] .disclosure-content {
+        animation: disclosure-reveal var(--essens-motion-enter-duration) var(--essens-motion-land) both;
+    }
+}
+
+@keyframes disclosure-reveal {
+    from { transform: translateY(.5rem); }
+    to { transform: translateY(0); }
 }

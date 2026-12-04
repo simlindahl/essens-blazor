@@ -26,11 +26,11 @@
         }
         else if (Rows.Count == 0)
         {
-            <EssensEmptyState Title="Inga resurser matchar">Ändra sökordet eller kategorin.</EssensEmptyState>
+            <EssensEmptyState Playful Title="Inga resurser matchar">Till och med kikaren gick bet. Prova ett annat sökord eller en annan kategori.</EssensEmptyState>
         }
         else
         {
-            <EssensDataTable Caption="Resurser" Columns="Columns" Rows="Rows" @bind-Sort="_sort" />
+            <EssensDataTable Caption="Resurser" Columns="Columns" Rows="Rows" RowKey="@(static resource => resource.Name)" @bind-Sort="_sort" />
         }
 
         <EssensDisclosure Label="Prova ett hämtningsfel">

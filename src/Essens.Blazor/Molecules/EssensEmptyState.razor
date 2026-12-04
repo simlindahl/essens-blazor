@@ -1,4 +1,19 @@
 <div class="empty-state">
+    @if (Playful)
+    {
+        <svg class="search-mascot" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M25 25a7 7 0 0 1 14 0M26 40q6 5 12 0" stroke-linecap="round" />
+                <circle cx="18" cy="27" r="13" />
+                <circle cx="46" cy="27" r="13" />
+            </g>
+            <g class="search-eyes" fill="currentColor">
+                <circle cx="18" cy="27" r="3" />
+                <circle cx="46" cy="27" r="3" />
+            </g>
+        </svg>
+    }
+
     <p><strong>@Title</strong></p>
     @if (ChildContent is not null)
     {
@@ -7,6 +22,7 @@
 </div>
 
 @code {
+    [Parameter] public bool Playful { get; set; }
     [Parameter, EditorRequired] public string Title { get; set; } = "";
     [Parameter] public RenderFragment? ChildContent { get; set; }
 }

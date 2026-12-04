@@ -7,3 +7,14 @@
 .status-message[role="alert"] {
     border-inline-start-color: var(--essens-error);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+    .status-message:not([role="alert"]) {
+        animation: status-settle var(--essens-motion-enter-duration) var(--essens-motion-land) both;
+    }
+}
+
+@keyframes status-settle {
+    from { transform: translateY(.5rem); }
+    to { transform: translateY(0); }
+}

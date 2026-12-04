@@ -78,7 +78,7 @@
     background: var(--essens-control);
     transform: translateX(0);
     visibility: visible;
-    transition: transform var(--essens-motion-duration) var(--essens-motion-ease);
+    transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-ease);
 }
 
 .binary-switch .binary-input:checked + .binary-visual::after {
@@ -98,4 +98,15 @@
     }
 
     .binary-visual { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .binary-label:not(:has(.binary-input:disabled)):active .binary-visual {
+        transform: scale(.88, 1.06);
+    }
+
+    .binary-visual {
+        transition: background-color var(--essens-motion-duration) var(--essens-motion-ease),
+                    transform var(--essens-motion-toggle-duration) var(--essens-motion-land);
+    }
 }
