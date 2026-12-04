@@ -23,6 +23,7 @@
 </main>
 
 @code {
+    private int _unknownPlayback;
     private bool _dark;
     private bool _checking;
     private bool _formConfirmed;
@@ -88,7 +89,10 @@
 
             <section>
                 <h3>Okänd omfattning</h3>
-                <EssensProgress Label="Kontrollerar länkar" />
+                <EssensProgress @key="_unknownPlayback" Label="Kontrollerar länkar" />
+                <div class="actions">
+                    <EssensButton OnClick="@(() => _unknownPlayback++)">Spela upp förloppet</EssensButton>
+                </div>
             </section>
         </div>
     </div>;

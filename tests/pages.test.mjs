@@ -612,6 +612,52 @@ test("formuläret ger rörlig återkoppling och visar aldrig ett gammalt resulta
     }
 });
 
+test("laddningsreflex och okänt förlopp rör sig och går att spela upp igen", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+    try {
+        await page.goto(site + "galleri/");
+        const unknown = page.getByRole("progressbar", { name: "Kontrollerar länkar" });
+        await unknown.waitFor({ timeout: 8000 });
+        const track = page.locator(".progress-track").filter({ has: unknown }).locator(".progress-visual");
+        const replayProgress = page.getByRole("button", { name: "Spela upp förloppet" });
+        await replayProgress.press("Enter");
+        const progressTrace = await track.evaluate(async el => {
+            const read = () => getComputedStyle(el, "::after");
+            const before = read().transform;
+            await new Promise(resolve => setTimeout(resolve, 220));
+            return { before, after: read().transform, count: read().animationIterationCount };
+        });
+        assert.notEqual(progressTrace.before, progressTrace.after);
+        assert.equal(progressTrace.count, "3");
+        assert.equal(await unknown.evaluate(el => el.position), -1);
+
+        await page.getByRole("tab", { name: "Mönster" }).tap();
+        const replaySkeleton = page.getByRole("button", { name: "Spela upp laddningen" });
+        await replaySkeleton.press("Enter");
+        const skeleton = page.locator(".loading-preview .skeleton").first();
+        const skeletonTrace = await skeleton.evaluate(async el => {
+            const read = () => getComputedStyle(el, "::after");
+            const before = read().transform;
+            await new Promise(resolve => setTimeout(resolve, 220));
+            return { before, after: read().transform, count: read().animationIterationCount };
+        });
+        assert.notEqual(skeletonTrace.before, skeletonTrace.after);
+        assert.equal(skeletonTrace.count, "3");
+        assert.equal(await replaySkeleton.evaluate(el => el === document.activeElement), true);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await replaySkeleton.press("Enter");
+        assert.equal(await skeleton.evaluate(el => getComputedStyle(el, "::after").animationName), "none");
+        await page.getByText("Hämtar resurser…", { exact: true }).waitFor();
+
+        await page.getByRole("tab", { name: "Kontroller" }).tap();
+        await replayProgress.press("Enter");
+        assert.equal(await track.evaluate(el => getComputedStyle(el, "::after").animationName), "none");
+        assert.equal(await unknown.evaluate(el => el.position), -1);
+    } finally {
+        await page.close();
+    }
+});
+
 function luminance(hex) {
     const channels = hex.slice(1, 7).match(/../g).map(channel => Number.parseInt(channel, 16) / 255);
     const linear = channels.map(value => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);

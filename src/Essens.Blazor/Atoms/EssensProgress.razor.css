@@ -64,3 +64,34 @@ progress {
         color: Highlight;
     }
 }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .progress-visual[data-indeterminate] {
+        position: relative;
+    }
+
+    .progress-visual[data-indeterminate]::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        inline-size: 32%;
+        border-radius: 999px;
+        background: var(--essens-accent);
+        animation: unknown-progress-sweep 1.15s var(--essens-motion-land) 3 both;
+    }
+
+    .progress-visual[data-indeterminate]:dir(rtl)::after {
+        animation-name: unknown-progress-sweep-rtl;
+    }
+}
+
+@keyframes unknown-progress-sweep {
+    from { transform: translateX(-105%); }
+    to { transform: translateX(320%); }
+}
+
+@keyframes unknown-progress-sweep-rtl {
+    from { transform: translateX(105%); }
+    to { transform: translateX(-320%); }
+}
