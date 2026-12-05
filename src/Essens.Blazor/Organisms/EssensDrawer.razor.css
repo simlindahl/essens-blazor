@@ -1,0 +1,26 @@
+dialog {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    height: 100dvh;
+    max-height: 100%;
+    width: min(26rem, 100%);
+    max-width: 100%;
+    padding: 1.25rem;
+    border: 0;
+    border-inline-start: 1px solid var(--essens-line);
+    background: var(--essens-canvas);
+    color: var(--essens-ink);
+}
+
+dialog::backdrop { background: var(--essens-backdrop); }
+
+header {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h2 { margin: 0; }

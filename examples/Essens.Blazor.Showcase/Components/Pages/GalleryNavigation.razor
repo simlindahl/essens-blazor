@@ -1,0 +1,20 @@
+<section aria-labelledby="gallery-nav-title">
+    <h3 id="gallery-nav-title">Navigering</h3>
+    <EssensActionMenu Label="Åtgärder för utkast" Items="Actions" OnSelect="SelectAction"
+                      ContextLabel="Utkast till guide">
+        <ContextContent><p>Utkast till guide</p></ContextContent>
+    </EssensActionMenu>
+    <EssensStatusMessage Message="@_message" />
+    <EssensDrawer OpenLabel="Visa arbetsflöde" Title="Arbetsflöde" CloseLabel="Stäng">
+        <EssensStepper Label="Publicering" Steps="Steps" CurrentStep="2" />
+    </EssensDrawer>
+</section>
+
+@code {
+    private static readonly EssensMenuAction[] Actions = [new("copy", "Kopiera"), new("archive", "Arkivera")];
+    private static readonly EssensStep[] Steps = [new("Utkast"), new("Granskning"), new("Publicering")];
+    private string? _message;
+
+    private void SelectAction(string id) =>
+        _message = id == "copy" ? "Utkastet kopierades." : "Utkastet arkiverades.";
+}
