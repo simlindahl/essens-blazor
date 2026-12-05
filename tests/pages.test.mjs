@@ -774,7 +774,9 @@ test("korallpaletten bevarar kontrasten genom båda teman", async () => {
         // Assert
         assert.deepEqual([light.canvas, light.action, light.accent], ["#ffffffff", "#2d3142ff", "#ef8354ff"]);
         assert.deepEqual([dark.canvas, dark.action, dark.accent], ["#2d3142ff", "#ffffffff", "#ef8354ff"]);
-        assert.equal(light["surface-soft"], "#bfc0c0ff");
+        assert.equal(light["surface-soft"], "#e4e2dfff");
+        assert.equal(dark.muted, "#bfc0c0ff");
+        assert.equal(dark.hover, "#bfc0c0ff");
         assert.equal(light.control, "#4f5d75ff");
         assert.equal(dark.focus, "#ef8354ff");
 

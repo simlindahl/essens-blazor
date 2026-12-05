@@ -4,13 +4,13 @@ Första leveransen prövar att en separat Blazor-app kan installera ett versione
 
 ## Färgprofil
 
-Paletten utgår från Jet Black, Silver, White, Coral Glow och Blue Slate. Coral Glow ger samma accent i båda teman och markerar även tangentbordsfokus i mörkt tema. Statusfärger för fel och bekräftelse kompletteras med text.
+Paletten utgår från Jet Black, Pärlgrå, White, Coral Glow och Blue Slate. Silver används som stödfärg för dämpad text och hovring i mörkt tema. Coral Glow ger samma accent i båda teman och markerar även tangentbordsfokus i mörkt tema. Statusfärger för fel och bekräftelse kompletteras med text.
 
 | Roll | Ljust | Mörkt |
 |---|---|---|
 | Bakgrund | White `#FFFFFF` | Jet Black `#2D3142` |
 | Yta | `#F5F6F8` | `#363C50` |
-| Sekundär yta | Silver `#BFC0C0` | `#40485E` |
+| Sekundär yta | Pärlgrå `#E4E2DF` | `#40485E` |
 | Text och primär handling | Jet Black `#2D3142` | White `#FFFFFF` |
 | Kant på kontroller | Blue Slate `#4F5D75` | `#A4AEC1` |
 | Accent | Coral Glow `#EF8354` | Coral Glow `#EF8354` |
