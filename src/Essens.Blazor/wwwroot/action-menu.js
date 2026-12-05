@@ -19,7 +19,8 @@ class ActionMenu extends HTMLElement {
             const target = event.target.closest("[data-menu-context]");
             if (!target || this.trigger.disabled) return;
             event.preventDefault();
-            this.show(target, event.clientX, event.clientY);
+            this.show(target, event.clientX, event.clientY, false,
+                target.contains(document.activeElement) ? document.activeElement : target);
         }, options);
         this.addEventListener("keydown", event => this.keydown(event), options);
         this.addEventListener("toggle", event => {
@@ -34,9 +35,9 @@ class ActionMenu extends HTMLElement {
     get open() { return this.menu.matches(":popover-open"); }
     get actions() { return Array.from(this.menu.querySelectorAll("button:enabled")); }
 
-    show(target, x, y, last = false) {
+    show(target, x, y, last = false, opener = target) {
         if (this.trigger.disabled) return;
-        this.opener = target;
+        this.opener = opener;
         const rect = target.getBoundingClientRect();
         this.menu.showPopover({ source: this.trigger });
         const left = Math.max(0, Math.min(x ?? rect.left, innerWidth - this.menu.offsetWidth));
@@ -59,7 +60,7 @@ class ActionMenu extends HTMLElement {
         const target = event.target.closest("[data-menu-context]");
         if (target && (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10"))) {
             event.preventDefault();
-            this.show(target);
+            this.show(event.target);
             return;
         }
         if (!this.open || !this.menu.contains(event.target)) return;

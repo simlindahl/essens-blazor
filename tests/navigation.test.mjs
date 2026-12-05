@@ -23,9 +23,13 @@ test("meny, kontextmeny, sidopanel och stegindikator fungerar med tangentbord", 
         await menu.waitFor();
         await page.keyboard.press("Escape");
         await menu.waitFor({ state: "hidden" });
-        await target.press("Shift+F10");
+        const draftLink = target.getByRole("link", { name: "Öppna utkastet" });
+        await draftLink.press("Shift+F10");
         await menu.waitFor();
         await page.keyboard.press("Escape");
+
+        await menu.waitFor({ state: "hidden" });
+        assert.equal(await draftLink.evaluate(el => document.activeElement === el), true);
 
         const open = page.getByRole("button", { name: "Visa arbetsflöde" });
         await open.click();
