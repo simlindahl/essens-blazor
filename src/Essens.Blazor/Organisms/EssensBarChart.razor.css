@@ -1,0 +1,8 @@
+figure, dl, dd { margin: 0; }
+figcaption { font-weight: 600; }
+.chart-row { margin-block: .5rem; }
+dd { display: grid; grid-template-columns: minmax(4ch, max-content) 1fr; gap: .75rem; align-items: center; }
+.track, .bar { display: block; min-height: .65rem; border-radius: var(--essens-radius-control); }
+.track { background: var(--essens-surface-soft); }
+.bar { background: var(--essens-action); }
+@media (forced-colors: active) { .bar { forced-color-adjust: none; background: CanvasText; } }

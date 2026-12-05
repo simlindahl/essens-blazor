@@ -73,6 +73,10 @@ for route in ("lasvy", "installningar", "resurser"):
     destination.mkdir(parents=True)
     (destination / "index.html").write_text(reference_index, encoding="utf-8", newline="\n")
 
+data_route = gallery / "data"
+data_route.mkdir(exist_ok=True)
+(data_route / "index.html").write_text(reference_index, encoding="utf-8", newline="\n")
+
 (site / ".nojekyll").touch()
 PY
 

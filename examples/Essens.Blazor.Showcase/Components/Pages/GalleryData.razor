@@ -1,0 +1,44 @@
+@page "/data/"
+<PageTitle>Datavyer · ESSENS Blazor</PageTitle>
+
+<main class="essens gallery">
+    <h1>Datavyer</h1>
+    <p>Markera resurser och redigera en titel direkt i tabellen.</p>
+    <EssensButton OnClick="@(() => _grouped = !_grouped)">@(_grouped ? "Ta bort gruppering" : "Gruppera")</EssensButton>
+    <EssensButton OnClick="@(() => _virtual = !_virtual)">@(_virtual ? "Visa alla rader" : "Virtualisera")</EssensButton>
+    <EssensDataGrid TRow="Resource" TKey="int" Caption="Resurser" SelectionLabel="Markering"
+                    SelectRowLabel="@(row => $"Välj {row.Title}")" Rows="_rows" RowKey="@(row => row.Id)"
+                    Columns="_columns" @bind-SelectedKeys="_selection" GroupBy="@Grouping" VirtualizeRows="_virtual" />
+    <p>Markerade resurser: @_selection.Count</p>
+    <h2>Dokumentstruktur</h2>
+    <EssensTreeView TNode="Folder" Label="Dokumentstruktur" Nodes="_folders" NodeKey="@(node => node.Name)"
+                    Children="@(node => node.Children)" NodeLabel="@(node => node.Name)" />
+    <EssensBarChart Caption="Resurser per status" Values="_counts" />
+</main>
+
+@code {
+    private sealed class Resource(int id)
+    {
+        public int Id { get; } = id;
+        public string Title { get; set; } = $"Resurs {id}";
+        public string Status => Id % 2 == 0 ? "Publicerade" : "Utkast";
+    }
+
+    private sealed record Folder(string Name, IReadOnlyList<Folder> Children);
+    private readonly Resource[] _rows = Enumerable.Range(1, 200).Select(id => new Resource(id)).ToArray();
+    private readonly Folder[] _folders = [new("Dokument", [new("Årsrapport", [])])];
+    private IReadOnlySet<int> _selection = new HashSet<int>();
+    private IReadOnlyList<EssensGridColumn<Resource>> _columns = [];
+    private IReadOnlyList<EssensChartValue> _counts = [];
+    private bool _virtual;
+    private bool _grouped;
+    private Func<Resource, string>? Grouping => _grouped ? row => row.Status : null;
+
+    protected override void OnInitialized()
+    {
+        _columns = [new("title", "Titel", row => row.Title, Editor), new("status", "Status", row => row.Status)];
+        _counts = _rows.GroupBy(row => row.Status).Select(group => new EssensChartValue(group.Key, group.Count())).ToArray();
+    }
+
+    private RenderFragment<Resource> Editor => row => @<input aria-label="@($"Titel för resurs {row.Id}")" @bind="row.Title" />;
+}

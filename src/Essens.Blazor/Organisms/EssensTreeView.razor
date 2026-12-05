@@ -1,0 +1,34 @@
+@typeparam TNode
+<ul aria-label="@Label">
+    @foreach (var node in Nodes)
+    {
+        <li @key="NodeKey(node)">@Branch(node)</li>
+    }
+</ul>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IEnumerable<TNode> Nodes { get; set; } = [];
+    [Parameter, EditorRequired] public Func<TNode, object> NodeKey { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<TNode, IReadOnlyList<TNode>> Children { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<TNode, string> NodeLabel { get; set; } = default!;
+
+    private RenderFragment Branch(TNode node) => @<text>
+        @if (Children(node) is { Count: > 0 } children)
+        {
+            <details>
+                <summary>@NodeLabel(node)</summary>
+                <ul>
+                    @foreach (var child in children)
+                    {
+                        <li @key="NodeKey(child)">@Branch(child)</li>
+                    }
+                </ul>
+            </details>
+        }
+        else
+        {
+            @NodeLabel(node)
+        }
+    </text>;
+}
