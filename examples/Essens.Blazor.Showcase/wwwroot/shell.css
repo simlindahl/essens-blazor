@@ -4,20 +4,3 @@ body { margin: 0; }
     margin: 2rem auto;
     padding-inline: 1.25rem;
 }
-
-.preview-nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .75rem 1.5rem;
-    padding: .5rem 1rem;
-    border-block-end: 1px solid var(--essens-line);
-}
-
-.preview-nav a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-}
-
-.preview-nav [aria-current="page"] { font-weight: 700; }

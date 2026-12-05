@@ -22,7 +22,8 @@ Piloten refererar till `Essens.Blazor` som NuGet-paket. Båda exemplen kör fris
 
 ## Publicerad förhandsvisning
 
-- [Inställningspiloten](https://simlindahl.github.io/essens-blazor/)
+- [Paketets startsida](https://simlindahl.github.io/essens-blazor/)
+- [Inställningspiloten](https://simlindahl.github.io/essens-blazor/demo/)
 - [Komponentgalleriet](https://simlindahl.github.io/essens-blazor/galleri/)
 - [Referenssidorna](https://simlindahl.github.io/essens-blazor/galleri/referenser/lasvy/) med läsvy, inställningar och en sökbar resurslista
 

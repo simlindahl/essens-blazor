@@ -26,36 +26,52 @@ import sys
 
 work, base = Path(sys.argv[1]), sys.argv[2]
 site = work / "site"
-copytree(work / "pilot/wwwroot", site)
+copytree(Path("examples/Pages"), site)
+copytree(work / "pilot/wwwroot", site / "demo")
 copytree(work / "showcase/wwwroot", site / "galleri")
 
-for directory, current, app_base in [(site, "pilot", base), (site / "galleri", "gallery", base + "galleri/")]:
-    index = directory / "index.html"
+def navigation(current):
+    links = (
+        ('home', base, 'ESSENS Blazor'),
+        ('gallery', base + 'galleri/', 'Komponenter'),
+        ('pilot', base + 'demo/', 'Demo'),
+        ('install', base + '#kom-igang', 'Kom igång'),
+    )
+    nav = '<header class="preview-header"><nav class="preview-nav" aria-label="Huvudmeny">'
+    for key, href, label in links:
+        selected = ' aria-current="page"' if key == current else ""
+        brand = ' class="preview-brand"' if key == "home" else ""
+        nav += f'<a href="{href}"{brand}{selected}>{label}</a>'
+    return nav + '</nav></header>'
+
+def write_index(index, raw, current):
+    marker = '<!-- pages-navigation -->'
+    assert raw.count(marker) == 1, f"{index} saknar navigationsmarkör"
+    index.write_text(raw.replace(marker, navigation(current)), encoding="utf-8", newline="\n")
+
+home = site / "index.html"
+write_index(home, home.read_text(encoding="utf-8"), "home")
+
+for directory, current in [("demo", "pilot"), ("galleri", "gallery")]:
+    app = site / directory
+    index = app / "index.html"
     raw = index.read_text(encoding="utf-8")
-    assert raw.count('<base href="/">') == 1 and raw.count('<!-- pages-navigation -->') == 1
+    assert raw.count('<base href="/">') == 1
     import_map = re.search(r'<script type="importmap">\s*(.*?)\s*</script>', raw, re.S)
     assert import_map and json.loads(import_map.group(1)).get("imports"), f"{index} saknar import map"
     runtime = re.search(r'<script src="(_framework/blazor\.webassembly\.[^"]+\.js)"', raw)
-    assert runtime and (directory / runtime.group(1)).is_file(), f"{index} saknar versionsmärkt runtime"
-    links = (
-        ('pilot', base, 'Inställningspilot'),
-        ('gallery', base + 'galleri/', 'Komponentgalleri'),
-    )
-    navigation = '<nav class="preview-nav" aria-label="ESSENS Blazor">'
-    for key, href, label in links:
-        selected = ' aria-current="page"' if key == current else ""
-        navigation += f'<a href="{href}"{selected}>{label}</a>'
-    navigation += '</nav>'
-    raw = raw.replace('<base href="/">', f'<base href="{app_base}">')
-    raw = raw.replace('<!-- pages-navigation -->', navigation)
-    index.write_text(raw, encoding="utf-8", newline="\n")
+    assert runtime and (app / runtime.group(1)).is_file(), f"{index} saknar versionsmärkt runtime"
+    raw = raw.replace('<base href="/">', f'<base href="{base}{directory}/">')
+    raw = raw.replace('<link rel="stylesheet" href="shell.css">', '<link rel="stylesheet" href="../site.css">\n    <link rel="stylesheet" href="shell.css">')
+    write_index(index, raw, current)
 
 # GitHub Pages serves a static index for direct visits to each Blazor reference route.
 gallery = site / "galleri"
+reference_index = (gallery / "index.html").read_text(encoding="utf-8").replace('aria-current="page"', 'aria-current="location"')
 for route in ("lasvy", "installningar", "resurser"):
     destination = gallery / "referenser" / route
     destination.mkdir(parents=True)
-    (destination / "index.html").write_bytes((gallery / "index.html").read_bytes())
+    (destination / "index.html").write_text(reference_index, encoding="utf-8", newline="\n")
 
 (site / ".nojekyll").touch()
 PY
