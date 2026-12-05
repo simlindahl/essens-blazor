@@ -105,7 +105,7 @@
 
     private RenderFragment Form => @<div>
         <h2>Formulärfält</h2>
-        <EditForm Model="_form" FormName="gallery-form" OnValidSubmit="CheckFormAsync"
+        <EditForm Model="_form" FormName="gallery-form" aria-label="Kontaktformulär" OnValidSubmit="CheckFormAsync"
                   OnInvalidSubmit="ClearFormFeedback" aria-busy="@(_checking ? "true" : null)">
             <DataAnnotationsValidator />
             <div class="form-fields">
@@ -129,6 +129,7 @@
                 <EssensConfirmationMark />
             }
         </div>
+        <GalleryBooking />
     </div>;
 
     private RenderFragment Settings => @<div>

@@ -1,0 +1,22 @@
+@using System.Linq.Expressions
+
+<EssensTextField Label="@Label" Hint="@Hint" Value="@Value" ValueChanged="ValueChanged"
+                 ValueExpression="ValueExpression" @attributes="AdditionalAttributes" list="@_listId" />
+<datalist id="@_listId">
+    @foreach (var value in Suggestions)
+    {
+        <option value="@value"></option>
+    }
+</datalist>
+
+@code {
+    private readonly string _listId = $"essens-suggestions-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<string> Suggestions { get; set; } = [];
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public string? Value { get; set; }
+    [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<string?>>? ValueExpression { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

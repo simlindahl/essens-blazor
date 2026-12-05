@@ -1,0 +1,16 @@
+@using System.Linq.Expressions
+
+<EssensField TValue="DateOnly?" Label="@Label" Hint="@Hint" ValueExpression="ValueExpression" Context="field">
+    <InputDate TValue="DateOnly?" Type="InputDateType.Date"
+               Value="Value" ValueChanged="ValueChanged" ValueExpression="ValueExpression"
+               @attributes="AdditionalAttributes" id="@field.Id" aria-describedby="@field.DescribedBy" />
+</EssensField>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Hint { get; set; }
+    [Parameter] public DateOnly? Value { get; set; }
+    [Parameter] public EventCallback<DateOnly?> ValueChanged { get; set; }
+    [Parameter] public Expression<Func<DateOnly?>>? ValueExpression { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }
+}

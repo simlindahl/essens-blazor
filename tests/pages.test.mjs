@@ -604,7 +604,7 @@ test("formuläret ger rörlig återkoppling och visar aldrig ett gammalt resulta
     try {
         await page.goto(site + "galleri/");
         await page.getByRole("tab", { name: "Formulär" }).tap({ timeout: 8000 });
-        const form = page.getByRole("tabpanel", { name: "Formulär" }).locator("form");
+        const form = page.getByRole("form", { name: "Kontaktformulär" });
         const name = form.getByRole("textbox", { name: "Namn", exact: true });
         const channel = form.getByRole("combobox", { name: "Kontaktväg" });
         const submit = form.getByRole("button", { name: "Kontrollera" });
