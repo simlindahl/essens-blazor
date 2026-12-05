@@ -1,0 +1,11 @@
+.essens-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--essens-layout-gap, .75rem);
+    min-inline-size: 0;
+}
+
+.horizontal {
+    flex-flow: row wrap;
+    align-items: center;
+}

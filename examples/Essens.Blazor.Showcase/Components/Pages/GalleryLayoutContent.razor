@@ -1,0 +1,31 @@
+<section aria-labelledby="layout-heading">
+    <h2 id="layout-heading">Layout och innehåll</h2>
+    <EssensContainer>
+        <EssensGrid data-example="grid">
+            <EssensCard>
+                <h3>Profil</h3>
+                <EssensStack Horizontal>
+                    <EssensAvatar Name="Kim Lind" />
+                    <span>Kim Lind</span>
+                </EssensStack>
+            </EssensCard>
+            <EssensCard>
+                <h3>Filter</h3>
+                <EssensChip Label="Visa favoriter" @bind-Selected="_favorites" />
+                <p>@(_favorites ? "Visar dina favoriter." : "Visar alla resurser.")</p>
+            </EssensCard>
+        </EssensGrid>
+        <h3>Bläddra mellan byggstenar</h3>
+        <EssensCarousel Items="@(_favorites ? FavoriteBlocks : BuildingBlocks)" Label="Byggstenar" PreviousLabel="Föregående" NextLabel="Nästa"
+                        PositionLabel="@(static (position, count) => $"{position} av {count}")" @bind-Index="_index">
+            <Slide><p>@context</p></Slide>
+        </EssensCarousel>
+    </EssensContainer>
+</section>
+
+@code {
+    private static readonly string[] BuildingBlocks = ["En stapel ordnar innehåll i en riktning.", "Ett rutnät fördelar innehåll över tillgänglig bredd."];
+    private static readonly string[] FavoriteBlocks = [BuildingBlocks[0]];
+    private bool _favorites;
+    private int _index;
+}
