@@ -37,7 +37,11 @@ class EssensTooltip extends HTMLElement {
     };
 
     escape = event => {
-        if (event.key === "Escape") this.hide();
+        if (event.key !== "Escape") return;
+        // A focused trigger owns this Escape. Leave the enclosing native
+        // dialog or popover open until the user presses Escape again.
+        if (this.contains(document.activeElement)) event.preventDefault();
+        this.hide();
     };
 
     hide() {

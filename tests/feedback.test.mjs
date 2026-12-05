@@ -12,6 +12,11 @@ test("dialog, hjälptext, popover och köade notiser i galleriet", async () => {
         await open.click();
         const dialog = page.getByRole("dialog", { name: "Leverans" });
         await dialog.waitFor();
+        await dialog.getByRole("textbox", { name: "Leveransreferens" }).focus();
+        await dialog.getByRole("tooltip").waitFor();
+        await page.keyboard.press("Escape");
+        await dialog.getByRole("tooltip").waitFor({ state: "hidden" });
+        assert.ok(await dialog.isVisible());
         await page.keyboard.press("Escape");
         await dialog.waitFor({ state: "hidden" });
         assert.ok(await open.evaluate(el => el === document.activeElement));

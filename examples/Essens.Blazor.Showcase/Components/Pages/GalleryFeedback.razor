@@ -3,6 +3,11 @@
     <EssensButton OnClick="@(() => _dialog.ShowAsync())">Visa leverans</EssensButton>
     <EssensDialog @ref="_dialog" Title="Leverans" CloseLabel="Stäng">
         <p>Din leverans är bokad till fredag.</p>
+        <EssensTooltip Text="Ange ditt eget namn på försändelsen.">
+            <Trigger Context="descriptionId">
+                <label>Leveransreferens <input aria-describedby="@descriptionId" @bind="_reference" /></label>
+            </Trigger>
+        </EssensTooltip>
     </EssensDialog>
     <EssensPopover Label="Visa leveransvillkor">Leveransen kan ändras fram till avsändning.</EssensPopover>
     <EssensTooltip Text="Varje tryck lägger en notis sist i kön.">
@@ -17,5 +22,6 @@
     private EssensDialog _dialog = default!;
     private EssensToastQueue _queue = default!;
     private int _count;
+    private string _reference = "";
     private Task NotifyAsync() => _queue.EnqueueAsync($"Notis {++_count}");
 }
