@@ -1,0 +1,11 @@
+<essens-tooltip>
+    @Trigger(_id)
+    <span id="@_id" role="tooltip">@Text</span>
+</essens-tooltip>
+
+@code {
+    private readonly string _id = $"essens-tip-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Text { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment<string> Trigger { get; set; } = default!;
+}

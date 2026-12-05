@@ -1,0 +1,32 @@
+<section aria-label="@Label" tabindex="-1" @ref="_region">
+    <EssensToastRegion Message="@Current" DismissLabel="@DismissLabel" OnDismiss="DismissAsync" />
+</section>
+
+@code {
+    private readonly Queue<string> _messages = new();
+    private ElementReference _region;
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string DismissLabel { get; set; } = "";
+    [Parameter] public ElementReference? ReturnFocusTo { get; set; }
+
+    private string? Current => _messages.TryPeek(out var message) ? message : null;
+
+    public Task EnqueueAsync(string message)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(message);
+        return InvokeAsync(() =>
+        {
+            _messages.Enqueue(message);
+            StateHasChanged();
+        });
+    }
+
+    private async Task DismissAsync()
+    {
+        if (_messages.TryDequeue(out _) && _messages.Count == 0)
+        {
+            await (ReturnFocusTo ?? _region).FocusAsync();
+        }
+    }
+}
