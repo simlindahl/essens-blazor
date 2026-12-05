@@ -1,0 +1,21 @@
+<section aria-labelledby="button-groups-title">
+    <h3 id="button-groups-title">Knappgrupp och delad knapp</h3>
+    <EssensButtonGroup Label="Förhandsvisning">
+        <EssensButton OnClick="@(() => _message = "Listvyn visas.")">Visa lista</EssensButton>
+        <EssensButton OnClick="@(() => _message = "Rutnätet visas.")">Visa rutnät</EssensButton>
+    </EssensButtonGroup>
+    <EssensSplitButton Label="Exportera PDF" OptionsLabel="Fler exportformat" Options="Formats"
+                       OnClick="@(() => _message = "PDF valdes.")" OnOptionSelected="SelectFormat" />
+    <EssensStatusMessage Message="@_message" />
+</section>
+
+@code {
+    private string? _message;
+    private static readonly IReadOnlyList<EssensButtonOption> Formats =
+    [
+        new("csv", "Exportera CSV"),
+        new("xlsx", "Exportera Excel", Disabled: true)
+    ];
+
+    private void SelectFormat(string key) => _message = $"{key.ToUpperInvariant()} valdes.";
+}
