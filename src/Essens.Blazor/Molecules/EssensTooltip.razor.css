@@ -1,0 +1,24 @@
+essens-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+[role="tooltip"] {
+    display: none;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: max-content;
+    max-inline-size: min(18rem, calc(100vw - 2rem));
+    padding: .35rem .65rem;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background: var(--essens-ink);
+    color: var(--essens-canvas);
+    overflow-wrap: anywhere;
+}
+
+essens-tooltip[data-visible] > [role="tooltip"] {
+    display: block;
+}
