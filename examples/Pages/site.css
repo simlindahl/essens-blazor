@@ -1,0 +1,121 @@
+body {
+    margin: 0;
+}
+
+.preview-header {
+    border-block-end: 1px solid var(--essens-line);
+}
+
+.preview-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+    max-inline-size: 65rem;
+    margin-inline: auto;
+    padding: .375rem 1.25rem;
+}
+
+.preview-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+}
+
+.preview-nav .preview-brand {
+    margin-inline-end: auto;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.preview-nav [aria-current] {
+    font-weight: 700;
+    text-decoration-thickness: 2px;
+}
+
+.package-home {
+    max-inline-size: 65rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 3rem;
+}
+
+.package-hero {
+    padding-block: clamp(2.5rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem);
+}
+
+.package-hero h1 {
+    margin-block: 0 .75rem;
+}
+
+.package-hero .essens-lead {
+    max-inline-size: 53ch;
+    margin-block: 0;
+}
+
+.package-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    margin-block-start: 1.5rem;
+}
+
+.package-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+}
+
+.package-actions .package-primary {
+    padding-inline: 1rem;
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-action);
+    color: var(--essens-on-action);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--essens-motion-duration) var(--essens-motion-ease);
+}
+
+.package-primary:hover {
+    background-color: var(--essens-hover);
+}
+
+.package-section {
+    padding-block: 1.5rem;
+    border-block-start: 1px solid var(--essens-line);
+}
+
+.package-section h2 {
+    margin-block: 0 1.25rem;
+}
+
+.package-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.package-directory article,
+.package-section pre {
+    padding: 1rem;
+    border: 1px solid var(--essens-line);
+    border-radius: var(--essens-radius-surface);
+    background-color: var(--essens-surface);
+}
+
+.package-directory h3 {
+    margin-block: 0 .5rem;
+}
+
+.package-directory p {
+    margin-block: 0;
+}
+
+.package-section pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.package-section code {
+    font-size: 1rem;
+}

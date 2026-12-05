@@ -18,13 +18,13 @@ Paletten utgår från Jet Black, Pärlgrå, White, Coral Glow och Blue Slate. Si
 
 ## Publik förhandsvisning
 
-GitHub Pages serverar två fristående Blazor WebAssembly-appar. Paketpiloten öppnas på projektets startsida. Komponentgalleriet finns under `galleri/`. De kan köras från det publicerade statiska innehållet med klientinteraktioner. Inmatade exempelvärden stannar i webbläsaren.
+GitHub Pages serverar två fristående Blazor WebAssembly-appar. Projektets startsida presenterar paketet utan att ladda Blazor. Paketpiloten finns under `demo/` och komponentgalleriet under `galleri/`. De kan köras från det publicerade statiska innehållet med klientinteraktioner. Inmatade exempelvärden stannar i webbläsaren.
 
 ## Acceptansexempel
 
 | När | Då |
 |---|---|
-| En mobil besökare öppnar både startsidan och `galleri/` direkt | Båda laddar CSS, typsnitt, SVG och Blazor från projektets basväg. Flikar, dialog och formulär går att använda mot en statisk filserver. |
+| En mobil besökare öppnar både `demo/` och `galleri/` direkt | Båda laddar CSS, typsnitt, SVG och Blazor från projektets basväg. Flikar, dialog och formulär går att använda mot en statisk filserver. |
 | Piloten återställs från en lokal NuGet-källa | Den bygger utan projektreferens till biblioteket. Space Grotesk är den enda definierade fontfamiljen och kan hämtas lokalt tillsammans med komponentstilarna. |
 | Användaren flyttar sig med högerpil från första bokfliken | Nästa flik får fokus och markeras. Endast dess panel är synlig. Home, End och upprepade riktningsbyten följer samma kontrakt. |
 | Användaren lämnar ett obligatoriskt fält tomt och sparar | Fältet får ogiltigt tillstånd och ett felmeddelande som är kopplat till fältet. |

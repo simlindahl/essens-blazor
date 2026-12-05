@@ -4,19 +4,25 @@
 
 <main class="essens gallery" data-theme="@(_dark ? "dark" : "light")">
     <header>
-        <p class="brand">ESSENS</p>
+        <div>
+            <h1 class="essens-hero-enter">Komponentgalleri</h1>
+            <p class="intro essens-hero-follow">Välj en kategori och prova komponenterna direkt. Under Mönster finns exempel på sökning, navigering och laddningslägen.</p>
+        </div>
         <EssensButton OnClick="@(() => _dark = !_dark)">
             @(_dark ? "Byt till ljust tema" : "Byt till mörkt tema")
         </EssensButton>
     </header>
 
-    <h1 class="essens-hero-enter">Komponentgalleri</h1>
-    <p class="intro essens-hero-follow">Grundkontroller, bokflikar och ikoner för Blazor.</p>
-
-    <p><EssensLink Href="referenser/lasvy/">Öppna referenssidorna</EssensLink></p>
-
     <EssensBookTabs Label="Komponentkatalog" Tabs="_tabs" AnimateIncoming />
     <EssensStatusMessage Message="@_status" />
+    <aside class="gallery-examples" aria-labelledby="gallery-examples">
+        <h2 id="gallery-examples">Se komponenterna i färdiga vyer</h2>
+        <ul>
+            <li><EssensLink Href="referenser/lasvy/">Läsvy</EssensLink></li>
+            <li><EssensLink Href="referenser/installningar/">Inställningar</EssensLink></li>
+            <li><EssensLink Href="referenser/resurser/">Resurslista</EssensLink></li>
+        </ul>
+    </aside>
     <EssensConfirmDialog @ref="_dialog" Title="Bekräfta provet"
                          Message="Det här är ett exempel på dialogens beteende."
                          CancelLabel="Avbryt" ConfirmLabel="Bekräfta" OnConfirmed="Confirm" />

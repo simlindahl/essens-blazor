@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Utforska ESSENS Blazor, ett komponentbibliotek med formulär, ikoner och lekfull rörelse.">
+    <title>ESSENS Blazor · Komponentbibliotek för Blazor</title>
+    <link rel="stylesheet" href="galleri/_content/Essens.Blazor/essens.css">
+    <link rel="stylesheet" href="site.css">
+</head>
+<body class="essens">
+    <!-- pages-navigation -->
+    <main class="package-home" id="innehall">
+        <header class="package-hero">
+            <h1 class="essens-hero-enter">Komponenter för Blazor</h1>
+            <p class="essens-lead essens-hero-follow">Bygg med formulär, navigering, återkoppling och SVG-ikoner i ESSENS visuella stil. Komponenterna har stöd för ljust och mörkt tema, tangentbord och reducerad rörelse.</p>
+            <div class="package-actions">
+                <a class="package-primary" href="galleri/">Utforska komponenterna</a>
+                <a href="#kom-igang">Kom igång</a>
+            </div>
+        </header>
+
+        <section class="package-section" aria-labelledby="utforska">
+            <h2 id="utforska">Vad vill du se?</h2>
+            <div class="package-directory">
+                <article>
+                    <h3><a href="galleri/">Komponentgalleriet</a></h3>
+                    <p>Prova formulärfält, dialoger, sökning, laddningslägen och ikoner i valfritt tema.</p>
+                </article>
+                <article>
+                    <h3><a href="galleri/referenser/lasvy/">Färdiga vyer</a></h3>
+                    <p>Se hur komponenterna samverkar i en läsvy, en inställningssida och en sökbar resurslista.</p>
+                </article>
+                <article>
+                    <h3><a href="demo/">Inställningsdemo</a></h3>
+                    <p>Ändra en profil, prova valideringen och bekräfta ändringen i en app som använder NuGet-paketet.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="package-section" id="kom-igang" aria-labelledby="installation">
+            <h2 id="installation">Kom igång</h2>
+            <p>Kör följande i en klon av GitHub-repot med .NET 10 SDK. Kommandona bygger paketet lokalt och startar demoappen som paketkonsument.</p>
+            <pre><code>dotnet pack src/Essens.Blazor -c Release -o artifacts/packages
+dotnet restore examples/Essens.Blazor.Pilot --configfile NuGet.pilot.config
+dotnet run --project examples/Essens.Blazor.Pilot --no-restore</code></pre>
+            <p><a href="https://github.com/simlindahl/essens-blazor#använd-komponenterna">Se hur du använder komponenterna i din egen app</a></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -11,11 +11,36 @@ before(async () => {
 
 after(async () => browser?.close());
 
+test("startsidan leder till paketets galleri och demo på mobilen utan JavaScript", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 }, javaScriptEnabled: false });
+    try {
+        await page.goto(site);
+        const main = page.getByRole("main");
+        await main.getByRole("heading", { name: "Komponenter för Blazor" }).waitFor();
+        const styles = await page.request.get(site + "galleri/_content/Essens.Blazor/essens.css");
+        assert.equal(styles.ok(), true);
+
+        await main.getByRole("link", { name: "Kom igång" }).click();
+        assert.equal(page.url(), site + "#kom-igang");
+        await main.locator("pre").getByText(/dotnet pack/).waitFor();
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+
+        await main.getByRole("link", { name: "Utforska komponenterna" }).click();
+        assert.equal(page.url(), site + "galleri/");
+        await page.getByRole("link", { name: "Demo", exact: true }).click();
+        assert.equal(page.url(), site + "demo/");
+        await page.getByRole("link", { name: "ESSENS Blazor", exact: true }).click();
+        assert.equal(page.url(), site);
+    } finally {
+        await page.close();
+    }
+});
+
 test("ett tryck öppnar dialogen efter att mobilanvändaren har rättat fältet", async () => {
     // Arrange
     const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
     try {
-        await page.goto(site);
+        await page.goto(site + "demo/");
         const save = page.getByRole("button", { name: "Spara profil" });
         const field = page.getByRole("textbox", { name: "Visningsnamn" });
         await save.tap();
@@ -456,7 +481,7 @@ test("rörelselabbet svarar direkt, avbryter och respekterar reducerad rörelse"
 test("hela ESSENS-flödet använder entré, dialog och sorteringsrörelse", async () => {
     const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
     try {
-        await page.goto(site);
+        await page.goto(site + "demo/");
         const pilotHeading = page.getByRole("heading", { name: "Inställningar", exact: true });
         await pilotHeading.waitFor();
         assert.equal(await pilotHeading.evaluate(el => getComputedStyle(el).animationName), "essens-hero-land");
@@ -563,7 +588,7 @@ test("alla ikoner har giltiga delgester och kontrollens tillstånd når ikonen",
         assert.equal(await icon.evaluate(el => el.getAnimations({ subtree: true }).length), 0);
 
         await page.emulateMedia({ reducedMotion: "no-preference" });
-        await page.goto(site);
+        await page.goto(site + "demo/");
         const pilotSave = page.getByRole("button", { name: "Spara profil" });
         await pilotSave.press("Enter");
         await pilotSave.locator('svg[data-essens-icon-phase="activate"]').waitFor({ timeout: 5000 });
