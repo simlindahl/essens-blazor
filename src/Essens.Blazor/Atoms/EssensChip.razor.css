@@ -1,0 +1,16 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3em;
+    min-block-size: 2.75rem;
+    padding: .25em .8em;
+    border: 1px solid var(--essens-control);
+    border-radius: 2em;
+    color: var(--essens-ink);
+    background: var(--essens-canvas);
+    cursor: pointer;
+}
+
+.mark { inline-size: 1em; }
+.chip[aria-pressed="true"] { background: var(--essens-action); color: var(--essens-on-action); }
+.chip:disabled { opacity: .6; cursor: default; }

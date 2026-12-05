@@ -1,0 +1,41 @@
+@typeparam TItem
+
+<section aria-label="@Label">
+    @if (Items.Count == 0)
+    {
+        @EmptyContent
+    }
+    else
+    {
+        <div @key="CurrentIndex">@Slide(Items[CurrentIndex])</div>
+        @if (Items.Count > 1)
+        {
+            <EssensStack Horizontal>
+                <EssensButton OnClick="@(() => Move(-1))">@PreviousLabel</EssensButton>
+                <span role="status">@PositionLabel(CurrentIndex + 1, Items.Count)</span>
+                <EssensButton OnClick="@(() => Move(1))">@NextLabel</EssensButton>
+            </EssensStack>
+        }
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string PreviousLabel { get; set; } = "";
+    [Parameter, EditorRequired] public string NextLabel { get; set; } = "";
+    [Parameter, EditorRequired] public Func<int, int, string> PositionLabel { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyList<TItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public RenderFragment<TItem> Slide { get; set; } = default!;
+    [Parameter] public RenderFragment? EmptyContent { get; set; }
+    [Parameter] public int Index { get; set; }
+    [Parameter] public EventCallback<int> IndexChanged { get; set; }
+
+    private int CurrentIndex => Math.Clamp(Index, 0, Items.Count - 1);
+
+    private async Task Move(int direction)
+    {
+        if (Items.Count < 2) return;
+        Index = (CurrentIndex + direction + Items.Count) % Items.Count;
+        await IndexChanged.InvokeAsync(Index);
+    }
+}
