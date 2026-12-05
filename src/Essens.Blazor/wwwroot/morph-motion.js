@@ -24,7 +24,7 @@ function mix(from, to, t) {
 }
 
 function finish(icon, entry) {
-    const pose = entry.poses.at(-1);
+    const pose = entry.to;
     draw(icon, pose);
     lastPose.set(icon, pose);
     running.delete(icon);
@@ -45,10 +45,7 @@ function tick(now) {
             continue;
         }
 
-        const via = entry.poses.length === 3;
-        const segment = via && progress >= .52 ? 1 : 0;
-        const fraction = via ? (segment === 0 ? progress / .52 : (progress - .52) / .48) : progress;
-        const pose = mix(entry.poses[segment], entry.poses[segment + 1], Math.max(0, fraction));
+        const pose = mix(entry.from, entry.to, Math.max(0, progress));
         draw(icon, pose);
         lastPose.set(icon, pose);
     }
@@ -68,18 +65,18 @@ export function initializeMorphMotion() {
 
         for (const [icon, previous] of changes) {
             const sequence = icon.dataset.essensMorph;
-            const via = icon.dataset.essensMorphVia;
-            if (!sequence || (sequence === previous && !via)) continue;
+            if (!sequence || sequence === previous) continue;
             const target = parse(sequence);
             const from = lastPose.get(icon) ?? parse(previous);
             if (reduced.matches) {
-                finish(icon, { poses: [target] });
+                finish(icon, { to: target });
                 continue;
             }
 
-            const needsArc = via && (previous !== via || running.has(icon));
-            const poses = needsArc ? [from, parse(via), target] : [from, target];
-            running.set(icon, { poses, start: performance.now(), duration: via ? 440 : 280 });
+            running.set(icon, {
+                from, to: target, start: performance.now(),
+                duration: icon.dataset.essensMorphState === "Saved" ? 350 : 280
+            });
             icon.dataset.essensMorphing = "";
             draw(icon, from);
         }

@@ -99,7 +99,7 @@ Laddningsplatshållaren har en reflex över den fasta ytan. I galleriets exempel
 | Flöde | Från händelse till form | Vid omval och reducerad rörelse |
 |---|---|---|
 | Sökning | När sökfältet får text vecklar linsen ut sig till en diagonal och handtaget korsar den. Rensa-knappen tömmer även det tillämpade sökordet och fokus går tillbaka till fältet. | Från den senaste ritade formen till den aktuella. Vid reducerad rörelse byter symbolen form direkt. |
-| Sparande | Disketten viker ihop sig till en båge. När sparandet lyckas rätar den ut sig till en bock, som landar med en liten stämpelgest. Den korta bågposen ryms även när en synkron lagring blir klar i samma uppdatering. | Sparresultat, etiketterna och fokus är oberoende av förloppet. Vid reducerad rörelse visas bocken omedelbart. |
+| Sparande | Disketten formas direkt om till en bock när sparandet lyckas. Om arbetet tar tid visas en mjukt vikt linje. Den mellanformen hör till pågående arbete. | Sparresultat, etiketterna och fokus är oberoende av förloppet. Vid reducerad rörelse visas bocken omedelbart. |
 | Expandering | Plusets lodräta streck sjunker in i det vågräta. Den inbyggda expanderbara sektionen visar innehållet direkt. | CSS tar den pågående posen som utgångspunkt vid omval. Plus och minus visas utan övergång vid reducerad rörelse. |
 
 Sökning och sparande använder handritade banor med lika många kubiska segment. En gemensam bildruteloop interpolerar de synliga koordinaterna när en symbol byter tillstånd. Den stannar när ingen symbol morphar.

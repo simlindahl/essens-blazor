@@ -8,19 +8,9 @@ label {
 }
 
 .search-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .5rem;
-}
-
-input {
-    min-inline-size: 0;
-    min-block-size: 48px;
-    padding: .625rem .75rem;
-    border: 1px solid var(--essens-control);
-    border-radius: var(--essens-radius-control);
-    background-color: var(--essens-surface);
-    color: var(--essens-ink);
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
 }
 
 label {
@@ -54,13 +44,36 @@ form:has(input:focus) label::after {
 }
 
 .search-input {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    flex: 1 1 9rem;
     min-inline-size: 0;
+    min-block-size: 48px;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    background-color: var(--essens-surface);
+    color: var(--essens-ink);
+}
+
+.search-input:has(input:focus-visible) {
+    outline: 3px solid var(--essens-focus);
+    outline-offset: 3px;
 }
 
 .search-input input {
     inline-size: 100%;
-    padding-inline-end: 3rem;
+    min-inline-size: 0;
+    padding-block: .5rem;
+    padding-inline: .75rem .125rem;
+    border: 0;
+    border-radius: var(--essens-radius-control);
+    background: transparent;
+    color: inherit;
+}
+
+.search-input input:focus-visible {
+    outline: none;
+    box-shadow: none;
 }
 
 .search-input input::-webkit-search-cancel-button {
@@ -68,12 +81,8 @@ form:has(input:focus) label::after {
 }
 
 .search-clear {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
     display: grid;
     place-items: center;
-    inline-size: 44px;
     padding: 0;
     border: 0;
     border-radius: var(--essens-radius-control);
@@ -85,7 +94,6 @@ form:has(input:focus) label::after {
 .search-clear:disabled {
     color: var(--essens-muted);
     cursor: default;
-    pointer-events: none;
 }
 
 .search-clear:focus-visible {

@@ -27,17 +27,31 @@ summary:hover {
 .disclosure-icon {
     display: grid;
     flex: none;
+    inline-size: 20px;
+    block-size: 20px;
     place-items: center;
 }
 
 .disclosure-stroke {
-    transform-box: view-box;
+    grid-area: 1 / 1;
+    border-radius: 999px;
+    background-color: currentColor;
+}
+
+.disclosure-stroke-horizontal {
+    inline-size: 14px;
+    block-size: 2px;
+}
+
+.disclosure-stroke-vertical {
+    inline-size: 2px;
+    block-size: 14px;
     transform-origin: center;
     transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land),
                 opacity var(--essens-motion-toggle-duration) var(--essens-motion-ease);
 }
 
-.disclosure[open] .disclosure-stroke {
+.disclosure[open] > summary .disclosure-stroke-vertical {
     transform: scaleY(0);
     opacity: 0;
 }
@@ -56,4 +70,11 @@ summary:hover {
 @keyframes disclosure-reveal {
     from { transform: translateY(.5rem); }
     to { transform: translateY(0); }
+}
+
+@media (forced-colors: active) {
+    .disclosure-stroke {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
 }
