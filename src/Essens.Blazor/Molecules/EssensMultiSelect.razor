@@ -6,7 +6,7 @@
                  @attributes="AdditionalAttributes" id="@field.Id" aria-describedby="@field.DescribedBy">
         @foreach (var option in Options)
         {
-            <option value="@BindConverter.FormatValue(option.Value)" disabled="@option.Disabled">@option.Label</option>
+            <option value="@(option.Value?.ToString() ?? string.Empty)" disabled="@option.Disabled">@option.Label</option>
         }
     </InputSelect>
 </EssensField>

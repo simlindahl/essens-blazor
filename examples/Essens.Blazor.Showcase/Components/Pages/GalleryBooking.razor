@@ -27,6 +27,7 @@
     private sealed class Booking
     {
         public string? Place { get; set; }
+        [MinLength(1, ErrorMessage = "Välj minst ett tillval.")]
         public int[] Extras { get; set; } = [];
         [Required(ErrorMessage = "Välj ett datum.")]
         public DateOnly? Date { get; set; }

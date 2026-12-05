@@ -11,11 +11,16 @@ test("bokningen binder fritext, flera typade val, datum, tid, antal och filer", 
         const submit = page.getByRole("button", { name: "Visa bokning" });
         await submit.click();
         await page.getByText("Välj ett datum.", { exact: true }).waitFor();
+        await page.getByText("Välj minst ett tillval.", { exact: true }).waitFor();
         const place = page.getByRole("combobox", { name: "Plats" });
         const suggestions = await place.evaluate(input => Array.from(input.list.options, option => option.value));
         assert.ok(suggestions.includes("Stockholm"));
         await place.fill("Annedal");
-        await page.getByLabel("Tillval", { exact: true }).selectOption(["1", "2"]);
+        const extras = page.getByLabel("Tillval", { exact: true });
+        assert.equal(await extras.getAttribute("aria-invalid"), "true");
+        assert.equal(await extras.getByRole("option", { name: "Fullbokat" }).isDisabled(), true);
+        await extras.selectOption(["1", "2"]);
+        await page.getByText("Välj minst ett tillval.", { exact: true }).waitFor({ state: "hidden" });
         await page.getByLabel("Datum", { exact: true }).fill("2027-01-09");
         await page.getByLabel("Tid", { exact: true }).fill("14:35");
         await page.getByLabel("Antal", { exact: true }).fill("4");
