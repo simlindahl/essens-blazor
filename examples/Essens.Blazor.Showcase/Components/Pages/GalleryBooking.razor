@@ -1,0 +1,37 @@
+<h3>Bokning</h3>
+<EditForm Model="_booking" FormName="gallery-booking" OnValidSubmit="ShowBooking">
+    <DataAnnotationsValidator />
+    <div class="form-fields">
+        <EssensAutocomplete Label="Plats" Hint="Välj ett förslag eller skriv en egen plats."
+                            Suggestions="Places" @bind-Value="_booking.Place" />
+        <EssensMultiSelect TValue="int" Label="Tillval" Options="Extras" @bind-Value="_booking.Extras" />
+        <EssensDatePicker Label="Datum" @bind-Value="_booking.Date" />
+        <EssensTimePicker Label="Tid" @bind-Value="_booking.Time" />
+        <EssensNumberField TValue="int?" Label="Antal" min="1" @bind-Value="_booking.Count" />
+        <EssensFileUpload Label="Bilagor" Hint="Filerna stannar i webbläsaren."
+                          Multiple @bind-Value="_booking.Files" />
+    </div>
+    <EssensButton Type="submit">Visa bokning</EssensButton>
+</EditForm>
+<div data-testid="booking-summary"><EssensStatusMessage Message="@_summary" /></div>
+
+@code {
+    private readonly Booking _booking = new();
+    private string? _summary;
+    private static readonly string[] Places = ["Göteborg", "Malmö", "Stockholm"];
+    private static readonly EssensSelectOption<int>[] Extras = [new(1, "Lunch"), new(2, "Fika"), new(3, "Fullbokat", true)];
+
+    private void ShowBooking() =>
+        _summary = $"{_booking.Place} · {_booking.Date:yyyy-MM-dd} · {_booking.Time:HH:mm} · {_booking.Count} deltagare · {_booking.Extras.Length} tillval · {_booking.Files.Count} bilagor";
+
+    private sealed class Booking
+    {
+        public string? Place { get; set; }
+        public int[] Extras { get; set; } = [];
+        [Required(ErrorMessage = "Välj ett datum.")]
+        public DateOnly? Date { get; set; }
+        public TimeOnly? Time { get; set; }
+        public int? Count { get; set; } = 1;
+        public IReadOnlyList<IBrowserFile> Files { get; set; } = [];
+    }
+}
