@@ -1,0 +1,30 @@
+<EssensButtonGroup Label="@Label">
+    <EssensButton Primary Disabled="@Disabled" OnClick="@OnClick">@Label</EssensButton>
+    <EssensButton Disabled="@(Disabled || Options.Count == 0)" aria-label="@OptionsLabel"
+                  popovertarget="@_optionsId">
+        <EssensIcon Name="EssensIconName.ChevronDown" />
+    </EssensButton>
+    @if (!Disabled && Options.Count > 0)
+    {
+        <div id="@_optionsId" class="split-options" popover="auto" role="group" aria-label="@OptionsLabel">
+            @foreach (var option in Options)
+            {
+                <EssensButton @key="option.Key" Disabled="@option.Disabled" popovertarget="@_optionsId"
+                              popovertargetaction="hide" OnClick="@(() => OnOptionSelected.InvokeAsync(option.Key))">
+                    @option.Label
+                </EssensButton>
+            }
+        </div>
+    }
+</EssensButtonGroup>
+
+@code {
+    private readonly string _optionsId = $"essens-options-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public string OptionsLabel { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensButtonOption> Options { get; set; } = [];
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public EventCallback<string> OnOptionSelected { get; set; }
+}
