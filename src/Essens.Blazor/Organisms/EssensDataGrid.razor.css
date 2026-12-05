@@ -1,0 +1,7 @@
+.data-grid { overflow: auto; max-block-size: var(--essens-grid-height, 24rem); }
+table { width: 100%; border-collapse: collapse; }
+caption, th { text-align: start; font-weight: 600; }
+caption, th, td { padding: .5rem .75rem; }
+thead { background: var(--essens-surface); }
+th, td { border-bottom: 1px solid var(--essens-line); }
+.group { background: var(--essens-surface-soft); }

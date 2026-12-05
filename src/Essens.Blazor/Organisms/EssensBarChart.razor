@@ -1,0 +1,38 @@
+@using System.Globalization
+<figure aria-labelledby="@_id">
+    <figcaption id="@_id">@Caption</figcaption>
+    <dl>
+        @foreach (var point in Values)
+        {
+            <div class="chart-row">
+                <dt>@point.Label</dt>
+                <dd>
+                    <span>@point.Value.ToString(CultureInfo.CurrentCulture)</span>
+                    <span class="track" aria-hidden="true">
+                        <span class="bar" style="@FormattableString.Invariant($"width: {Width(point.Value)}%")"></span>
+                    </span>
+                </dd>
+            </div>
+        }
+    </dl>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public string Caption { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensChartValue> Values { get; set; } = [];
+    private readonly string _id = $"essens-chart-{Guid.NewGuid():N}";
+    private double _max;
+
+    protected override void OnParametersSet()
+    {
+        _max = 0;
+        foreach (var point in Values)
+        {
+            if (!double.IsFinite(point.Value) || point.Value < 0)
+                throw new ArgumentOutOfRangeException(nameof(Values), "Stapeldiagrammet kräver ändliga värden större än eller lika med noll.");
+            _max = Math.Max(_max, point.Value);
+        }
+    }
+
+    private double Width(double value) => _max == 0 ? 0 : value / _max * 100;
+}

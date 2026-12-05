@@ -1,0 +1,101 @@
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@typeparam TRow
+@typeparam TKey where TKey : notnull
+
+<div class="data-grid" role="region" aria-label="@Caption" tabindex="0">
+    <table>
+        <caption>@Caption</caption>
+        <thead>
+            <tr>
+                <th scope="col">@SelectionLabel</th>
+                @foreach (var column in Columns)
+                {
+                    <th scope="col" @key="column.Key">@column.Label</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (VirtualizeRows)
+            {
+                <Virtualize TItem="Entry" Items="_entries" Context="entry" ItemSize="RowHeight" SpacerElement="tr">
+                    <tr @key="EntryKey(entry)" class="@(entry.Group is null ? null : "group")">@Cells(entry)</tr>
+                </Virtualize>
+            }
+            else
+            {
+                @foreach (var entry in _entries)
+                {
+                    <tr @key="EntryKey(entry)" class="@(entry.Group is null ? null : "group")">@Cells(entry)</tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Caption { get; set; } = "";
+    [Parameter, EditorRequired] public string SelectionLabel { get; set; } = "";
+    [Parameter, EditorRequired] public Func<TRow, string> SelectRowLabel { get; set; } = default!;
+    [Parameter, EditorRequired] public Func<TRow, TKey> RowKey { get; set; } = default!;
+    [Parameter, EditorRequired] public IReadOnlyList<EssensGridColumn<TRow>> Columns { get; set; } = [];
+    [Parameter, EditorRequired] public IReadOnlyList<TRow> Rows { get; set; } = [];
+    [Parameter] public IReadOnlySet<TKey> SelectedKeys { get; set; } = new HashSet<TKey>();
+    [Parameter] public EventCallback<IReadOnlySet<TKey>> SelectedKeysChanged { get; set; }
+    [Parameter] public Func<TRow, string>? GroupBy { get; set; }
+    [Parameter] public bool VirtualizeRows { get; set; }
+    [Parameter] public float RowHeight { get; set; } = 48;
+
+    private readonly record struct Entry(TRow Row, string? Group = null);
+    private readonly List<Entry> _entries = [];
+
+    protected override void OnParametersSet()
+    {
+        _entries.Clear();
+        if (GroupBy is null)
+        {
+            _entries.AddRange(Rows.Select(row => new Entry(row)));
+            return;
+        }
+        foreach (var group in Rows.GroupBy(GroupBy))
+        {
+            _entries.Add(new(default!, group.Key));
+            _entries.AddRange(group.Select(row => new Entry(row)));
+        }
+    }
+
+    private object EntryKey(Entry entry) => entry.Group is { } name ? (true, (object)name) : (false, (object)RowKey(entry.Row));
+
+    private RenderFragment Cells(Entry entry) => @<text>
+        @if (entry.Group is not null)
+        {
+            <th scope="row" colspan="@(Columns.Count + 1)">@entry.Group</th>
+        }
+        else
+        {
+            var key = RowKey(entry.Row);
+            <td><input type="checkbox" aria-label="@SelectRowLabel(entry.Row)" checked="@SelectedKeys.Contains(key)"
+                 @onchange="@(args => SelectAsync(key, args.Value is true))" /></td>
+            @foreach (var column in Columns)
+            {
+                <td @key="column.Key">
+                    @if (column.Cell is { } template)
+                    {
+                        @template(entry.Row)
+                    }
+                    else
+                    {
+                        @column.Value(entry.Row)
+                    }
+                </td>
+            }
+        }
+    </text>;
+
+    private Task SelectAsync(TKey key, bool selected)
+    {
+        var next = new HashSet<TKey>(SelectedKeys);
+        if (selected) next.Add(key);
+        else next.Remove(key);
+        return SelectedKeysChanged.InvokeAsync(next);
+    }
+}
