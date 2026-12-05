@@ -77,7 +77,8 @@ export function initializeMorphMotion() {
                 continue;
             }
 
-            const poses = via && previous !== via ? [from, parse(via), target] : [from, target];
+            const needsArc = via && (previous !== via || running.has(icon));
+            const poses = needsArc ? [from, parse(via), target] : [from, target];
             running.set(icon, { poses, start: performance.now(), duration: via ? 440 : 280 });
             icon.dataset.essensMorphing = "";
             draw(icon, from);

@@ -693,6 +693,21 @@ test("sökning, sparande och expanderbart innehåll morphar till rätt tillstån
         await page.getByRole("status").filter({ hasText: "Inställningarna sparades." }).waitFor();
         assert.equal(await saveMark.getAttribute("data-essens-morph-state"), "Saved");
         await page.waitForFunction(() => document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
+        const closestToArc = await saveMark.evaluate(async icon => {
+            const read = value => value.match(/-?\d+(?:\.\d+)?/g).map(Number);
+            const arc = read(icon.dataset.essensMorphVia.split("|")[0]);
+            let nearest = Infinity;
+            while (icon.hasAttribute("data-essens-morphing")) {
+                const outline = read(icon.querySelector("path").getAttribute("d"));
+                nearest = Math.min(nearest, Math.max(...outline.map((value, i) => Math.abs(value - arc[i]))));
+                await new Promise(resolve => requestAnimationFrame(resolve));
+            }
+            return nearest;
+        });
+        assert.ok(closestToArc < 2, `Närmaste bågpose låg ${closestToArc} SVG-enheter bort.`);
+
+        await save.press("Enter");
+        await page.waitForFunction(() => document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
         await page.emulateMedia({ reducedMotion: "reduce" });
         await page.waitForFunction(() => !document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
         assert.deepEqual(coordinates(await saveMark.locator("path").first().getAttribute("d")),
