@@ -1,0 +1,21 @@
+.popover {
+    box-sizing: border-box;
+    inline-size: max-content;
+    max-inline-size: min(28rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    padding: 1rem;
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-surface);
+    background: var(--essens-surface);
+    color: var(--essens-ink);
+    overflow: auto;
+}
+
+@supports (position-area: block-end) {
+    .popover {
+        inset: auto;
+        position-area: block-end;
+        position-try-fallbacks: flip-block, flip-inline;
+        margin: .25rem;
+    }
+}

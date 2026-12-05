@@ -1,0 +1,11 @@
+<EssensButton popovertarget="@_id">@Label</EssensButton>
+<div id="@_id" popover="auto" class="popover" role="region" aria-label="@Label">
+    @ChildContent
+</div>
+
+@code {
+    private readonly string _id = $"essens-popover-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
+}

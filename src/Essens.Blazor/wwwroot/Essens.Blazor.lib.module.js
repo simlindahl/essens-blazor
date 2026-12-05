@@ -1,3 +1,4 @@
+import "./tooltip.js";
 import { initializeIconMotion } from "./icon-motion.js";
 import { initializeMorphMotion } from "./morph-motion.js";
 
