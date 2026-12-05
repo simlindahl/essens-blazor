@@ -1,0 +1,22 @@
+.split-options {
+    padding: .5rem;
+    max-inline-size: calc(100vw - 2rem);
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-surface);
+    background: var(--essens-surface);
+    color: var(--essens-ink);
+}
+
+.split-options:popover-open {
+    display: grid;
+    gap: .25rem;
+}
+
+@supports (position-area: block-end) {
+    .split-options {
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-block, flip-inline;
+        inset: auto;
+        margin: .25rem 0;
+    }
+}
