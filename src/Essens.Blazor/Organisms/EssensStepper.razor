@@ -1,0 +1,22 @@
+<ol class="steps" aria-label="@Label">
+    @for (var index = 0; index < Steps.Count; index++)
+    {
+        var step = Steps[index];
+        <li aria-current="@(index + 1 == CurrentStep ? "step" : null)">
+            @if (step.Href is { } href)
+            {
+                <EssensLink Href="@href">@step.Label</EssensLink>
+            }
+            else
+            {
+                @step.Label
+            }
+        </li>
+    }
+</ol>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensStep> Steps { get; set; } = [];
+    [Parameter, EditorRequired] public int CurrentStep { get; set; }
+}

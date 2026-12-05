@@ -1,0 +1,25 @@
+<essens-action-menu>
+    @if (ContextContent is not null)
+    {
+        <div data-menu-context role="group" aria-label="@ContextLabel" tabindex="0">@ContextContent</div>
+    }
+    <button class="trigger" type="button" aria-haspopup="menu" aria-controls="@_id"
+            aria-expanded="false" disabled="@(!Items.Any(item => !item.Disabled))">@Label</button>
+    <div id="@_id" class="menu" role="menu" aria-label="@Label" popover="auto">
+        @foreach (var item in Items)
+        {
+            <button type="button" @key="item.Id" role="menuitem" tabindex="-1"
+                    disabled="@item.Disabled" @onclick="() => OnSelect.InvokeAsync(item.Id)">@item.Label</button>
+        }
+    </div>
+</essens-action-menu>
+
+@code {
+    private readonly string _id = $"essens-menu-{Guid.NewGuid():N}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter, EditorRequired] public IReadOnlyList<EssensMenuAction> Items { get; set; } = [];
+    [Parameter] public EventCallback<string> OnSelect { get; set; }
+    [Parameter] public RenderFragment? ContextContent { get; set; }
+    [Parameter] public string? ContextLabel { get; set; }
+}

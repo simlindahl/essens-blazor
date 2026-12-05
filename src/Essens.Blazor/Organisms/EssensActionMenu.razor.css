@@ -1,0 +1,30 @@
+.trigger, .menu {
+    color: var(--essens-ink);
+    background: var(--essens-canvas);
+    border: 1px solid var(--essens-control);
+    border-radius: var(--essens-radius-control);
+    padding: .45rem .8rem;
+}
+
+.menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: .35rem;
+    max-inline-size: calc(100vw - 1rem);
+    max-block-size: calc(100dvh - 1rem);
+    overflow: auto;
+}
+
+.menu button {
+    display: block;
+    width: 100%;
+    padding: .5rem .8rem;
+    border: 0;
+    text-align: start;
+    color: inherit;
+    background: transparent;
+}
+
+.menu button:focus, .menu button:hover { background: var(--essens-surface-soft); }
+.menu button:disabled { opacity: .6; }
