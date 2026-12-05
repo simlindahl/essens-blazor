@@ -1,6 +1,6 @@
 # ESSENS Blazor
 
-Version 0.1.14 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
+Version 0.1.15 visar ESSENS grundstil med paletten Jet Black, Silver, White, Coral Glow och Blue Slate, 64 ikoner, knappar, validerade formulärfält, checkboxar, radiogrupper, switchar, reglage, förloppsindikatorer, bokflikar, en bekräftelsedialog och exempel på sökning, navigering, återkoppling och expanderbart innehåll. [Specifikationen](specs/pilot.md) beskriver vad piloten verifierar. Den bredare komponentinventeringen finns i [implementationsplanen](specs/implementationsplan.md).
 
 ## Kör galleriet
 
@@ -73,7 +73,8 @@ Länka till `_content/Essens.Blazor/essens.css` och appens genererade `.styles.c
 | `EssensLink`, `EssensDivider`, `EssensBadge` | Länk med `Href`, tematisk avdelare och kompakt textmärke. Använd semantiska rubriker och klasserna `essens-lead` och `essens-caption` för ingress och mindre stödtext. |
 | `EssensIconButton` | Ange `Icon`, ett tillgängligt `Label` och `OnClick`. |
 | `EssensFieldGroup` | Gruppera relaterade kontroller med `Legend`. `Disabled` inaktiverar hela gruppen. |
-| `EssensSearchField` | Ange `Label` och `SubmitLabel`, bind `Query` och ta emot frågan i `OnSearch`. Placera komponenten utanför andra formulär. |
+| `EssensMorphIcon` | Ange ett `EssensMorphIconState` för sökning, rensning eller sparande. Formen följer tillståndet. Ge tillhörande kontroll en etikett. |
+| `EssensSearchField` | Ange `Label` och `SubmitLabel`, bind `Query` och ta emot frågan i `OnSearch`. Rensa tömmer `Query` och kör `OnSearch` med en tom fråga. Placera komponenten utanför andra formulär. |
 | `EssensBreadcrumbs` | Ange en etikett och en ordnad lista `EssensBreadcrumbItem`. Det sista objektet är den aktuella sidan. |
 | `EssensPagination` | Bind `Page`, ange `PageCount` och ge nav, knappar och sidindikator egna etiketter. |
 | `EssensStatusMessage` | Uppdatera `Message` i en befintlig instans för artig status. Sätt `Urgent` när meddelandet kräver omedelbar uppmärksamhet. |

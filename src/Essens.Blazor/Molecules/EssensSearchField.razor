@@ -1,7 +1,13 @@
 <form role="search" aria-label="@Label" @onsubmit="SubmitAsync" @onsubmit:preventDefault>
     <label for="@_id">@Label</label>
     <div class="search-controls">
-        <input id="@_id" type="search" value="@Query" @oninput="OnInputAsync" />
+        <div class="search-input">
+            <input id="@_id" @ref="_input" type="search" value="@Query" @oninput="OnInputAsync" />
+            <button type="button" class="search-clear" disabled="@(string.IsNullOrEmpty(Query))"
+                    aria-label="@ClearLabel" @onclick="ClearAsync">
+                <EssensMorphIcon State="@(string.IsNullOrEmpty(Query) ? EssensMorphIconState.Search : EssensMorphIconState.Clear)" Size="20" />
+            </button>
+        </div>
         <EssensButton Type="submit">@SubmitLabel</EssensButton>
     </div>
 </form>
@@ -11,10 +17,20 @@
 
     [Parameter, EditorRequired] public string Label { get; set; } = "";
     [Parameter, EditorRequired] public string SubmitLabel { get; set; } = "";
+    private ElementReference _input;
+
+    [Parameter] public string ClearLabel { get; set; } = "Rensa sökfältet";
     [Parameter] public string Query { get; set; } = "";
     [Parameter] public EventCallback<string> QueryChanged { get; set; }
     [Parameter] public EventCallback<string> OnSearch { get; set; }
 
     private Task OnInputAsync(ChangeEventArgs args) => QueryChanged.InvokeAsync(args.Value?.ToString() ?? "");
     private Task SubmitAsync() => OnSearch.InvokeAsync(Query);
+
+    private async Task ClearAsync()
+    {
+        await _input.FocusAsync(preventScroll: true);
+        await QueryChanged.InvokeAsync("");
+        await OnSearch.InvokeAsync("");
+    }
 }

@@ -237,7 +237,7 @@ test("en expanderbar sektion svarar direkt och behåller fokus", async () => {
         await group.waitFor();
         assert.equal(await summary.evaluate(el => el.parentElement.open), true);
         assert.equal(await summary.evaluate(el => el === document.activeElement && el.matches(":focus-visible")), true);
-        assert.equal(await summary.locator(".disclosure-icon").evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+        assert.equal(await summary.locator(".disclosure-stroke").evaluate(el => getComputedStyle(el).transitionDuration), "0s, 0s");
         await summary.tap();
         await group.waitFor({ state: "hidden" });
     } finally {
@@ -653,6 +653,73 @@ test("laddningsreflex och okänt förlopp rör sig och går att spela upp igen",
         await replayProgress.press("Enter");
         assert.equal(await track.evaluate(el => getComputedStyle(el, "::after").animationName), "none");
         assert.equal(await unknown.evaluate(el => el.position), -1);
+    } finally {
+        await page.close();
+    }
+});
+
+test("sökning, sparande och expanderbart innehåll morphar till rätt tillstånd", async () => {
+    const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    try {
+        await page.goto(site + "galleri/referenser/resurser/");
+        const search = page.getByRole("searchbox", { name: "Sök i resurser" });
+        await search.waitFor({ timeout: 8000 });
+        const searchMark = page.locator('.search-clear svg');
+        const outline = searchMark.locator("path").first();
+        const searchPose = await outline.getAttribute("d");
+        await search.fill("Färgguide");
+        const clear = page.getByRole("button", { name: "Rensa sökfältet" });
+        assert.equal(await clear.isEnabled(), true);
+        await page.waitForFunction(() => document.querySelector('.search-clear svg')?.hasAttribute("data-essens-morphing"));
+        const moving = await outline.evaluate(async el => {
+            const nextFrame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            await nextFrame();
+            const first = el.getAttribute("d");
+            await nextFrame();
+            return first !== el.getAttribute("d");
+        });
+        assert.equal(moving, true);
+        await clear.press("Enter");
+        assert.equal(await search.inputValue(), "");
+        assert.equal(await search.evaluate(el => el === document.activeElement), true);
+        await page.waitForFunction(() => !document.querySelector('.search-clear svg')?.hasAttribute("data-essens-morphing"));
+        const coordinates = path => path.match(/-?\d+(?:\.\d+)?/g).map(Number);
+        assert.deepEqual(coordinates(await outline.getAttribute("d")), coordinates(searchPose));
+
+        await page.getByRole("link", { name: "Inställningar", exact: true }).click();
+        const save = page.getByRole("button", { name: "Spara inställningar" });
+        const saveMark = save.locator("svg");
+        await save.press("Enter");
+        await page.getByRole("status").filter({ hasText: "Inställningarna sparades." }).waitFor();
+        assert.equal(await saveMark.getAttribute("data-essens-morph-state"), "Saved");
+        await page.waitForFunction(() => document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
+        const closestToArc = await saveMark.evaluate(async icon => {
+            const read = value => value.match(/-?\d+(?:\.\d+)?/g).map(Number);
+            const arc = read(icon.dataset.essensMorphVia.split("|")[0]);
+            let nearest = Infinity;
+            while (icon.hasAttribute("data-essens-morphing")) {
+                const outline = read(icon.querySelector("path").getAttribute("d"));
+                nearest = Math.min(nearest, Math.max(...outline.map((value, i) => Math.abs(value - arc[i]))));
+                await new Promise(resolve => requestAnimationFrame(resolve));
+            }
+            return nearest;
+        });
+        assert.ok(closestToArc < 2, `Närmaste bågpose låg ${closestToArc} SVG-enheter bort.`);
+
+        await save.press("Enter");
+        await page.waitForFunction(() => document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        await page.waitForFunction(() => !document.querySelector('svg[data-essens-morph-state=Saved]')?.hasAttribute("data-essens-morphing"));
+        assert.deepEqual(coordinates(await saveMark.locator("path").first().getAttribute("d")),
+            coordinates((await saveMark.getAttribute("data-essens-morph")).split("|")[0]));
+
+        await page.getByRole("link", { name: "Läsvy" }).click();
+        const summary = page.locator("summary").filter({ hasText: "När ska något röra sig?" });
+        await summary.press("Space");
+        const stroke = summary.locator(".disclosure-stroke");
+        assert.equal(await stroke.evaluate(el => new DOMMatrix(getComputedStyle(el).transform).m22), 0);
+        await summary.press("Space");
+        assert.equal(await stroke.evaluate(el => getComputedStyle(el).transform), "none");
     } finally {
         await page.close();
     }

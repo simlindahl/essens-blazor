@@ -52,3 +52,46 @@ form:has(input:focus) label::after {
         transition: transform var(--essens-motion-toggle-duration) var(--essens-motion-land);
     }
 }
+
+.search-input {
+    position: relative;
+    min-inline-size: 0;
+}
+
+.search-input input {
+    inline-size: 100%;
+    padding-inline-end: 3rem;
+}
+
+.search-input input::-webkit-search-cancel-button {
+    appearance: none;
+}
+
+.search-clear {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--essens-radius-control);
+    background: transparent;
+    color: var(--essens-action);
+    cursor: pointer;
+}
+
+.search-clear:disabled {
+    color: var(--essens-muted);
+    cursor: default;
+    pointer-events: none;
+}
+
+.search-clear:focus-visible {
+    outline-offset: -4px;
+}
+
+.search-clear:not(:disabled):hover {
+    background: var(--essens-surface-soft);
+}
