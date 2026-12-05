@@ -8,7 +8,7 @@ test("dialog, hjälptext, popover och köade notiser i galleriet", async () => {
         const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
         await page.goto(process.env.ESSENS_FEEDBACK_GALLERY_URL ?? "http://127.0.0.1:5187/essens-blazor/galleri/");
         await page.getByRole("tab", { name: "Mönster" }).click();
-        const open = page.getByRole("button", { name: "Visa leverans" });
+        const open = page.getByRole("button", { name: "Visa leverans", exact: true });
         await open.click();
         const dialog = page.getByRole("dialog", { name: "Leverans" });
         await dialog.waitFor();

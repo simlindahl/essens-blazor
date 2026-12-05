@@ -4,6 +4,7 @@ class EssensTooltip extends HTMLElement {
     connectedCallback() {
         this.addEventListener("pointerenter", this.show);
         this.addEventListener("pointerleave", this.leave);
+        this.addEventListener("click", this.hide);
         this.addEventListener("focusin", this.show);
         this.addEventListener("focusout", this.leave);
     }
@@ -12,6 +13,7 @@ class EssensTooltip extends HTMLElement {
         this.hide();
         this.removeEventListener("pointerenter", this.show);
         this.removeEventListener("pointerleave", this.leave);
+        this.removeEventListener("click", this.hide);
         this.removeEventListener("focusin", this.show);
         this.removeEventListener("focusout", this.leave);
     }
