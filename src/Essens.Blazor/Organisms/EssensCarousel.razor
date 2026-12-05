@@ -32,6 +32,10 @@
 
     private int CurrentIndex => Math.Clamp(Index, 0, Items.Count - 1);
 
-    private Task Move(int direction) =>
-        Items.Count < 2 ? Task.CompletedTask : IndexChanged.InvokeAsync((CurrentIndex + direction + Items.Count) % Items.Count);
+    private async Task Move(int direction)
+    {
+        if (Items.Count < 2) return;
+        Index = (CurrentIndex + direction + Items.Count) % Items.Count;
+        await IndexChanged.InvokeAsync(Index);
+    }
 }

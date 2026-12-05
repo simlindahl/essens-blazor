@@ -18,6 +18,7 @@ test("layouten ryms på mobilen och innehållskontrollerna fungerar med tangentb
         await page.keyboard.press("Space");
         await example.getByRole("button", { name: "Visa favoriter", pressed: true }).waitFor();
 
+        // Exemplet använder karusellen utan @bind-Index.
         const carousel = example.getByRole("region", { name: "Byggstenar" });
         assert.equal(await carousel.getByRole("button").count(), 0);
         await chip.press("Space");
@@ -32,6 +33,13 @@ test("layouten ryms på mobilen och innehållskontrollerna fungerar med tangentb
         await chip.click();
         await carousel.getByRole("button", { name: "Nästa" }).click();
         await carousel.getByText("1 av 2", { exact: true }).waitFor();
+
+        await example.getByText("Styr karusellens position från sidan", { exact: true }).click();
+        const bound = example.getByRole("region", { name: "Karusell med bindning" });
+        await bound.getByRole("button", { name: "Nästa" }).click();
+        await example.getByText("Vald position i sidmodellen: 2", { exact: true }).waitFor();
+        await example.getByRole("button", { name: "Gå till första posten" }).click();
+        await bound.getByText("1 av 2", { exact: true }).waitFor();
     } finally {
         await browser.close();
     }

@@ -17,15 +17,25 @@
         </EssensGrid>
         <h3>Bläddra mellan byggstenar</h3>
         <EssensCarousel Items="@(_favorites ? FavoriteBlocks : BuildingBlocks)" Label="Byggstenar" PreviousLabel="Föregående" NextLabel="Nästa"
-                        PositionLabel="@(static (position, count) => $"{position} av {count}")" @bind-Index="_index">
+                        PositionLabel="PositionLabel">
             <Slide><p>@context</p></Slide>
         </EssensCarousel>
+
+        <EssensDisclosure Label="Styr karusellens position från sidan">
+            <EssensButton OnClick="@(() => _selected = 0)">Gå till första posten</EssensButton>
+            <EssensCarousel Items="BuildingBlocks" Label="Karusell med bindning" PreviousLabel="Föregående" NextLabel="Nästa"
+                            PositionLabel="PositionLabel" @bind-Index="_selected">
+                <Slide><p>@context</p></Slide>
+            </EssensCarousel>
+            <p>Vald position i sidmodellen: @(_selected + 1)</p>
+        </EssensDisclosure>
     </EssensContainer>
 </section>
 
 @code {
     private static readonly string[] BuildingBlocks = ["En stapel ordnar innehåll i en riktning.", "Ett rutnät fördelar innehåll över tillgänglig bredd."];
     private static readonly string[] FavoriteBlocks = [BuildingBlocks[0]];
+    private static string PositionLabel(int position, int count) => $"{position} av {count}";
+    private int _selected;
     private bool _favorites;
-    private int _index;
 }
