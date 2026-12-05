@@ -10,13 +10,14 @@
     color-scheme: light;
     --jet-black: #2d3142ff;
     --silver: #bfc0c0ff;
+    --pearl-gray: #e4e2dfff;
     --white: #ffffffff;
     --coral-glow: #ef8354ff;
     --blue-slate: #4f5d75ff;
 
     --essens-canvas: var(--white);
     --essens-surface: #f5f6f8;
-    --essens-surface-soft: var(--silver);
+    --essens-surface-soft: var(--pearl-gray);
     --essens-ink: var(--jet-black);
     --essens-muted: #3d475a;
     --essens-line: var(--blue-slate);
