@@ -1,0 +1,5 @@
+.essens-container {
+    inline-size: 100%;
+    max-inline-size: var(--essens-container-max-width, 72rem);
+    margin-inline: auto;
+}

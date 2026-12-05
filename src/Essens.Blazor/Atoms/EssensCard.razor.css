@@ -1,0 +1,7 @@
+.essens-card {
+    min-inline-size: 0;
+    padding: var(--essens-card-padding, 1rem);
+    border: 1px solid var(--essens-line);
+    border-radius: var(--essens-radius-surface);
+    background: var(--essens-surface);
+}
