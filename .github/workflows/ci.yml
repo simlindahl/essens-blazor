@@ -2,8 +2,6 @@ name: Build and verify package
 
 on:
   pull_request:
-  push:
-    branches: [main]
 
 permissions:
   contents: read
@@ -18,17 +16,11 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
-      - run: bash scripts/build-pages.sh "/essens-blazor/"
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
-      - run: npm ci --prefix tests
-      - run: npm exec --prefix tests -- playwright install --with-deps chromium
-      - run: bash scripts/test-pages.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: essens-blazor-preview
-          path: artifacts/pages/
-          retention-days: 7
+      - name: Compile the gallery and component library
+        run: dotnet build examples/Essens.Blazor.Showcase -c Release -t:Compile --nologo
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          git ls-files -z -- '*.js' '*.mjs' | while IFS= read -r -d '' script; do
+            node --input-type=module --check < "$script"
+          done

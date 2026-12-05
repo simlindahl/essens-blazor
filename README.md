@@ -26,7 +26,7 @@ Piloten refererar till `Essens.Blazor` som NuGet-paket. Båda exemplen kör fris
 - [Komponentgalleriet](https://simlindahl.github.io/essens-blazor/galleri/)
 - [Referenssidorna](https://simlindahl.github.io/essens-blazor/galleri/referenser/lasvy/) med läsvy, inställningar och en sökbar resurslista
 
-GitHub Actions bygger de statiska filerna när en ändring landar på `main`. Bygg samma publiceringsyta lokalt med `bash scripts/build-pages.sh /` och servera `artifacts/pages` med en statisk filserver. Standardbasvägen för GitHub Pages är `/essens-blazor/`.
+GitHub Actions bygger de statiska filerna en gång när en ändring landar på `main`. Publiceringen använder samma filer som webbläsartesterna kör mot. Bygg samma publiceringsyta lokalt med `bash scripts/build-pages.sh /` och servera `artifacts/pages` med en statisk filserver. Standardbasvägen för GitHub Pages är `/essens-blazor/`.
 
 ## Kör webbläsartesterna
 
@@ -39,7 +39,7 @@ npm exec --prefix tests -- playwright install chromium
 bash scripts/test-pages.sh
 ```
 
-GitHub Actions kör samma tester mot den byggda sajten.
+En pull request kompilerar galleriet och biblioteket och kontrollerar JavaScript-syntax. På `main` installeras Chromium och GitHub Actions kör samma webbläsartester mot det färdiga bygget. GitHub Pages publicerar bygget när testerna har passerat.
 
 ## Prova rörelse
 
